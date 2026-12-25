@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 7 · Chạy test và đọc quality gate</title>
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<header class="top">
+  <a href="index.html" title="Danh sách các buổi">☰ Mục lục</a><b>AI trong Testing · Buổi 7</b>
+  <nav aria-label="Các phần">
+    <a href="#s3">1 Khái niệm</a><a href="#s6">2 Demo</a><a href="#s10">3 Thực hành</a><a href="#s11">4 Chưa duyệt G3</a><a href="#s12">5 Bài tập</a>
+  </nav>
+  <button id="prev" aria-label="Slide trước">‹</button><span id="cnt">1/12</span><button id="next" aria-label="Slide sau">›</button>
+  <button id="theme" title="Phím T">Nền tối</button><button id="mode">Xem dạng cuộn</button><button id="fs" title="Phím F">Toàn màn hình</button>
+</header>
+<div id="prog" aria-hidden="true"></div>
+<main>
+
+<div class="wrap" id="s1"><section class="slide s0">
+  <div class="cover body">
+    <div>
+      <p class="kick">AI trong Testing · Khóa 10 buổi</p>
+      <h1>Chạy test và đọc quality gate</h1>
+      <p class="who">Buổi 7 · 60 phút</p>
+      <p class="ks">Cần: bộ script của buổi 6 và chrome-devtools MCP đã kết nối.</p>
+      <div class="agenda"><div><b>01</b>Bốn quyết định và ngưỡng của quality gate</div><div><b>02</b>Demo: chạy cả bộ, đọc báo cáo từ trên xuống</div><div><b>03</b>Thực hành: giải thích kết quả cho PM</div></div>
+    </div>
+    <div class="mark" aria-hidden="true"><b>07</b><span>/ 10 buổi</span></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s2"><section class="slide s0">
+  <div class="hd"><span class="chip">02</span><span class="sec">Mở đầu</span><span class="tp">Hôm nay</span><span class="min">0–5′</span></div>
+  <h2>Hôm nay biến 33 kết quả pass/fail thành một quyết định có phát hành được không</h2>
+  <div class="body">
+    <div class="tline">
+      <div style="--c:var(--navy)"><small>0–5′</small><b>Mở đầu</b></div>
+      <div style="--c:var(--blue)"><small>5–15′</small><b>Quyết định và ngưỡng</b></div>
+      <div style="--c:var(--teal)"><small>15–30′</small><b>Demo chạy và đọc báo cáo</b></div>
+      <div style="--c:var(--teal)"><small>30–50′</small><b>Thực hành giải thích cho PM</b></div>
+      <div style="--c:var(--pink)"><small>50–57′</small><b>Vì sao chưa duyệt G3</b></div>
+      <div style="--c:#7c5cff"><small>57–60′</small><b>Bài tập về nhà</b></div>
+    </div>
+    <div class="panel"><p class="lab">Nhắc lại buổi 6</p>
+      <ul class="pts"><li>Claude sinh 30 script Playwright và tự lái trình duyệt cho 3 case MCP.</li><li>Lần chạy đầu 26 pass, 4 fail; fail chưa chắc là bug.</li><li>Test pass chưa chắc là test tốt: coi chừng kỳ vọng bị nới lỏng.</li></ul></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s3"><section class="slide s1">
+  <div class="hd"><span class="chip">03</span><span class="sec">Khái niệm</span><span class="tp">Bốn quyết định</span><span class="min">5–15′</span></div>
+  <h2>Quality gate xét lần lượt từ trên xuống và dừng ở quyết định đầu tiên khớp</h2>
+  <div class="body">
+    <table>
+      <thead><tr><th>Quyết định</th><th>Khi nào</th><th>Nghĩa là</th></tr></thead>
+      <tbody>
+        <tr><td><span class="stat hoi">FAIL</span></td><td>Có case P0 fail</td><td>Chặn phát hành</td></tr>
+        <tr><td><span class="stat tam">BLOCKED</span></td><td>Không P0 nào fail, nhưng có P0 chưa kiểm chứng (bỏ qua)</td><td>Chưa biết có hỏng không; kiểm P0 đó bằng cách khác trước khi phát hành</td></tr>
+        <tr><td><span class="stat tam">CONCERNS</span></td><td>P0 đạt hết, nhưng P1 dưới 95%, hoặc P2/P3 có fail, hoặc còn case bỏ qua</td><td>Phát hành được nếu có giám sát và kế hoạch khắc phục</td></tr>
+        <tr><td><span class="stat ok">PASS</span></td><td>Mọi case đã chạy và đều pass</td><td>Phát hành</td></tr>
+      </tbody>
+    </table>
+    <div class="tint"><p class="lead">Quyết định do script tính, không do AI “cảm thấy”. Bạn duyệt nó ở gate G3.</p></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s4"><section class="slide s1">
+  <div class="hd"><span class="chip">04</span><span class="sec">Khái niệm</span><span class="tp">Ngưỡng và cách tính</span><span class="min">5–15′</span></div>
+  <h2>P0 phải đạt 100%, P1 từ 95%; P2 và P3 chỉ để theo dõi</h2>
+  <div class="body g64">
+    <table>
+      <thead><tr><th>Ưu tiên</th><th>Tổng</th><th>Pass</th><th>Fail</th><th>Tỉ lệ</th><th>Ngưỡng</th></tr></thead>
+      <tbody>
+        <tr><td>P0</td><td>6</td><td>6</td><td>0</td><td>100%</td><td>100% ✅</td></tr>
+        <tr><td>P1</td><td>10</td><td>8</td><td>2</td><td>80%</td><td>≥ 95% ⚠️</td></tr>
+        <tr><td>P2</td><td>12</td><td>10</td><td>2</td><td>83%</td><td>tham khảo</td></tr>
+        <tr><td>P3</td><td>5</td><td>5</td><td>0</td><td>100%</td><td>tham khảo</td></tr>
+      </tbody>
+    </table>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="panel"><p class="lab">Cách tính tỉ lệ pass</p><pre class="code" style="margin:6px 0">pass ÷ (tổng − chưa kiểm chứng)</pre><p class="ks">Case bỏ qua không tính là pass, cũng không tính là fail.</p></div>
+      <div class="tpink"><p style="font-size:15px">Toolshop: P0 đạt hết, nhưng P1 chỉ 8/10 = 80% → <b>CONCERNS</b>.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s5"><section class="slide s1">
+  <div class="hd"><span class="chip">05</span><span class="sec">Khái niệm</span><span class="tp">Bỏ qua không phải fail</span><span class="min">5–15′</span></div>
+  <h2>Case không chạy được là “chưa kiểm chứng”, không bị tính là fail, cũng không được tính là pass</h2>
+  <div class="body g11">
+    <div class="panel"><p class="lab">Lần 1 · kết quả MCP còn là bản cũ</p>
+      <pre class="code" style="margin:6px 0">GATE: CONCERNS ⚠️
+26/33 pass (4 fail, 3 skip)
+⏭️ TC-015, TC-025, TC-030 (MCP)
+   mcp-results.json cũ hơn lần chạy này
+   — chạy lại case này.</pre></div>
+    <div class="tgreen"><p class="lab">Lần 2 · chạy lại 3 case MCP</p>
+      <pre class="code" style="margin:6px 0">GATE: CONCERNS ⚠️
+29/33 pass (4 fail, 0 skip)</pre>
+      <p style="font-size:15px;margin-top:6px">Kết quả MCP phải được ghi <b>sau</b> lần chạy Playwright; ghi trước thì bị coi là của lần chạy cũ.</p></div>
+  </div>
+  <div class="tpink"><p style="font-size:15px">Nếu một case <b>P0</b> bị bỏ qua, quyết định là <b>BLOCKED</b>: chưa biết có hỏng hay không, nên chưa được phát hành.</p></div>
+</section></div>
+
+<div class="wrap" id="s6"><section class="slide s2">
+  <div class="hd"><span class="chip">06</span><span class="sec">Demo</span><span class="tp">Chạy cả bộ</span><span class="min">15–30′</span></div>
+  <h2>Một câu giao việc: Claude chạy Playwright, rồi MCP, rồi tính quality gate</h2>
+  <div class="body g11">
+    <div style="display:grid;gap:14px;align-content:start">
+      <div><p class="lab">Gõ vào Claude Code</p><div class="prompt">Chạy toàn bộ test của https://practicesoftwaretesting.com và báo quality gate.</div></div>
+      <div class="panel"><p class="lab">Claude làm</p><ol class="pts"><li>Chạy 30 script Playwright (40 giây)</li><li>Tự lái Chrome cho 3 case MCP, chạy xong tự đóng</li><li>Gộp kết quả, viết <code>quality-gate.md</code></li><li>Cập nhật cột Status trong test plan</li></ol></div>
+    </div>
+    <pre class="code">══ GATE: CONCERNS ⚠️ ══
+Test case: 29/33 pass (4 fail, 0 skip)
+P0 100% · P1 80% · P2 83% · P3 100%
+Requirement: đã xác nhận 4/4 đạt
+  · chấp nhận tạm 13/16 · chờ trả lời 8
+Fail:
+  ❌ TC-031 [P2] Dùng form đăng nhập bằng bàn phím
+  ❌ TC-021 [P1] Form liên hệ chặn dữ liệu thiếu
+  ❌ TC-033 [P2] Phân trang danh sách sản phẩm
+  ❌ TC-005 [P1] Tìm theo từ khoá
+Dấu hiệu lạ ở TC đã pass: 23</pre>
+  </div>
+</section></div>
+
+<div class="wrap" id="s7"><section class="slide s2">
+  <div class="hd"><span class="chip">07</span><span class="sec">Demo</span><span class="tp">Đọc quality-gate.md</span><span class="min">15–30′</span></div>
+  <h2>Đọc quality-gate.md từ trên xuống: việc cần làm trước, chi tiết sau</h2>
+  <div class="body g11">
+    <div class="panel">
+      <ol class="pts">
+        <li><b>Dòng duyệt</b> và “Việc của bạn trước khi duyệt”</li>
+        <li><b>Quyết định</b> kèm một câu lý do</li>
+        <li><b>So với lần chạy trước:</b> case mới fail lên đầu</li>
+        <li><b>Fail</b> và <b>chưa kiểm chứng</b> (kèm lý do)</li>
+        <li><b>Dấu hiệu lạ</b> ở case đã pass</li>
+        <li><b>Độ phủ requirement</b></li>
+        <li>Tóm tắt theo ưu tiên, truy vết TC → kết quả</li>
+      </ol></div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div><p class="lab">Phần quyết định trong file thật</p><div class="prompt"><b>Quyết định: CONCERNS ⚠️</b>
+
+Mọi P0 pass, nhưng tỉ lệ pass P1 là 80%, dưới ngưỡng 95%. Chỉ phát hành khi có giám sát chặt và kế hoạch khắc phục.</div></div>
+      <div class="tint"><p style="font-size:15px">Báo cáo viết bằng tiếng Việt, vì đây là file bạn đọc và duyệt ở G3.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s8"><section class="slide s2">
+  <div class="hd"><span class="chip">08</span><span class="sec">Demo</span><span class="tp">Độ phủ requirement</span><span class="min">15–30′</span></div>
+  <h2>Kết quả theo requirement: 3 REQ “không đạt”, nhưng chưa chắc trang sai</h2>
+  <div class="body g64">
+    <table class="tight">
+      <thead><tr><th>Trạng thái REQ</th><th>Kết quả</th><th style="white-space:normal">Đọc thế nào</th></tr></thead>
+      <tbody>
+        <tr><td><span class="stat ok">Đã xác nhận</span></td><td>4/4 đạt</td><td style="white-space:normal">Đạt theo tài liệu hoặc chuẩn chung</td></tr>
+        <tr><td><span class="stat tam">Chấp nhận tạm</span></td><td>13/16 giữ nguyên</td><td style="white-space:normal">Trang chưa đổi so với lúc khảo sát; chưa chứng minh trang đúng</td></tr>
+        <tr><td><span class="stat hoi">Chờ trả lời</span></td><td>8 không có TC</td><td style="white-space:normal">Chờ PO, chưa kiểm được</td></tr>
+      </tbody>
+    </table>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="tpink"><p class="lab pink" style="margin-bottom:4px">REQ-004 “Không đạt”</p><p style="font-size:15px">Chỉ vì TC-033 (phân trang) fail, mà TC-033 fail do script đọc danh sách quá sớm. Trang có thể không sai gì.</p></div>
+      <div class="tint"><p style="font-size:15px">Vì vậy phải phân loại từng case fail (buổi 8) trước khi kết luận requirement nào hỏng thật.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s9"><section class="slide s2">
+  <div class="hd"><span class="chip">09</span><span class="sec">Demo</span><span class="tp">Dấu hiệu lạ</span><span class="min">15–30′</span></div>
+  <h2>23 dòng dấu hiệu lạ cùng một lỗi đang che mất 2 tín hiệu thật</h2>
+  <div class="body g11">
+    <div class="panel"><p class="lab">23 case đã pass đều ghi</p>
+      <pre class="code" style="margin:6px 0">console: Failed to load resource:
+  status of 401 ()
+console: ERROR {message: Unauthorized}</pre>
+      <p style="font-size:15px">Cùng một nguyên nhân: khách chưa đăng nhập mà trang vẫn gọi <code>/users/me</code>. Đây là REQ-028, đang chờ PO.</p></div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="tpink"><p class="lab pink">Tín hiệu thật bị chìm</p>
+        <p style="font-size:15px"><b>TC-001:</b> <code>TypeError: Cannot read properties of undefined (reading 'name')</code></p>
+        <p style="font-size:15px;margin-top:6px"><b>TC-023:</b> <code>HTTP 500 GET /users/refresh</code></p></div>
+      <div class="panel"><p class="lab">Số đo hiệu năng cũng dao động</p><p style="font-size:15px">TC-030 trong cùng một ngày: LCP 992 ms, rồi 1.943 ms. Cần ngưỡng và nhiều lần đo trước khi kết luận.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s10"><section class="slide s2">
+  <div class="hd"><span class="chip">10</span><span class="sec">Thực hành</span><span class="tp">Giải thích cho PM</span><span class="min">30–50′</span></div>
+  <h2>Thực hành: chạy bộ test của bạn, rồi giải thích quality gate cho một PM trong 3 câu</h2>
+  <div class="body g11">
+    <div class="panel"><p class="lab">Làm 3 việc</p>
+      <ol class="pts">
+        <li>Nhờ Claude chạy toàn bộ test, kể cả case MCP, và báo quality gate</li>
+        <li>Đọc quality-gate.md theo thứ tự ở slide 7</li>
+        <li>Viết 3 câu cho PM không rành kỹ thuật</li>
+      </ol></div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="tint"><p class="lab" style="color:var(--blue)">Khung 3 câu</p><ol class="pts" style="gap:8px"><li style="font-size:15px">Quyết định là gì, vì sao (một con số)</li><li style="font-size:15px">Rủi ro lớn nhất nếu phát hành bây giờ</li><li style="font-size:15px">Cần làm gì trước khi phát hành</li></ol></div>
+      <div class="panel"><p class="lab">Đạt khi</p><p style="font-size:15px">PM đọc hiểu mà không cần hỏi lại; không dùng từ như “assertion”, “locator”.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s11"><section class="slide s3">
+  <div class="hd"><span class="chip">11</span><span class="sec">Chưa duyệt G3</span><span class="tp">Vì sao</span><span class="min">50–57′</span></div>
+  <h2>Chưa duyệt G3 hôm nay: còn 4 case fail chưa ai phân loại</h2>
+  <div class="body g11">
+    <pre class="code">Cổng duyệt — practicesoftwaretesting.com
+  G1 requirements.md  ✅ Nguyễn Văn A
+  G2 test-plan.md     ✅ Nguyễn Văn A
+  G3 quality-gate.md  ⬜ chờ duyệt
+                      · 4 TC fail chưa phân loại
+  G4 bug-report.md    — chưa có
+Bước tiếp: chạy self-healer cho
+  TC-005, TC-021, TC-031, TC-033.</pre>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="panel"><p class="lab">G3 duyệt được khi</p><ul class="pts"><li>Mỗi case fail đã được xếp loại: bug thật, lỗi script, hay không phải lỗi app</li><li>Lỗi script đã sửa và chạy lại cả bộ</li><li>Case bỏ qua được chấp nhận kèm lý do</li></ul></div>
+      <div class="tint"><p style="font-size:15px">Buổi 8: self-healer mở trang thật cho từng case fail, giải thích bằng lời thường, đề xuất sửa và chờ bạn đồng ý.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s12"><section class="slide s4">
+  <div class="hd"><span class="chip">12</span><span class="sec">Bài tập về nhà</span><span class="tp">Trước buổi 8</span><span class="min">57–60′</span></div>
+  <h2>Trước buổi 8: đoán trước từng case fail, để buổi sau kiểm chứng</h2>
+  <div class="body g11">
+    <div class="panel"><p class="lab">1 · Đoán loại lỗi</p>
+      <ul class="pts"><li>Với mỗi case fail của bạn: bug thật, lỗi script, hay không phải lỗi app?</li><li>Mỗi case một câu lý do, dựa trên báo lỗi và trace</li></ul></div>
+    <div class="panel"><p class="lab">2 · Dấu hiệu lạ</p>
+      <ul class="pts"><li>Chọn 2 dấu hiệu lạ đáng nghi nhất trong báo cáo của bạn</li><li>Vì sao nên (hoặc không nên) báo thành bug</li><li>Nộp kèm bản 3 câu cho PM</li></ul></div>
+  </div>
+  <div class="closing"><b>Buổi 8: debug, test chập chờn và self-heal</b><span>Hẹn gặp lại</span></div>
+</section></div>
+
+</main>
+<script src="deck.js"></script>
+</body>
+</html>
