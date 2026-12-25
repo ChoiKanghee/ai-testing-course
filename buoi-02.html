@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 2 · Phân tích requirement</title>
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<header class="top">
+  <a href="index.html" title="Danh sách các buổi">☰ Mục lục</a><b>AI trong Testing · Buổi 2</b>
+  <nav aria-label="Các phần">
+    <a href="#s4">1 Khái niệm</a><a href="#s7">2 Demo</a><a href="#s9">3 Thực hành</a><a href="#s11">4 Duyệt G1</a>
+  </nav>
+  <button id="prev" aria-label="Slide trước">‹</button><span id="cnt">1/12</span><button id="next" aria-label="Slide sau">›</button>
+  <button id="theme" title="Phím T">Nền tối</button><button id="mode">Xem dạng cuộn</button><button id="fs" title="Phím F">Toàn màn hình</button>
+</header>
+<div id="prog" aria-hidden="true"></div>
+<main>
+
+<div class="wrap" id="s1"><section class="slide s0">
+  <div class="cover body">
+    <div>
+      <p class="kick">AI trong Testing · Khóa 10 buổi</p>
+      <h1>Phân tích requirement với AI</h1>
+      <p class="who">Buổi 2 · 60 phút · Gate G1</p>
+      <p class="ks">Cần: Claude Code đã setup xong và trang thực hành Practice Software Testing.</p>
+      <div class="agenda"><div><b>01</b>Requirement thế nào là kiểm được</div><div><b>02</b>Demo: AI phân tích trang Toolshop</div><div><b>03</b>Thực hành, review và duyệt G1</div></div>
+    </div>
+    <div class="mark" aria-hidden="true"><b>02</b><span>/ 10 buổi</span></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s2"><section class="slide s0">
+  <div class="hd"><span class="chip">02</span><span class="sec">Mở đầu</span><span class="tp">Hôm nay</span><span class="min">0–5′</span></div>
+  <h2>Hôm nay AI đọc trang web và viết requirement; bạn soát và duyệt</h2>
+  <div class="body">
+    <div class="tline">
+      <div style="--c:var(--navy)"><small>0–5′</small><b>Claude Code lần đầu</b></div>
+      <div style="--c:var(--blue)"><small>5–15′</small><b>Requirement kiểm được</b></div>
+      <div style="--c:var(--teal)"><small>15–30′</small><b>Demo trên Toolshop</b></div>
+      <div style="--c:var(--teal)"><small>30–50′</small><b>Thực hành với spec</b></div>
+      <div style="--c:var(--pink)"><small>50–57′</small><b>Review và duyệt G1</b></div>
+      <div style="--c:var(--line)"><small>57–60′</small><b>Bài tập về nhà</b></div>
+    </div>
+    <div class="panel"><p class="lab">Nhắc lại buổi 1</p>
+      <ul class="pts"><li>AI viết trôi chảy nhưng có thể <b>bịa business rule</b>.</li><li>AI chỉ biết những gì bạn đưa cho nó: tài liệu là bối cảnh quan trọng nhất.</li><li>Tiêu chí đạt trong prompt cũng là checklist để bạn review.</li></ul></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s3"><section class="slide s0">
+  <div class="hd"><span class="chip">03</span><span class="sec">Mở đầu</span><span class="tp">Claude Code và skill</span><span class="min">0–5′</span></div>
+  <h2>Skill là một prompt có cấu trúc rất dài, được đóng gói sẵn</h2>
+  <div class="body g11">
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="panel"><p class="lab">Claude Code khác chat ở đâu</p>
+        <ul class="pts"><li>Tự mở trình duyệt, đọc file, chạy lệnh trên máy bạn</li><li>Ghi kết quả thành file trong thư mục làm việc</li><li>Xin phép trước khi làm việc quan trọng: <b>đọc kỹ rồi mới cho phép</b></li></ul></div>
+      <div class="tint"><p class="lab" style="color:var(--blue);margin-bottom:4px">Hôm nay dùng skill</p><p class="lead">requirement-analyst · bước 1 của quy trình</p></div>
+    </div>
+    <div><p class="lab">5 phần của prompt nằm trong SKILL.md</p>
+      <div class="parts">
+        <div><b>Vai trò</b><span>Bước 1 của quy trình test web</span></div>
+        <div><b>Bối cảnh</b><span>Tài liệu bạn chỉ định, cộng với trang web thật</span></div>
+        <div><b>Nhiệm vụ</b><span>7 việc: đọc tài liệu, xem trang, tách REQ, so sánh, gán trạng thái…</span></div>
+        <div><b>Định dạng</b><span>File <code>requirements.md</code> theo mẫu cố định</span></div>
+        <div><b>Tiêu chí đạt</b><span>“Không bao giờ ghi luật suy luận là Đã xác nhận”</span></div>
+      </div></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s4"><section class="slide s1">
+  <div class="hd"><span class="chip">04</span><span class="sec">Khái niệm</span><span class="tp">Requirement kiểm được</span><span class="min">5–15′</span></div>
+  <h2>Một requirement tốt viết ra được test case có kết quả đúng hoặc sai</h2>
+  <div class="body">
+    <div class="pairs">
+      <div><span class="no">Người dùng quản lý được giỏ hàng</span><i>→</i><span class="ok">Mỗi lần thêm vào giỏ được từ 1 đến 99 sản phẩm</span></div>
+      <div><span class="no">Tìm kiếm hoạt động tốt</span><i>→</i><span class="ok">Tìm “pliers” thì chỉ hiện sản phẩm có tên chứa “pliers”, kèm dòng “Searched for: pliers”</span></div>
+      <div><span class="no">Form liên hệ thân thiện với người dùng</span><i>→</i><span class="ok">Không chọn Subject hoặc bỏ trống Message thì không gửi được</span></div>
+      <div><span class="no">Mật khẩu phải đủ mạnh</span><i>→</i><span class="ok">Mật khẩu dưới 8 ký tự thì báo lỗi, không cho đăng ký</span></div>
+    </div>
+    <div class="tint"><p class="lead">Cách thử nhanh: đọc requirement xong, bạn có viết ngay được bước test và kết quả mong đợi không?</p></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s5"><section class="slide s1">
+  <div class="hd"><span class="chip">05</span><span class="sec">Khái niệm</span><span class="tp">Suy luận không phải yêu cầu</span><span class="min">5–15′</span></div>
+  <h2>Trang web cho biết nó đang làm gì, không cho biết nó phải làm gì</h2>
+  <div class="body">
+    <div class="flow">
+      <div><p class="lab">1</p><p>AI đọc trang web</p></div>
+      <div><p class="lab">2</p><p>Viết REQ theo đúng những gì trang làm</p></div>
+      <div><p class="lab">3</p><p>Viết test theo REQ đó</p></div>
+      <div style="background:var(--tpink)"><p class="lab pink">4</p><p>Test pass, nhưng không chứng minh trang đúng</p></div>
+    </div>
+    <div class="body g11" style="gap:20px">
+      <div class="panel"><p class="lab">Ví dụ trên Toolshop · trang đăng ký</p>
+        <p>Trang ghi rõ: mật khẩu ít nhất 8 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt.</p>
+        <p style="margin-top:8px"><span class="stat hoi">Cần hỏi</span> vì đó là trang tự mô tả, chưa ai có thẩm quyền xác nhận.</p></div>
+      <div class="panel"><p class="lab">Ví dụ trên Toolshop · trang liên hệ</p>
+        <p>File đính kèm chỉ nhận .txt và phải nặng đúng 0 KB.</p>
+        <p style="margin-top:8px"><span class="stat hoi">Cần hỏi</span> Luật thật hay là bug? Chỉ PO trả lời được.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s6"><section class="slide s1">
+  <div class="hd"><span class="chip">06</span><span class="sec">Khái niệm</span><span class="tp">4 trạng thái</span><span class="min">5–15′</span></div>
+  <h2>Mỗi requirement mang một trạng thái, và trạng thái quyết định có viết test hay không</h2>
+  <div class="body">
+    <table>
+      <thead><tr><th>Trạng thái</th><th>Từ đâu ra</th><th>Ví dụ trên Toolshop</th><th>Viết test?</th></tr></thead>
+      <tbody>
+        <tr><td><span class="stat ok">Đã xác nhận</span></td><td>Tài liệu, hoặc chuẩn mọi trang phải đạt</td><td>Ô mật khẩu che ký tự khi nhập</td><td>Có</td></tr>
+        <tr><td><span class="stat tam">Chấp nhận tạm</span></td><td>Hành vi hiển nhiên thấy trên trang</td><td>Tìm “pliers” ra 4 sản phẩm</td><td>Có, làm mốc so sánh khi trang thay đổi</td></tr>
+        <tr><td><span class="stat hoi">Cần hỏi</span></td><td>Luật nghiệp vụ đoán từ trang</td><td>Mỗi lần thêm vào giỏ 1–99 sản phẩm</td><td>Chưa, chờ PO trả lời</td></tr>
+        <tr><td><span class="stat bo">Bỏ</span></td><td>Không còn áp dụng</td><td>—</td><td>Không; giữ dòng, không xóa</td></tr>
+      </tbody>
+    </table>
+    <div class="tint"><p class="lead">Luật vàng: AI không bao giờ được tự ghi một luật nghiệp vụ suy luận là “Đã xác nhận”.</p></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s7"><section class="slide s2">
+  <div class="hd"><span class="chip">07</span><span class="sec">Demo</span><span class="tp">Giao việc cho Claude</span><span class="min">15–30′</span></div>
+  <h2>Một câu giao việc, Claude tự đi xem trang và viết requirement</h2>
+  <div class="body g11">
+    <div style="display:grid;gap:16px;align-content:start">
+      <div><p class="lab">Gõ vào Claude Code</p><div class="prompt">Phân tích requirement trang https://practicesoftwaretesting.com. Chưa có tài liệu. Chỉ phân tích trang công khai, không đăng nhập.</div></div>
+      <div><p class="lab">Claude làm</p>
+        <ol class="pts">
+          <li>Crawl trang: 21 giây, 14 trang, 26 trang sản phẩm</li>
+          <li>Mở từng form, đọc trường và dòng hướng dẫn</li>
+          <li>Viết <code>requirements.md</code>: REQ, luồng, câu hỏi cho PO</li>
+          <li>Vẽ <code>overview.html</code>: mind map và sơ đồ luồng</li>
+        </ol></div>
+    </div>
+    <figure class="shot"><img src="img/b02-toolshop.jpg" alt="Trang chủ Toolshop: thanh menu, bộ lọc giá, tìm kiếm và lưới sản phẩm"><figcaption>Trang thực hành Practice Software Testing (Toolshop)</figcaption></figure>
+  </div>
+</section></div>
+
+<div class="wrap" id="s8"><section class="slide s2">
+  <div class="hd"><span class="chip">08</span><span class="sec">Demo</span><span class="tp">Kết quả</span><span class="min">15–30′</span></div>
+  <h2>Kết quả: 28 requirement, trong đó 9 điều phải hỏi PO</h2>
+  <div class="body g64">
+    <figure class="shot"><img src="img/b02-overview.png" alt="Trang tổng quan: 28 điều cần kiểm tra, chia theo 9 nhóm chức năng và trạng thái"><figcaption>overview.html: đọc nhanh theo nhóm chức năng</figcaption></figure>
+    <div style="display:grid;gap:14px;align-content:start">
+      <div><span class="big">28</span> <b style="color:var(--ink)">requirement</b></div>
+      <div style="display:grid;gap:8px">
+        <p><span class="stat ok">4 Đã xác nhận</span> <span class="ks">toàn bộ từ chuẩn chung</span></p>
+        <p><span class="stat tam">15 Chấp nhận tạm</span></p>
+        <p><span class="stat hoi">9 Cần hỏi</span> <span class="ks">kèm 10 câu hỏi cho PO</span></p>
+      </div>
+      <div class="panel"><p class="lab">Để ý</p><ul class="pts"><li>Không có tài liệu nên không REQ nào nhờ tài liệu mà thành “Đã xác nhận”</li><li>Phần Phạm vi ghi rõ chỗ chưa phân tích: giỏ hàng, thanh toán, tài khoản</li></ul></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s9"><section class="slide s2">
+  <div class="hd"><span class="chip">09</span><span class="sec">Thực hành</span><span class="tp">Có tài liệu thì khác gì</span><span class="min">30–50′</span></div>
+  <h2>Thực hành: đưa thêm spec cho Claude, rồi tìm chỗ spec và trang lệch nhau</h2>
+  <div class="body g11">
+    <div style="display:grid;gap:16px;align-content:start">
+      <div><p class="lab">Bước 1 · gõ vào Claude Code</p><div class="prompt">Phân tích requirement trang https://practicesoftwaretesting.com. Tài liệu yêu cầu: [đường dẫn tới spec-toolshop.md]. Chỉ phân tích trang công khai, không đăng nhập.</div></div>
+      <div class="tint"><p class="lab" style="color:var(--blue);margin-bottom:4px">Đạt khi</p><p>Tìm được ít nhất 3 chỗ spec và trang lệch nhau. Mỗi chỗ ghi mã REQ, dòng spec và lý do.</p></div>
+    </div>
+    <div class="panel"><p class="lab">Bước 2 · soát requirements.md, tìm</p>
+      <ol class="pts">
+        <li>Spec nói một đằng, trang làm một nẻo</li>
+        <li>Spec có, nhưng chưa thấy trên trang</li>
+        <li>Trang có, nhưng spec không nhắc tới</li>
+        <li>REQ bị ghi “Đã xác nhận” mà không có dòng spec nào làm nguồn</li>
+      </ol>
+      <p class="ks" style="margin-top:12px">File <code>spec-toolshop.md</code> là spec giả lập do lớp cung cấp, không phải tài liệu thật của Toolshop.</p></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s10"><section class="slide s3">
+  <div class="hd"><span class="chip">10</span><span class="sec">Duyệt G1</span><span class="tp">Checklist trước khi duyệt</span><span class="min">50–57′</span></div>
+  <h2>Trước khi duyệt, soát 5 điều trong requirements.md</h2>
+  <div class="body g64">
+    <div class="panel">
+      <ol class="pts">
+        <li><b>Nguồn:</b> REQ “Đã xác nhận” nào cũng trỏ được về một dòng tài liệu hoặc chuẩn chung</li>
+        <li><b>Trạng thái:</b> không có luật nghiệp vụ suy luận nào bị ghi “Đã xác nhận”</li>
+        <li><b>Kiểm được:</b> mỗi mô tả viết được ngay bước test và kết quả mong đợi</li>
+        <li><b>Câu hỏi:</b> mỗi chỗ lệch hoặc chưa rõ đều có câu hỏi cho PO</li>
+        <li><b>Phạm vi:</b> ghi rõ phần nào chưa phân tích và vì sao</li>
+      </ol></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="tint"><p class="lab" style="color:var(--blue)">Bạn sửa trực tiếp được</p><p>Đổi trạng thái, viết lại mô tả, thêm câu hỏi. File là của bạn; AI chỉ viết bản nháp.</p></div>
+      <div class="panel"><p class="lab">Đầu file luôn có</p><p>Mục “Việc của bạn trước khi duyệt”: 2–5 việc cụ thể cho lần này.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s11"><section class="slide s3">
+  <div class="hd"><span class="chip">11</span><span class="sec">Duyệt G1</span><span class="tp">Tự tay duyệt</span><span class="min">50–57′</span></div>
+  <h2>Bạn tự duyệt G1 trong Terminal; Claude không duyệt thay được</h2>
+  <div class="body">
+    <div class="flow" style="--n:3">
+      <div><p class="lab">1 · Claude</p><p>Mở sẵn lệnh duyệt trong panel Terminal</p></div>
+      <div><p class="lab">2 · Bạn</p><p>Gõ tên mình (lần đầu) và gõ <code>G1</code> để xác nhận</p></div>
+      <div style="background:var(--tgreen)"><p class="lab">3 · Kết quả</p><p>Đầu file ghi dòng đã duyệt, kèm bản ghi trong <code>.approvals/</code></p></div>
+    </div>
+    <div class="prompt">Trạng thái hiện tại: chờ duyệt
+Tên của bạn (ghi vào dòng duyệt, chỉ hỏi lần đầu): <span class="k">Nguyễn Văn A</span>
+Đã review requirements.md? Gõ G1 để duyệt với tên "Nguyễn Văn A" (Enter để huỷ): <span class="k">G1</span>
+✅ G1 đã duyệt — Nguyễn Văn A — 2026-12-25 14:06 (requirements.md).</div>
+    <div class="body three">
+      <div><h3>Claude không gõ thay</h3><p>Dòng “Đã duyệt” do AI tự viết sẽ hiện 🔒 và không qua được gate.</p></div>
+      <div><h3>Sửa file thì mất duyệt</h3><p>Nội dung đổi sau khi duyệt thì phải duyệt lại.</p></div>
+      <div><h3>Duyệt lại G1 thì G2 cũng phải duyệt lại</h3><p>Bước sau luôn dựa trên bản bước trước đã duyệt.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s12"><section class="slide s3">
+  <div class="hd"><span class="chip">12</span><span class="sec">Duyệt G1</span><span class="tp">Bài tập về nhà</span><span class="min">57–60′</span></div>
+  <h2>Trước buổi 3: hỏi PO cho đúng, và làm sạch requirement</h2>
+  <div class="body g11">
+    <div class="panel"><p class="lab">1 · Viết 3 câu hỏi cho PO</p>
+      <p style="margin-bottom:10px">Chọn từ các REQ “Cần hỏi” trong file của bạn. Mỗi câu gồm:</p>
+      <ul class="pts"><li>Câu hỏi, trả lời được bằng một con số hoặc có / không</li><li>Mã REQ liên quan</li><li>Nếu đoán sai thì rủi ro gì cho người dùng</li></ul></div>
+    <div class="panel"><p class="lab">2 · Làm sạch requirements.md</p>
+      <ul class="pts"><li>Sửa ít nhất 2 REQ chưa kiểm được</li><li>Duyệt lại G1 sau khi sửa</li><li>Nộp file requirements.md và 3 câu hỏi</li></ul></div>
+  </div>
+  <div class="closing"><b>Buổi 3: thiết kế test case theo rủi ro, gate G2</b><span>Hẹn gặp lại</span></div>
+</section></div>
+
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

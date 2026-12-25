@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI trong Testing</title>
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="deck.css">
+<style>
+  main{max-width:1000px;margin:0 auto}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+  .list a,.list div{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--card);text-decoration:none;color:var(--text);min-height:110px;position:relative}
+  .list a:hover,.list a:focus-visible{border-color:var(--blue);outline:none;box-shadow:0 0 0 2px var(--tint)}
+  .list small{font-size:13px;font-weight:700;color:var(--blue)}
+  .list b{color:var(--ink);font-size:17px;line-height:1.3}
+  .list div{opacity:.6}.list div small{color:var(--muted)}
+  .list .gate{top:-9px}
+  .intro{display:grid;gap:10px;margin-bottom:26px}
+  .intro h1{font-size:clamp(30px,5vw,48px);line-height:1.08;color:var(--ink);letter-spacing:-.02em}
+</style>
+</head>
+<body>
+<header class="top">
+  <b>AI trong Testing · Khóa 10 buổi</b>
+  <button id="theme" title="Đổi nền">Nền tối</button>
+</header>
+<main>
+  <div class="intro">
+    <p class="kick" style="color:var(--blue);font-weight:700">Dành cho tester manual · bắt đầu từ đầu với AI</p>
+    <h1>AI trong Testing</h1>
+    <p class="ks">10 buổi × 60 phút, đi theo các bước công việc của tester. Nguyên tắc cả khóa: AI làm, bạn kiểm soát. Trong slide: ← → để chuyển, F để toàn màn hình, T để đổi nền.</p>
+  </div>
+  <nav class="list" aria-label="Các buổi học">
+    <a href="buoi-01.html"><small>Buổi 1</small><b>Làm quen với AI từ đầu</b><span class="ks">Chat, prompt có cấu trúc, an toàn khi dùng AI</span></a>
+    <a href="buoi-02.html"><span class="gate">G1</span><small>Buổi 2</small><b>Phân tích requirement với AI</b><span class="ks">Requirement kiểm được, suy luận không phải yêu cầu</span></a>
+    <div><span class="gate">G2</span><small>Buổi 3 · sắp có</small><b>Thiết kế test case theo rủi ro</b></div>
+    <div><small>Buổi 4 · sắp có</small><b>Tư duy automation</b></div>
+    <div><small>Buổi 5 · sắp có</small><b>Đọc hiểu Playwright</b></div>
+    <div><small>Buổi 6 · sắp có</small><b>AI agent và MCP</b></div>
+    <div><small>Buổi 7 · sắp có</small><b>Chạy test, đọc quality gate</b></div>
+    <div><span class="gate">G3</span><small>Buổi 8 · sắp có</small><b>Debug và self-heal</b></div>
+    <div><span class="gate">G4</span><small>Buổi 9 · sắp có</small><b>Bug report và release</b></div>
+    <div><small>Buổi 10 · sắp có</small><b>Bài cuối khóa</b></div>
+  </nav>
+  <p class="src" style="margin-top:28px">Tài liệu thực hành: <a href="tai-lieu/spec-toolshop.md">spec-toolshop.md</a> (spec giả lập dùng ở buổi 2). Trang thực hành: <a href="https://practicesoftwaretesting.com" rel="noopener">Practice Software Testing</a>.</p>
+</main>
+<script>
+{
+  const btn = document.getElementById('theme'), mq = matchMedia('(prefers-color-scheme: dark)');
+  const dark = () => (document.documentElement.dataset.theme || (mq.matches ? 'dark' : 'light')) === 'dark';
+  const label = () => { btn.textContent = dark() ? 'Nền sáng' : 'Nền tối'; };
+  btn.addEventListener('click', () => { const t = dark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {} label(); });
+  mq.addEventListener('change', label); label();
+}
+</script>
+</body>
+</html>
