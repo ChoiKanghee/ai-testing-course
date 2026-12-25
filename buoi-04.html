@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 4 · Tư duy automation</title>
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<header class="top">
+  <a href="index.html" title="Danh sách các buổi">☰ Mục lục</a><b>AI trong Testing · Buổi 4</b>
+  <nav aria-label="Các phần">
+    <a href="#s3">1 Khái niệm</a><a href="#s7">2 Kinh nghiệm</a><a href="#s9">3 Thực hành</a><a href="#s10">4 Duyệt lại G2</a>
+  </nav>
+  <button id="prev" aria-label="Slide trước">‹</button><span id="cnt">1/12</span><button id="next" aria-label="Slide sau">›</button>
+  <button id="theme" title="Phím T">Nền tối</button><button id="mode">Xem dạng cuộn</button><button id="fs" title="Phím F">Toàn màn hình</button>
+</header>
+<div id="prog" aria-hidden="true"></div>
+<main>
+
+<div class="wrap" id="s1"><section class="slide s0">
+  <div class="cover body">
+    <div>
+      <p class="kick">AI trong Testing · Khóa 10 buổi</p>
+      <h1>Tư duy automation: nên và không nên tự động hóa</h1>
+      <p class="who">Buổi 4 · 60 phút</p>
+      <p class="ks">Cần: test-plan.md của buổi 3 đã duyệt G2.</p>
+      <div class="agenda"><div><b>01</b>Máy kiểm khác người kiểm ở đâu</div><div><b>02</b>Chọn Playwright, AI lái trình duyệt hay làm tay</div><div><b>03</b>Phân loại test plan, duyệt lại G2</div></div>
+    </div>
+    <div class="mark" aria-hidden="true"><b>04</b><span>/ 10 buổi</span></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s2"><section class="slide s0">
+  <div class="hd"><span class="chip">02</span><span class="sec">Mở đầu</span><span class="tp">Hôm nay</span><span class="min">0–5′</span></div>
+  <h2>Hôm nay quyết định case nào giao cho máy, case nào giữ lại cho người</h2>
+  <div class="body">
+    <div class="tline">
+      <div style="--c:var(--navy)"><small>0–5′</small><b>Mở đầu</b></div>
+      <div style="--c:var(--blue)"><small>5–15′</small><b>Máy kiểm, người kiểm, 4 tiêu chí</b></div>
+      <div style="--c:var(--teal)"><small>15–30′</small><b>Kinh nghiệm thật</b></div>
+      <div style="--c:var(--teal)"><small>30–50′</small><b>Thực hành phân loại</b></div>
+      <div style="--c:var(--pink)"><small>50–57′</small><b>Duyệt lại G2</b></div>
+      <div style="--c:var(--line)"><small>57–60′</small><b>Bài tập về nhà</b></div>
+    </div>
+    <div class="panel"><p class="lab">Nhắc lại buổi 3</p>
+      <ul class="pts"><li>Rủi ro = xác suất × tác động; ưu tiên quyết định khi nào chạy, không quyết định có test hay không.</li><li>Mỗi test case có cột <b>Tool</b>: <code>PW</code> hoặc <code>MCP</code>. Hôm nay học cách chọn.</li><li>Công cụ soát độ phủ phải còn 0 chỗ sót trước khi duyệt.</li></ul></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s3"><section class="slide s1">
+  <div class="hd"><span class="chip">03</span><span class="sec">Khái niệm</span><span class="tp">Máy kiểm khác người kiểm</span><span class="min">5–15′</span></div>
+  <h2>Máy chỉ kiểm đúng những gì được viết ra; người kiểm thấy cả cái không ai dặn</h2>
+  <div class="body g11">
+    <div class="tint"><p class="lab" style="color:var(--blue)">Người test manual</p>
+      <ul class="pts"><li>Thấy ảnh vỡ, chữ sai chính tả, nút lệch dù không có trong test case</li><li>Cảm được trang chậm, khó dùng</li><li>Chạy lần thứ 50 thì mệt và dễ bỏ sót</li></ul></div>
+    <div class="panel"><p class="lab">Script tự động</p>
+      <ul class="pts"><li>Chỉ so đúng phần “Kỳ vọng” đã viết</li><li>Chạy 100 lần vẫn y hệt, chạy lúc nửa đêm cũng được</li><li>Không thấy gì nằm ngoài phần được dặn</li></ul></div>
+  </div>
+  <div class="tpink"><p class="lab pink" style="margin-bottom:4px">Ví dụ trên Toolshop · TC-014</p><p>Kỳ vọng: “biểu tượng giỏ hiện số 2”. Nếu ảnh sản phẩm bị vỡ, test này vẫn pass.</p></div>
+</section></div>
+
+<div class="wrap" id="s4"><section class="slide s1">
+  <div class="hd"><span class="chip">04</span><span class="sec">Khái niệm</span><span class="tp">4 tiêu chí</span><span class="min">5–15′</span></div>
+  <h2>Nên tự động hóa khi case chạy nhiều lần, ổn định, đáng giá và rẻ để bảo trì</h2>
+  <div class="body" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="panel"><p class="lab">1 · Tần suất</p><p class="lead">Có phải chạy lại nhiều lần không?</p><p class="ks" style="margin-top:6px">Toolshop: đăng nhập sai (TC-018, P0) chạy mỗi lần sửa code → nên tự động.</p></div>
+    <div class="panel"><p class="lab">2 · Ổn định</p><p class="lead">Giao diện và dữ liệu có hay đổi không?</p><p class="ks" style="margin-top:6px">Toolshop: bảng “live shop activity” đổi liên tục → khó viết kỳ vọng cố định.</p></div>
+    <div class="panel"><p class="lab">3 · Giá trị</p><p class="lead">Hỏng thì có nghiêm trọng không?</p><p class="ks" style="margin-top:6px">Toolshop: thêm vào giỏ sai (P0) đáng tự động; đổi ngôn ngữ (P3) thì không vội.</p></div>
+    <div class="panel"><p class="lab">4 · Chi phí bảo trì</p><p class="lead">Script có dễ vỡ khi trang đổi không?</p><p class="ks" style="margin-top:6px">Toolshop: test dựa vào thứ tự sản phẩm trên trang 1 sẽ vỡ ngay khi có hàng mới.</p></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s5"><section class="slide s1">
+  <div class="hd"><span class="chip">05</span><span class="sec">Khái niệm</span><span class="tp">Ba lựa chọn</span><span class="min">5–15′</span></div>
+  <h2>Mỗi case đi một trong ba đường: Playwright, AI lái trình duyệt, hoặc làm tay</h2>
+  <div class="body">
+    <table>
+      <thead><tr><th></th><th><code style="background:none;color:inherit">PW</code> · Playwright</th><th><code style="background:none;color:inherit">MCP</code> · AI lái trình duyệt</th><th>Làm tay</th></tr></thead>
+      <tbody>
+        <tr><td>Chạy thế nào</td><td>Script sinh sẵn, máy chạy</td><td>AI làm theo cột “Các bước” trên Chrome thật</td><td>Bạn tự làm</td></tr>
+        <tr><td>Hợp với</td><td>Luồng ổn định: đăng nhập, form, điều hướng, kiểm lỗi nhập</td><td>Trang đổi liên tục, widget, kéo thả, cần quan sát tại chỗ</td><td>Đánh giá bằng mắt, trải nghiệm, kiểm một lần</td></tr>
+        <tr><td>Ví dụ Toolshop</td><td>TC-009 sắp xếp theo giá</td><td>TC-025 mở và đóng các widget chat, live activity</td><td>Ảnh sản phẩm có đúng là món hàng không</td></tr>
+        <tr><td>Chi phí</td><td>Nhanh, lặp lại được, chạy tự động được</td><td>Chậm hơn, cần MCP kết nối; không kết nối thì báo bỏ qua</td><td>Tốn công mỗi lần chạy</td></tr>
+      </tbody>
+    </table>
+    <div class="tint"><p class="lead">Kết quả của cả PW và MCP đều gộp vào cùng một quality gate ở buổi 7.</p></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s6"><section class="slide s1">
+  <div class="hd"><span class="chip">06</span><span class="sec">Khái niệm</span><span class="tp">Test plan demo đã chọn thế nào</span><span class="min">5–15′</span></div>
+  <h2>Trong 33 case của plan demo, AI chọn 30 Playwright, 3 AI lái trình duyệt, 0 làm tay</h2>
+  <div class="body g2">
+    <div style="display:grid;gap:12px;align-content:start">
+      <div><span class="big">30</span> <b style="color:var(--ink)">Playwright</b></div>
+      <div><span class="big" style="font-size:clamp(32px,3.6vw,46px)">3</span> <b style="color:var(--ink)">AI lái trình duyệt</b> <span class="ks">· 0 làm tay</span></div>
+      <div class="tpink"><p class="lab pink" style="margin-bottom:4px">Câu hỏi cho lớp</p><p>Plan không có case làm tay nào. Có thật là mọi thứ đều đáng tự động hóa?</p></div>
+    </div>
+    <table>
+      <thead><tr><th>Case MCP</th><th>Vì sao không dùng Playwright</th></tr></thead>
+      <tbody>
+        <tr><td>TC-015 · So sánh sản phẩm</td><td>Chưa biết giao diện so sánh hiện ra thế nào, cần quan sát tại chỗ</td></tr>
+        <tr><td>TC-025 · Mở, đóng các widget</td><td>Chat và live activity đổi nội dung liên tục</td></tr>
+        <tr><td>TC-030 · Hiệu năng trang chủ</td><td>Chạy Lighthouse qua Chrome thật; chưa có ngưỡng đạt</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section></div>
+
+<div class="wrap" id="s7"><section class="slide s2">
+  <div class="hd"><span class="chip">07</span><span class="sec">Kinh nghiệm</span><span class="tp">Automation thất bại vì đâu</span><span class="min">15–30′</span></div>
+  <h2>Bốn kiểu thất bại hay gặp khi tự động hóa, và cách tránh</h2>
+  <div class="body" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="tpink"><p class="lab pink">Tự động hóa mọi thứ</p><p>Bộ test chạy 2 tiếng, không ai chờ nổi nên không ai chạy.</p><p class="ks" style="margin-top:6px">Tránh: chọn theo rủi ro; P0 chạy mỗi lần sửa code, phần còn lại chạy đêm.</p></div>
+    <div class="tpink"><p class="lab pink">Locator dễ vỡ</p><p>Đổi một class CSS là hàng chục test đỏ cùng lúc.</p><p class="ks" style="margin-top:6px">Tránh: tìm phần tử theo vai trò và nhãn, như người dùng nhìn thấy (buổi 5).</p></div>
+    <div class="tpink"><p class="lab pink">Test chập chờn (flaky)</p><p>Lúc pass lúc fail, dần dần mọi người quen bỏ qua cả fail thật.</p><p class="ks" style="margin-top:6px">Tránh: chờ theo điều kiện, không chờ cứng số giây; toolkit tự đánh dấu case lật kết quả (buổi 8).</p></div>
+    <div class="tpink"><p class="lab pink">Dữ liệu dùng chung</p><p>Test này xóa đúng dữ liệu test kia cần.</p><p class="ks" style="margin-top:6px">Tránh: mỗi test tự tạo dữ liệu riêng và tự dọn sau khi chạy.</p></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s8"><section class="slide s2">
+  <div class="hd"><span class="chip">08</span><span class="sec">Kinh nghiệm</span><span class="tp">Team đã có test case Excel</span><span class="min">15–30′</span></div>
+  <h2>Có sẵn file Excel test case? Toolkit đánh giá từng case nên tự động hóa hay không</h2>
+  <div class="body g64">
+    <table>
+      <thead><tr><th>Quyết định</th><th>Nghĩa là</th><th>Cột Automation</th></tr></thead>
+      <tbody>
+        <tr><td><code>auto</code></td><td>Tự động hóa toàn bộ</td><td>Automated</td></tr>
+        <tr><td><code>partial</code></td><td>Tự động một phần, phần còn lại làm tay</td><td>Automated</td></tr>
+        <tr><td><code>manual</code></td><td>Để làm tay, kèm lý do</td><td>Not Automated</td></tr>
+        <tr><td><code>need_info</code></td><td>Thiếu thông tin để quyết định (dữ liệu, kỳ vọng chưa đo được…)</td><td>Not Automated</td></tr>
+      </tbody>
+    </table>
+    <div style="display:grid;gap:14px;align-content:start">
+      <div class="panel"><p class="lab">Skill test-case-import</p><ul class="pts"><li>Nhập file .xlsx của team</li><li>Chỉ ra case thiếu dữ liệu, kỳ vọng không đo được</li><li>Đề xuất bổ sung; bạn nhận hay bỏ từng đề xuất</li><li>Ghi kết quả ngược vào file Excel</li></ul></div>
+      <div class="tint"><p>Quyết định cuối vẫn là của tester, và cũng dừng ở một gate để duyệt.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s9"><section class="slide s2">
+  <div class="hd"><span class="chip">09</span><span class="sec">Thực hành</span><span class="tp">Phân loại test plan</span><span class="min">30–50′</span></div>
+  <h2>Thực hành: xem lại cột Tool từng case, và tự quyết case nào giữ lại cho người</h2>
+  <div class="body g11">
+    <div class="panel"><p class="lab">Làm 4 việc trong test-plan.md</p>
+      <ol class="pts">
+        <li>Với mỗi case P0 và P1, hỏi 4 câu: tần suất, ổn định, giá trị, chi phí bảo trì</li>
+        <li>Đổi Tool ít nhất 1 case, ghi lý do một câu vào cột “Mô tả”</li>
+        <li>Chuyển ít nhất 1 case sang mục “không test” với lý do “kiểm bằng tay”</li>
+        <li>Nhờ Claude chạy lại công cụ soát độ phủ cho tới khi còn 0 chỗ sót</li>
+      </ol></div>
+    <div style="display:grid;gap:14px;align-content:start">
+      <div class="tint"><p class="lab" style="color:var(--blue);margin-bottom:4px">Đạt khi</p><p>Mỗi thay đổi có lý do dựa trên ít nhất một trong 4 tiêu chí, và công cụ soát độ phủ báo 0 chỗ sót.</p></div>
+      <div class="panel"><p class="lab">Gợi ý để bắt đầu</p><ul class="pts"><li>Case P3 nào chỉ cần nhìn một lần mỗi đợt phát hành?</li><li>Case nào chưa có ngưỡng đạt, nên chưa thể tự động?</li><li>Case nào phụ thuộc thứ tự sản phẩm hay dữ liệu hay đổi?</li></ul></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s10"><section class="slide s3">
+  <div class="hd"><span class="chip">10</span><span class="sec">Duyệt lại G2</span><span class="tp">Sửa test plan thì mất duyệt</span><span class="min">50–57′</span></div>
+  <h2>Chỉ cần đổi một ô trong test plan, G2 mất duyệt và bước chạy test từ chối</h2>
+  <div class="body">
+    <div class="flow" style="--n:3">
+      <div><p class="lab">1 · Trước</p><p>G2 ✅ đã duyệt</p></div>
+      <div style="background:var(--tpink)"><p class="lab pink">2 · Đổi Tool của TC-003</p><p>Từ <code>PW</code> sang <code>MCP</code></p></div>
+      <div><p class="lab">3 · Sau</p><p>G2 🔒 chưa qua, phải duyệt lại</p></div>
+    </div>
+    <div class="prompt">G2 test-plan.md  🔒 chưa qua: test-plan.md: nội dung đã đổi sau khi tester duyệt lúc 2026-12-25 14:51 — cần review và duyệt lại
+
+$ npx playwright test …
+G2 chưa qua: test-plan.md: nội dung đã đổi sau khi tester duyệt lúc 2026-12-25 14:51 — cần review và duyệt lại.</div>
+    <div class="tint"><p>Dòng “Đã duyệt” trong file vẫn còn nguyên, nhưng gate so nội dung với bản bạn đã duyệt. Vì vậy không ai sửa lén test plan sau khi bạn duyệt được.</p></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s11"><section class="slide s3">
+  <div class="hd"><span class="chip">11</span><span class="sec">Duyệt lại G2</span><span class="tp">Checklist lần này</span><span class="min">50–57′</span></div>
+  <h2>Trước khi duyệt lại G2, soát 4 điều cho cột Tool</h2>
+  <div class="body g64">
+    <div class="panel">
+      <ol class="pts">
+        <li><b>P0:</b> mọi case P0 vẫn được tự động hóa, trừ khi có lý do rất rõ</li>
+        <li><b>MCP:</b> case nào cần AI lái trình duyệt đều có lý do; máy có Chrome và MCP đã kết nối</li>
+        <li><b>Làm tay:</b> mỗi case bỏ khỏi bảng đều nằm ở mục “không test” với lý do</li>
+        <li><b>Độ phủ:</b> công cụ soát độ phủ báo 0 chỗ sót</li>
+      </ol></div>
+    <div class="tint"><p class="lab" style="color:var(--blue)">Rồi duyệt như buổi 3</p><p>Claude mở lệnh trong panel Terminal, bạn gõ <code>G2</code>. Từ buổi 5, script chỉ được sinh từ bản test plan đã duyệt này.</p></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s12"><section class="slide s3">
+  <div class="hd"><span class="chip">12</span><span class="sec">Duyệt lại G2</span><span class="tp">Bài tập về nhà</span><span class="min">57–60′</span></div>
+  <h2>Trước buổi 5: áp 4 tiêu chí vào công việc thật của bạn</h2>
+  <div class="body g11">
+    <div class="panel"><p class="lab">1 · 10 case manual ở công ty</p>
+      <p style="margin-bottom:10px">Chọn 10 test case bạn đang chạy bằng tay. Với mỗi case ghi:</p>
+      <ul class="pts"><li>Tần suất, ổn định, giá trị, chi phí bảo trì: cao / thấp</li><li>Quyết định: tự động hóa, để làm tay, hay cần thêm thông tin</li><li>Một câu lý do</li></ul>
+      <p class="ks pink" style="margin-top:10px">Không ghi thông tin mật của dự án.</p></div>
+    <div class="panel"><p class="lab">2 · Test plan của khóa</p>
+      <ul class="pts"><li>Xong 4 việc của phần thực hành</li><li>G1 và G2 cùng ✅</li><li>Nộp test-plan.md</li></ul></div>
+  </div>
+  <div class="closing"><b>Buổi 5: đọc hiểu Playwright, không cần biết code</b><span>Hẹn gặp lại</span></div>
+</section></div>
+
+</main>
+<script src="deck.js"></script>
+</body>
+</html>
