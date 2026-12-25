@@ -170,20 +170,27 @@ Mọi P0 pass, nhưng tỉ lệ pass P1 là 80%, dưới ngưỡng 95%. Chỉ ph
 
 <div class="wrap" id="s9"><section class="slide s2">
   <div class="hd"><span class="chip">09</span><span class="sec">Demo</span><span class="tp">Dấu hiệu lạ</span><span class="min">15–30′</span></div>
-  <h2>23 dòng dấu hiệu lạ cùng một lỗi đang che mất 2 tín hiệu thật</h2>
+  <h2>Tín hiệu thật dễ chìm giữa lỗi lặp; từ bản 0.10.1, báo cáo gộp lỗi lặp và đưa lỗi nặng lên đầu</h2>
   <div class="body g11">
-    <div class="panel"><p class="lab">23 case đã pass đều ghi</p>
-      <pre class="code" style="margin:6px 0">console: Failed to load resource:
-  status of 401 ()
-console: ERROR {message: Unauthorized}</pre>
-      <p style="font-size:15px">Cùng một nguyên nhân: khách chưa đăng nhập mà trang vẫn gọi <code>/users/me</code>. Đây là REQ-028, đang chờ PO.</p></div>
-    <div style="display:grid;gap:12px;align-content:start">
-      <div class="tpink"><p class="lab pink">Tín hiệu thật bị chìm</p>
-        <p style="font-size:15px"><b>TC-001:</b> <code>TypeError: Cannot read properties of undefined (reading 'name')</code></p>
-        <p style="font-size:15px;margin-top:6px"><b>TC-023:</b> <code>HTTP 500 GET /users/refresh</code></p></div>
-      <div class="panel"><p class="lab">Số đo hiệu năng cũng dao động</p><p style="font-size:15px">TC-030 trong cùng một ngày: LCP 992 ms, rồi 1.943 ms. Cần ngưỡng và nhiều lần đo trước khi kết luận.</p></div>
-    </div>
+    <div class="tpink"><p class="lab pink">Trước · toolkit 0.10.0</p>
+      <pre class="code" style="margin:6px 0">🔎 TC-004 [P0] … status of 401 ()
+🔎 TC-014 [P0] … status of 401 ()
+🔎 TC-016 [P0] … status of 401 ()
+   … 20 dòng giống hệt …
+🔎 TC-023 [P0] … 401 … HTTP 500 /users/refresh
+🔎 TC-001 [P1] … 401 … TypeError: …</pre>
+      <p style="font-size:15px">23 dòng cùng một lỗi 401; lỗi 500 và TypeError nằm lẫn bên trong.</p></div>
+    <div class="tgreen"><p class="lab">Sau · toolkit 0.10.1</p>
+      <pre class="code" style="margin:6px 0">2 tín hiệu hiếm + 2 lỗi lặp ở 23 TC
+🔎 TC-023 [P0] Server trả lỗi 5xx:
+   HTTP 500 GET /users/refresh
+🔎 TC-001 [P1] Lỗi JavaScript:
+   TypeError: Cannot read properties …
+🔎 23 TC  … status of 401 ()
+🔎 23 TC  ERROR {message: Unauthorized}</pre>
+      <p style="font-size:15px">Lỗi 401 lặp là REQ-028 đang chờ PO; hai tín hiệu đầu mới là thứ cần xem ngay.</p></div>
   </div>
+  <p class="src">Số đo hiệu năng cũng dao động: TC-030 trong cùng một ngày đo LCP 992 ms, rồi 1.943 ms. Cần ngưỡng và nhiều lần đo trước khi kết luận.</p>
 </section></div>
 
 <div class="wrap" id="s10"><section class="slide s2">
