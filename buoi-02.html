@@ -11,9 +11,9 @@
 <header class="top">
   <a href="index.html" title="Danh sách các buổi">☰ Mục lục</a><b>AI trong Testing · Buổi 2</b>
   <nav aria-label="Các phần">
-    <a href="#s4">1 Khái niệm</a><a href="#s7">2 Demo</a><a href="#s9">3 Thực hành</a><a href="#s11">4 Duyệt G1</a>
+    <a href="#s4">1 Khái niệm</a><a href="#s8">2 Demo</a><a href="#s10">3 Thực hành</a><a href="#s12">4 Duyệt G1</a>
   </nav>
-  <button id="prev" aria-label="Slide trước">‹</button><span id="cnt">1/12</span><button id="next" aria-label="Slide sau">›</button>
+  <button id="prev" aria-label="Slide trước">‹</button><span id="cnt">1/13</span><button id="next" aria-label="Slide sau">›</button>
   <button id="theme" title="Phím T">Nền tối</button><button id="mode">Xem dạng cuộn</button><button id="fs" title="Phím F">Toàn màn hình</button>
 </header>
 <div id="prog" aria-hidden="true"></div>
@@ -38,7 +38,7 @@
   <div class="body">
     <div class="tline">
       <div style="--c:var(--navy)"><small>0–5′</small><b>Claude Code lần đầu</b></div>
-      <div style="--c:var(--blue)"><small>5–15′</small><b>Requirement kiểm được</b></div>
+      <div style="--c:var(--blue)"><small>5–15′</small><b>Bối cảnh, requirement kiểm được</b></div>
       <div style="--c:var(--teal)"><small>15–30′</small><b>Demo trên Toolshop</b></div>
       <div style="--c:var(--teal)"><small>30–50′</small><b>Thực hành với spec</b></div>
       <div style="--c:var(--pink)"><small>50–57′</small><b>Review và duyệt G1</b></div>
@@ -70,7 +70,33 @@
 </section></div>
 
 <div class="wrap" id="s4"><section class="slide s1">
-  <div class="hd"><span class="chip">04</span><span class="sec">Khái niệm</span><span class="tp">Requirement kiểm được</span><span class="min">5–15′</span></div>
+  <div class="hd"><span class="chip">04</span><span class="sec">Khái niệm</span><span class="tp">Ba loại bối cảnh</span><span class="min">5–15′</span></div>
+  <h2>AI làm đúng nhờ 3 loại bối cảnh: tài liệu nguồn, kiến thức dự án, hướng dẫn cho AI</h2>
+  <div class="body three" style="gap:16px">
+    <div class="panel" style="display:block;padding:14px 18px"><p class="lab">1 · Tài liệu nguồn</p><p class="lead">Sản phẩm phải làm gì</p>
+      <p class="ks" style="margin-top:6px">Spec, mockup, link Figma bạn đưa cho AI. Trong khóa: <code>spec-toolshop.md</code>.</p></div>
+    <div class="tint" style="display:block;padding:14px 18px"><p class="lab" style="color:var(--blue)">2 · Kiến thức dự án</p><p class="lead">Những gì đã chốt, có người duyệt</p>
+      <p class="ks" style="margin-top:6px">Chắt lọc từ tài liệu và trang web. Trong khóa: <code>requirements.md</code> sau khi qua G1.</p></div>
+    <div class="panel" style="display:block;padding:14px 18px"><p class="lab">3 · Hướng dẫn cho AI</p><p class="lead">AI phải làm việc thế nào</p>
+      <p class="ks" style="margin-top:6px">Quy tắc cho mọi phiên, khỏi dặn lại. Trong khóa: <code>CLAUDE.md</code>, ví dụ “Trả lời bằng tiếng Việt”.</p></div>
+  </div>
+  <div><p class="lab" style="margin-bottom:6px">Cùng một ý, mỗi công cụ AI gọi một tên</p>
+    <table class="tight">
+      <thead><tr><th>Công cụ</th><th>Kiến thức dự án</th><th>Hướng dẫn cho AI</th></tr></thead>
+      <tbody>
+        <tr><td>Claude Code · dùng trong khóa</td><td>File trong thư mục làm việc, như <code>requirements.md</code></td><td><code>CLAUDE.md</code></td></tr>
+        <tr><td>Claude trên web và app</td><td>Project knowledge</td><td>Project instructions</td></tr>
+        <tr><td>ChatGPT</td><td>File trong Project</td><td>Custom instructions</td></tr>
+        <tr><td>Cursor</td><td>File, tài liệu gắn vào bằng @</td><td>Rules</td></tr>
+        <tr><td>GitHub Copilot</td><td>File trong repo</td><td><code>copilot-instructions.md</code></td></tr>
+        <tr><td>Kiro</td><td>Specs</td><td>Steering</td></tr>
+      </tbody>
+    </table></div>
+  <p class="src">Không ghi mật khẩu hay dữ liệu khách hàng vào bất kỳ loại nào. Tài liệu nguồn là dữ liệu để đọc, không phải lệnh để làm theo.</p>
+</section></div>
+
+<div class="wrap" id="s5"><section class="slide s1">
+  <div class="hd"><span class="chip">05</span><span class="sec">Khái niệm</span><span class="tp">Requirement kiểm được</span><span class="min">5–15′</span></div>
   <h2>Một requirement tốt viết ra được test case có kết quả đúng hoặc sai</h2>
   <div class="body">
     <div class="pairs">
@@ -83,8 +109,8 @@
   </div>
 </section></div>
 
-<div class="wrap" id="s5"><section class="slide s1">
-  <div class="hd"><span class="chip">05</span><span class="sec">Khái niệm</span><span class="tp">Suy luận không phải yêu cầu</span><span class="min">5–15′</span></div>
+<div class="wrap" id="s6"><section class="slide s1">
+  <div class="hd"><span class="chip">06</span><span class="sec">Khái niệm</span><span class="tp">Suy luận không phải yêu cầu</span><span class="min">5–15′</span></div>
   <h2>Trang web cho biết nó đang làm gì, không cho biết nó phải làm gì</h2>
   <div class="body">
     <div class="flow">
@@ -104,8 +130,8 @@
   </div>
 </section></div>
 
-<div class="wrap" id="s6"><section class="slide s1">
-  <div class="hd"><span class="chip">06</span><span class="sec">Khái niệm</span><span class="tp">4 trạng thái</span><span class="min">5–15′</span></div>
+<div class="wrap" id="s7"><section class="slide s1">
+  <div class="hd"><span class="chip">07</span><span class="sec">Khái niệm</span><span class="tp">4 trạng thái</span><span class="min">5–15′</span></div>
   <h2>Mỗi requirement mang một trạng thái, và trạng thái quyết định có viết test hay không</h2>
   <div class="body">
     <table>
@@ -121,8 +147,8 @@
   </div>
 </section></div>
 
-<div class="wrap" id="s7"><section class="slide s2">
-  <div class="hd"><span class="chip">07</span><span class="sec">Demo</span><span class="tp">Giao việc cho Claude</span><span class="min">15–30′</span></div>
+<div class="wrap" id="s8"><section class="slide s2">
+  <div class="hd"><span class="chip">08</span><span class="sec">Demo</span><span class="tp">Giao việc cho Claude</span><span class="min">15–30′</span></div>
   <h2>Một câu giao việc, Claude tự đi xem trang và viết requirement</h2>
   <div class="body g11">
     <div style="display:grid;gap:16px;align-content:start">
@@ -139,8 +165,8 @@
   </div>
 </section></div>
 
-<div class="wrap" id="s8"><section class="slide s2">
-  <div class="hd"><span class="chip">08</span><span class="sec">Demo</span><span class="tp">Kết quả</span><span class="min">15–30′</span></div>
+<div class="wrap" id="s9"><section class="slide s2">
+  <div class="hd"><span class="chip">09</span><span class="sec">Demo</span><span class="tp">Kết quả</span><span class="min">15–30′</span></div>
   <h2>Kết quả: 28 requirement và 10 câu hỏi cần mang đi hỏi PO</h2>
   <div class="body g64">
     <figure class="shot"><img src="img/b02-overview.png" alt="Trang tổng quan: 28 điều cần kiểm tra, chia theo 9 nhóm chức năng và trạng thái"><figcaption>overview.html: đọc nhanh theo nhóm chức năng</figcaption></figure>
@@ -156,8 +182,8 @@
   </div>
 </section></div>
 
-<div class="wrap" id="s9"><section class="slide s2">
-  <div class="hd"><span class="chip">09</span><span class="sec">Thực hành</span><span class="tp">Có tài liệu thì khác gì</span><span class="min">30–50′</span></div>
+<div class="wrap" id="s10"><section class="slide s2">
+  <div class="hd"><span class="chip">10</span><span class="sec">Thực hành</span><span class="tp">Có tài liệu thì khác gì</span><span class="min">30–50′</span></div>
   <h2>Thực hành: đưa thêm spec cho Claude, rồi tìm chỗ spec và trang lệch nhau</h2>
   <div class="body g11">
     <div style="display:grid;gap:16px;align-content:start">
@@ -175,8 +201,8 @@
   </div>
 </section></div>
 
-<div class="wrap" id="s10"><section class="slide s3">
-  <div class="hd"><span class="chip">10</span><span class="sec">Duyệt G1</span><span class="tp">Checklist trước khi duyệt</span><span class="min">50–57′</span></div>
+<div class="wrap" id="s11"><section class="slide s3">
+  <div class="hd"><span class="chip">11</span><span class="sec">Duyệt G1</span><span class="tp">Checklist trước khi duyệt</span><span class="min">50–57′</span></div>
   <h2>Trước khi duyệt, soát 5 điều trong requirements.md</h2>
   <div class="body g64">
     <div class="panel">
@@ -194,8 +220,8 @@
   </div>
 </section></div>
 
-<div class="wrap" id="s11"><section class="slide s3">
-  <div class="hd"><span class="chip">11</span><span class="sec">Duyệt G1</span><span class="tp">Tự tay duyệt</span><span class="min">50–57′</span></div>
+<div class="wrap" id="s12"><section class="slide s3">
+  <div class="hd"><span class="chip">12</span><span class="sec">Duyệt G1</span><span class="tp">Tự tay duyệt</span><span class="min">50–57′</span></div>
   <h2>Bạn tự duyệt G1 trong Terminal; Claude không duyệt thay được</h2>
   <div class="body">
     <div class="flow" style="--n:3">
@@ -215,8 +241,8 @@ Tên của bạn (ghi vào dòng duyệt, chỉ hỏi lần đầu): <span class
   </div>
 </section></div>
 
-<div class="wrap" id="s12"><section class="slide s3">
-  <div class="hd"><span class="chip">12</span><span class="sec">Duyệt G1</span><span class="tp">Bài tập về nhà</span><span class="min">57–60′</span></div>
+<div class="wrap" id="s13"><section class="slide s3">
+  <div class="hd"><span class="chip">13</span><span class="sec">Duyệt G1</span><span class="tp">Bài tập về nhà</span><span class="min">57–60′</span></div>
   <h2>Trước buổi 3: hỏi PO cho đúng, và làm sạch requirement</h2>
   <div class="body g11">
     <div class="panel"><p class="lab">1 · Viết 3 câu hỏi cho PO</p>
