@@ -121,23 +121,31 @@
 </section></div>
 
 <div class="wrap" id="s8"><section class="slide s2">
-  <div class="hd"><span class="chip">08</span><span class="sec">Kinh nghiệm</span><span class="tp">Team đã có test case Excel</span><span class="min">15–30′</span></div>
-  <h2>Có sẵn file Excel test case? Toolkit đánh giá từng case nên tự động hóa hay không</h2>
+  <div class="hd"><span class="chip">08</span><span class="sec">Kinh nghiệm</span><span class="tp">4 loại quyết định tự động hóa</span><span class="min">15–30′</span></div>
+  <h2>Mỗi test case được xếp vào 1 trong 4 loại: tự động, hybrid, làm tay, cần thêm thông tin</h2>
   <div class="body g64">
-    <table>
-      <thead><tr><th>Quyết định</th><th>Nghĩa là</th><th>Cột Automation</th></tr></thead>
+    <table class="tight">
+      <thead><tr><th>Loại</th><th>Nghĩa là</th><th>Ví dụ Toolshop</th><th>Cột Automation</th></tr></thead>
       <tbody>
-        <tr><td><code>auto</code></td><td>Tự động hóa toàn bộ</td><td>Automated</td></tr>
-        <tr><td><code>partial</code></td><td>Tự động một phần, phần còn lại làm tay</td><td>Automated</td></tr>
-        <tr><td><code>manual</code></td><td>Để làm tay, kèm lý do</td><td>Not Automated</td></tr>
-        <tr><td><code>need_info</code></td><td>Thiếu thông tin để quyết định (dữ liệu, kỳ vọng chưa đo được…)</td><td>Not Automated</td></tr>
+        <tr><td><code>auto</code><br>Tự động</td><td style="white-space:normal">Mọi kỳ vọng so được đúng sai bằng máy; script chạy và tự cho kết quả</td><td style="white-space:normal">Đăng nhập sai thì báo lỗi, vẫn ở trang đăng nhập</td><td>Automated</td></tr>
+        <tr><td><code>hybrid</code><br>Hybrid</td><td style="white-space:normal">Script chạy tự động phần đo được; phần cần phán đoán do người chấm, hoặc AI chấm theo hướng dẫn chấm điểm</td><td style="white-space:normal">Hỏi chatbot tìm kìm cắt dây (xem bên phải)</td><td>Hybrid</td></tr>
+        <tr><td><code>manual</code><br>Làm tay</td><td style="white-space:normal">Không đáng hoặc không thể tự động: đánh giá bằng mắt, chỉ chạy một lần, script quá dễ vỡ; kèm lý do</td><td style="white-space:normal">Bản dịch tiếng Tây Ban Nha có đúng và tự nhiên không</td><td>Not Automated</td></tr>
+        <tr><td><code>need_info</code><br>Cần thêm thông tin</td><td style="white-space:normal">Chưa quyết được: thiếu dữ liệu test, kỳ vọng chưa đo được; hỏi xong mới xếp loại</td><td style="white-space:normal">“Trang chủ tải nhanh” nhưng chưa có ngưỡng bao nhiêu giây</td><td>Not Automated</td></tr>
       </tbody>
     </table>
-    <div style="display:grid;gap:14px;align-content:start">
-      <div class="panel"><p class="lab">Skill test-case-import</p><ul class="pts"><li>Nhập file .xlsx của team</li><li>Chỉ ra case thiếu dữ liệu, kỳ vọng không đo được</li><li>Đề xuất bổ sung; bạn nhận hay bỏ từng đề xuất</li><li>Ghi kết quả ngược vào file Excel</li></ul></div>
-      <div class="tint"><p>Quyết định cuối vẫn là của tester, và cũng dừng ở một gate để duyệt.</p></div>
+    <div style="display:grid;gap:10px;align-content:start">
+      <div class="panel" style="padding:12px 16px"><p class="lab" style="margin-bottom:6px">Hybrid chạy thế nào · chatbot</p>
+        <ol class="pts" style="gap:6px">
+          <li style="font-size:14px"><b>Script:</b> chat mở, có trả lời trong 10 giây, có ≥1 link sản phẩm; lưu câu trả lời và ảnh chụp</li>
+          <li style="font-size:14px"><b>Chấm:</b> người xem bằng chứng, hoặc AI chấm theo hướng dẫn chấm điểm</li>
+          <li style="font-size:14px"><b>Tester xác nhận</b> kết quả chấm trong Terminal</li>
+        </ol></div>
+      <div class="tint" style="padding:12px 16px"><p class="lab" style="color:var(--blue);margin-bottom:4px">Hướng dẫn chấm điểm (rubric)</p>
+        <p style="font-size:14px">Đúng câu hỏi 0–4 · link đúng sản phẩm 0–3 · lịch sự, không bịa giá 0–3. Đạt khi ≥ 7/10 và không tiêu chí nào 0 điểm.</p></div>
+      <div class="tpink" style="padding:12px 16px"><p style="font-size:14px">Chỉ đạt khi <b>cả phần script lẫn phần chấm</b> cùng đạt. Script pass mà chưa chấm thì chưa tính là đạt.</p></div>
     </div>
   </div>
+  <p class="src">Bốn loại này do skill test-case-import dùng khi nhập file Excel test case của team (toolkit từ bản 0.10.0). Tester là người quyết định cuối.</p>
 </section></div>
 
 <div class="wrap" id="s9"><section class="slide s2">
