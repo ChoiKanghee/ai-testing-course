@@ -131,7 +131,16 @@ ol.pts li::before{content:counter(n);position:absolute;left:0;top:0;width:26px;h
 .stat{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
 .stat.ok{background:var(--tgreen);color:light-dark(#3d7a17,#9be06a)}.stat.tam{background:light-dark(#fff4d6,#3a2f10);color:light-dark(#8a6100,#f5c451)}.stat.hoi{background:var(--tpink);color:var(--pink)}.stat.bo{background:var(--grey);color:var(--muted)}
 
+/* ma trận rủi ro: xác suất (hàng) × tác động (cột) */
+.matrix{display:grid;grid-template-columns:7.5em repeat(3,minmax(0,1fr));gap:6px;font-size:15px}
+.matrix>span{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-weight:700;font-size:13px}
+.matrix>b{border-radius:8px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;color:var(--ink)}
+.matrix>b small{font-size:12px;font-weight:400;color:var(--muted)}
+.matrix .p0{background:var(--tpink);color:var(--pink)}.matrix .p1{background:light-dark(#fff4d6,#3a2f10);color:light-dark(#8a6100,#f5c451)}.matrix .p2{background:var(--tint);color:var(--navy)}.matrix .p3{background:var(--grey)}
+
 table{border-collapse:collapse;width:100%;font-size:16px}
+table.tight td,table.tight th{padding:8px 10px;font-size:14px}
+table.tight td:nth-child(-n+4),table.tight th:nth-child(-n+4){white-space:nowrap}
 th{background:var(--deep);color:#fff;text-align:left;padding:10px 14px}
 td{padding:10px 14px;border-bottom:1px solid var(--line)}
 td:first-child{font-weight:700;color:var(--ink)}

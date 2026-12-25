@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 3 · Thiết kế test case theo rủi ro</title>
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<header class="top">
+  <a href="index.html" title="Danh sách các buổi">☰ Mục lục</a><b>AI trong Testing · Buổi 3</b>
+  <nav aria-label="Các phần">
+    <a href="#s3">1 Rủi ro</a><a href="#s8">2 Demo</a><a href="#s10">3 Thực hành</a><a href="#s11">4 Duyệt G2</a>
+  </nav>
+  <button id="prev" aria-label="Slide trước">‹</button><span id="cnt">1/12</span><button id="next" aria-label="Slide sau">›</button>
+  <button id="theme" title="Phím T">Nền tối</button><button id="mode">Xem dạng cuộn</button><button id="fs" title="Phím F">Toàn màn hình</button>
+</header>
+<div id="prog" aria-hidden="true"></div>
+<main>
+
+<div class="wrap" id="s1"><section class="slide s0">
+  <div class="cover body">
+    <div>
+      <p class="kick">AI trong Testing · Khóa 10 buổi</p>
+      <h1>Thiết kế test case theo rủi ro</h1>
+      <p class="who">Buổi 3 · 60 phút · Gate G2</p>
+      <p class="ks">Cần: requirements.md của buổi 2 đã duyệt G1.</p>
+      <div class="agenda"><div><b>01</b>Rủi ro quyết định mức ưu tiên</div><div><b>02</b>Demo: AI viết test plan, công cụ soát độ phủ</div><div><b>03</b>Thực hành, review và duyệt G2</div></div>
+    </div>
+    <div class="mark" aria-hidden="true"><b>03</b><span>/ 10 buổi</span></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s2"><section class="slide s0">
+  <div class="hd"><span class="chip">02</span><span class="sec">Mở đầu</span><span class="tp">Hôm nay</span><span class="min">0–5′</span></div>
+  <h2>Hôm nay AI biến requirement thành test case; bạn quyết định cái gì quan trọng</h2>
+  <div class="body">
+    <div class="tline">
+      <div style="--c:var(--navy)"><small>0–5′</small><b>Mở đầu</b></div>
+      <div style="--c:var(--blue)"><small>5–15′</small><b>Rủi ro và kỹ thuật thiết kế</b></div>
+      <div style="--c:var(--teal)"><small>15–30′</small><b>Demo test plan và độ phủ</b></div>
+      <div style="--c:var(--teal)"><small>30–50′</small><b>Thực hành soát test plan</b></div>
+      <div style="--c:var(--pink)"><small>50–57′</small><b>Duyệt G2</b></div>
+      <div style="--c:var(--line)"><small>57–60′</small><b>Bài tập về nhà</b></div>
+    </div>
+    <div class="panel"><p class="lab">Nhắc lại buổi 2</p>
+      <ul class="pts"><li>Mỗi requirement có trạng thái: <span class="stat ok">Đã xác nhận</span> <span class="stat tam">Chấp nhận tạm</span> <span class="stat hoi">Cần hỏi</span></li><li>Trang web cho biết nó đang làm gì, không cho biết nó phải làm gì.</li><li>Bạn tự duyệt gate; sửa file sau khi duyệt thì phải duyệt lại.</li></ul></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s3"><section class="slide s1">
+  <div class="hd"><span class="chip">03</span><span class="sec">Rủi ro</span><span class="tp">Từ requirement đến test case</span><span class="min">5–15′</span></div>
+  <h2>Requirement nào được viết test case là do trạng thái của nó quyết định</h2>
+  <div class="body">
+    <div class="flow">
+      <div style="background:var(--tint)"><p class="lab" style="color:var(--blue)">Đầu vào</p><p>requirements.md</p><p class="ks">Đã duyệt G1 · 28 REQ</p></div>
+      <div><p class="lab">Skill</p><p>test-designer</p><p class="ks">Chấm rủi ro, viết test case</p></div>
+      <div><p class="lab">Kết quả</p><p>test-plan.md</p><p class="ks">Bảng test case bạn sửa được</p></div>
+      <div style="background:var(--tpink)"><p class="lab pink">Bạn</p><p>Soát, rồi duyệt G2</p><p class="ks">Cùng công cụ soát độ phủ</p></div>
+    </div>
+    <table>
+      <thead><tr><th>Trạng thái REQ</th><th>Trong test plan</th><th>Toolshop</th></tr></thead>
+      <tbody>
+        <tr><td><span class="stat ok">Đã xác nhận</span> <span class="stat tam">Chấp nhận tạm</span></td><td>Ít nhất 1 test case, hoặc ghi rõ lý do không test</td><td>20 REQ → 33 test case</td></tr>
+        <tr><td><span class="stat hoi">Cần hỏi</span></td><td>Không viết test case; nằm ở mục “Requirement chờ trả lời”</td><td>8 REQ chờ PO</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section></div>
+
+<div class="wrap" id="s4"><section class="slide s1">
+  <div class="hd"><span class="chip">04</span><span class="sec">Rủi ro</span><span class="tp">Xác suất × tác động</span><span class="min">5–15′</span></div>
+  <h2>Rủi ro = xác suất hỏng × tác động khi hỏng; điểm càng cao, ưu tiên càng cao</h2>
+  <div class="body g2">
+    <div class="matrix" role="table" aria-label="Ma trận rủi ro">
+      <span></span><span>Tác động 1<br>nhẹ</span><span>Tác động 2<br>vừa</span><span>Tác động 3<br>nặng</span>
+      <span>Xác suất 3<br>hay xảy ra</span><b class="p1">3 · P1</b><b class="p0">6 · P0</b><b class="p0">9 · P0</b>
+      <span>Xác suất 2<br>có thể</span><b class="p2">2 · P2</b><b class="p1">4 · P1</b><b class="p0">6 · P0</b>
+      <span>Xác suất 1<br>hiếm</span><b class="p3">1 · P3</b><b class="p2">2 · P2</b><b class="p1">3 · P1</b>
+    </div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <p class="lab" style="margin:0">Ví dụ trong test plan Toolshop</p>
+      <div class="panel"><p><b>Thêm vào giỏ sai số lượng</b></p><p class="ks">Có thể (2) × nặng, chặn luồng mua (3) = 6 → <span class="stat hoi">P0</span></p></div>
+      <div class="panel"><p><b>Tìm kiếm trả sai kết quả</b></p><p class="ks">Có thể (2) × vừa (2) = 4 → <span class="stat tam">P1</span></p></div>
+      <div class="panel"><p><b>Giao diện vỡ trên điện thoại</b></p><p class="ks">Hiếm (1) × vừa (2) = 2 → P2</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s5"><section class="slide s1">
+  <div class="hd"><span class="chip">05</span><span class="sec">Rủi ro</span><span class="tp">Ưu tiên dùng để làm gì</span><span class="min">5–15′</span></div>
+  <h2>Ưu tiên quyết định khi nào chạy và ngưỡng chặn phát hành, không quyết định có test hay không</h2>
+  <div class="body g64">
+    <table>
+      <thead><tr><th>Ưu tiên</th><th>Điểm</th><th>Chạy khi nào</th><th>Ngưỡng</th><th>Toolshop</th></tr></thead>
+      <tbody>
+        <tr><td><span class="stat hoi">P0</span></td><td>≥ 6</td><td>Mỗi lần sửa code</td><td>Phải 100%</td><td>6 TC</td></tr>
+        <tr><td><span class="stat tam">P1</span></td><td>3–4</td><td>Mỗi lần gộp code</td><td>≥ 95%</td><td>10 TC</td></tr>
+        <tr><td>P2</td><td>2</td><td>Hằng đêm</td><td>Chỉ để theo dõi</td><td>12 TC</td></tr>
+        <tr><td>P3</td><td>1</td><td>Khi cần</td><td>Chỉ để theo dõi</td><td>5 TC</td></tr>
+      </tbody>
+    </table>
+    <div style="display:grid;gap:14px;align-content:start">
+      <div class="tint"><p class="lead">Một nút trang trí vẫn có test case, chỉ là P3.</p></div>
+      <div class="panel"><p class="lab">Vì sao quan trọng</p><p>Một test P0 fail là đủ để quality gate báo FAIL ở buổi 7. Đặt nhầm P0 thì chặn phát hành vô lý; bỏ sót P0 thì lọt lỗi nặng.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s6"><section class="slide s1">
+  <div class="hd"><span class="chip">06</span><span class="sec">Rủi ro</span><span class="tp">Kỹ thuật thiết kế · ôn nhanh</span><span class="min">5–15′</span></div>
+  <h2>Kỹ thuật bạn đã biết, giờ dùng để soát test case AI viết</h2>
+  <div class="body three">
+    <div><div class="n">1</div><h3>Giá trị biên</h3><p>Ô Quantity trên trang cho 1–99: thử 0, 1, 99, 100.</p><p class="ks" style="margin-top:8px">AI hay chỉ thử giá trị “đẹp” ở giữa khoảng.</p></div>
+    <div><div class="n">2</div><h3>Phân vùng tương đương</h3><p>Email: hợp lệ, sai định dạng, để trống. Mỗi vùng một case là đủ.</p><p class="ks" style="margin-top:8px">AI hay viết nhiều case trùng một vùng.</p></div>
+    <div><div class="n">3</div><h3>Case âm</h3><p>Sai mật khẩu, bỏ trống trường bắt buộc, mở trang khi chưa đăng nhập.</p><p class="ks" style="margin-top:8px">AI hay thiên về luồng chạy đúng.</p></div>
+  </div>
+  <div class="closing"><b>Kinh nghiệm test manual của bạn chính là checklist để soát AI.</b></div>
+</section></div>
+
+<div class="wrap" id="s7"><section class="slide s1">
+  <div class="hd"><span class="chip">07</span><span class="sec">Rủi ro</span><span class="tp">Test plan là hợp đồng</span><span class="min">5–15′</span></div>
+  <h2>Mỗi dòng test plan có đủ thông tin để cả người lẫn máy chạy được</h2>
+  <div class="body">
+    <table class="tight">
+      <thead><tr><th>TC</th><th>REQ</th><th>P</th><th>Tool</th><th>Các bước</th><th>Kỳ vọng</th></tr></thead>
+      <tbody>
+        <tr><td>TC-014</td><td>REQ-013</td><td>P0</td><td>PW</td><td>Mở sản phẩm; bấm “Increase quantity” 2 lần, “Decrease quantity” 1 lần; bấm “Add to cart”</td><td>Quantity hiện 3 rồi 2; biểu tượng giỏ hiện số 2</td></tr>
+        <tr><td>TC-018</td><td>REQ-018</td><td>P0</td><td>PW</td><td>Mở <code>/auth/login</code>; nhập email giả và mật khẩu sai; bấm “Login”</td><td>Có thông báo lỗi; vẫn ở <code>/auth/login</code>; menu vẫn hiện “Sign in”</td></tr>
+        <tr><td>TC-023</td><td>REQ-027</td><td>P0</td><td>PW</td><td>Chưa đăng nhập, mở <code>/account</code>; gọi API <code>/users/me</code> không kèm token</td><td>Chuyển về <code>/auth/login</code>; API trả 401</td></tr>
+      </tbody>
+    </table>
+    <div class="body three" style="gap:20px">
+      <div><h3>REQ</h3><p>Nối test case về requirement, để biết requirement nào đạt hay hỏng.</p></div>
+      <div><h3>Tool</h3><p><code>PW</code> = Playwright chạy tự động; <code>MCP</code> = AI tự lái trình duyệt. Học kỹ ở buổi 4.</p></div>
+      <div><h3>Kỳ vọng</h3><p>Phải so được đúng hay sai: con số, chữ trên trang, đường dẫn.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s8"><section class="slide s2">
+  <div class="hd"><span class="chip">08</span><span class="sec">Demo</span><span class="tp">Giao việc cho Claude</span><span class="min">15–30′</span></div>
+  <h2>Một câu giao việc, Claude viết 33 test case trong khoảng 4 phút</h2>
+  <div class="body g11">
+    <div style="display:grid;gap:16px;align-content:start">
+      <div><p class="lab">Gõ vào Claude Code</p><div class="prompt">Thiết kế test case cho https://practicesoftwaretesting.com từ requirements.md đã duyệt.</div></div>
+      <div><p class="lab">Claude làm</p>
+        <ol class="pts">
+          <li>Kiểm G1 đã duyệt chưa; chưa thì dừng</li>
+          <li>Đọc requirements.md và dữ liệu khảo sát của buổi 2</li>
+          <li>Chấm rủi ro, viết <code>test-plan.md</code></li>
+          <li>Chạy công cụ soát độ phủ cho tới khi không còn chỗ sót</li>
+        </ol></div>
+    </div>
+    <div style="display:grid;gap:14px;align-content:start">
+      <div><span class="big">33</span> <b style="color:var(--ink)">test case</b></div>
+      <div style="display:grid;gap:8px">
+        <p><span class="stat hoi">6 P0</span> <span class="stat tam">10 P1</span> <span class="stat bo">12 P2</span> <span class="stat bo">5 P3</span></p>
+        <p class="ks">30 chạy bằng Playwright, 3 do AI tự lái trình duyệt (MCP)</p>
+      </div>
+      <div class="panel"><p class="lab">Mỗi luồng nghiệp vụ có một test case đi hết luồng</p><ul class="pts"><li>Tìm và thêm vào giỏ</li><li>Đăng ký rồi đăng nhập</li><li>Gửi liên hệ</li></ul></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s9"><section class="slide s2">
+  <div class="hd"><span class="chip">09</span><span class="sec">Demo</span><span class="tp">Soát độ phủ</span><span class="min">15–30′</span></div>
+  <h2>AI viết xong vẫn sót 44 chỗ; công cụ soát độ phủ tìm ra hết</h2>
+  <div class="body g11">
+    <div class="panel" style="display:grid;gap:14px;align-content:start">
+      <p class="lab" style="margin:0">Nút, ô nhập, link đã có test case</p>
+      <div class="prob">
+        <div class="r"><b>Lần 1</b><div class="bar"><i style="width:61%;background:var(--pink)"></i></div><span>68/112</span></div>
+        <div class="r"><b>Lần 2</b><div class="bar"><i style="width:100%;background:#86d842"></i></div><span>112/112</span></div>
+      </div>
+      <p class="ks">Route: 12/12 cả hai lần · Requirement: 20/20 cả hai lần</p>
+    </div>
+    <div style="display:grid;gap:14px;align-content:start">
+      <div class="panel"><p class="lab">44 chỗ sót ở lần 1</p>
+        <ul class="pts bad"><li>17 ô lọc: danh mục (Hand Saw, Wrench, Drill…) và thương hiệu</li><li>11 ô trong form, gọi sai tên hoặc chưa gọi tên: “Email address *”, Postal code, Phone…</li><li>7 nút phân trang (Previous, Page-1…, Next)</li><li>9 chỗ khác: 2 ô sắp xếp, 4 link ra ngoài, Attachment, Decrease quantity, Add to favourites</li></ul></div>
+      <div class="tint"><p>Mỗi chỗ sót: thêm test case, hoặc ghi lý do vào mục “không test”. Công cụ chỉ biết những gì crawl thấy; thứ sau cú bấm vẫn là việc của bạn.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s10"><section class="slide s2">
+  <div class="hd"><span class="chip">10</span><span class="sec">Thực hành</span><span class="tp">Soát test plan</span><span class="min">30–50′</span></div>
+  <h2>Thực hành: chạy test-designer cho trang của bạn, rồi sửa test plan cho tốt hơn</h2>
+  <div class="body g11">
+    <div class="panel"><p class="lab">Làm 4 việc trong test-plan.md</p>
+      <ol class="pts">
+        <li>Sửa ít nhất 3 “Kỳ vọng” mơ hồ thành so được đúng sai</li>
+        <li>Thêm 1 test case còn thiếu (dùng biên, phân vùng hoặc case âm)</li>
+        <li>Bỏ hoặc hạ ưu tiên 1 test case không có rủi ro nào biện minh</li>
+        <li>Nhờ Claude chạy lại công cụ soát độ phủ cho tới khi còn 0 chỗ sót</li>
+      </ol></div>
+    <div style="display:grid;gap:14px;align-content:start">
+      <div><p class="lab">Kỳ vọng mơ hồ, lấy từ plan demo</p>
+        <div class="pairs" style="gap:8px">
+          <div style="grid-template-columns:minmax(0,1fr)"><span class="no">“Có tiêu đề và nội dung chính sách, không trống”</span></div>
+          <div style="grid-template-columns:minmax(0,1fr)"><span class="no">“Hai sản phẩm hiện cạnh nhau với thông số”</span></div>
+          <div style="grid-template-columns:minmax(0,1fr)"><span class="no">“Ghi lại điểm Performance làm mốc (chưa có ngưỡng)”</span></div>
+        </div></div>
+      <div class="tpink"><p class="lab pink" style="margin-bottom:4px">Cẩn thận</p><p>Muốn thêm test biên cho số lượng 1–99? Xem trạng thái REQ đó trước đã.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s11"><section class="slide s3">
+  <div class="hd"><span class="chip">11</span><span class="sec">Duyệt G2</span><span class="tp">Checklist trước khi duyệt</span><span class="min">50–57′</span></div>
+  <h2>Trước khi duyệt G2, soát 5 điều trong test-plan.md</h2>
+  <div class="body g64">
+    <div class="panel">
+      <ol class="pts">
+        <li><b>P0:</b> đúng là những thứ hỏng thì phải chặn phát hành</li>
+        <li><b>Phủ requirement:</b> REQ Đã xác nhận / Chấp nhận tạm nào cũng có test case hoặc lý do</li>
+        <li><b>Cần hỏi:</b> không có test case nào dựa trên luật đang chờ PO</li>
+        <li><b>Kỳ vọng:</b> dòng nào cũng so được đúng sai</li>
+        <li><b>Công cụ soát độ phủ:</b> 0 chỗ sót</li>
+      </ol></div>
+    <div style="display:grid;gap:14px;align-content:start">
+      <div class="tint"><p class="lab" style="color:var(--blue)">Duyệt như G1</p><p>Claude mở lệnh trong panel Terminal, bạn gõ <code>G2</code>. Duyệt lại G1 thì G2 cũng phải duyệt lại.</p></div>
+      <div class="panel"><p class="lab">Đã có test case trong Excel?</p><p>Skill <b>test-case-import</b> nhập file .xlsx của team thay cho bước 1–2, đánh giá case nào tự động hóa được, và ghi kết quả ngược vào file.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s12"><section class="slide s3">
+  <div class="hd"><span class="chip">12</span><span class="sec">Duyệt G2</span><span class="tp">Bài tập về nhà</span><span class="min">57–60′</span></div>
+  <h2>Trước buổi 4: tự chấm rủi ro, và hoàn thiện test plan</h2>
+  <div class="body g11">
+    <div class="panel"><p class="lab">1 · Chấm rủi ro cho công việc của bạn</p>
+      <p style="margin-bottom:10px">Chọn một tính năng bạn đang test ở công ty, liệt kê 5 rủi ro. Mỗi rủi ro ghi:</p>
+      <ul class="pts"><li>Xác suất (1–3) và tác động (1–3), kèm một câu lý do</li><li>Điểm và mức ưu tiên P0–P3</li><li>Test case nào phủ rủi ro đó</li></ul>
+      <p class="ks pink" style="margin-top:10px">Không ghi thông tin mật của dự án.</p></div>
+    <div class="panel"><p class="lab">2 · Hoàn thiện test-plan.md</p>
+      <ul class="pts"><li>Xong 4 việc của phần thực hành</li><li>Công cụ soát độ phủ còn 0 chỗ sót</li><li>Duyệt G2, nộp test-plan.md</li></ul></div>
+  </div>
+  <div class="closing"><b>Buổi 4: tư duy automation, nên và không nên tự động hóa</b><span>Hẹn gặp lại</span></div>
+</section></div>
+
+</main>
+<script src="deck.js"></script>
+</body>
+</html>
