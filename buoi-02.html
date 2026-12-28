@@ -229,10 +229,12 @@
       <div><p class="lab">2 · Bạn</p><p>Gõ tên mình (lần đầu) và gõ <code>G1</code> để xác nhận</p></div>
       <div style="background:var(--tgreen)"><p class="lab">3 · Kết quả</p><p>Đầu file ghi dòng đã duyệt, kèm bản ghi trong <code>.approvals/</code></p></div>
     </div>
-    <div class="prompt">Trạng thái hiện tại: chờ duyệt
-Tên của bạn (ghi vào dòng duyệt, chỉ hỏi lần đầu): <span class="k">Nguyễn Văn A</span>
-Đã review requirements.md? Gõ G1 để duyệt với tên "Nguyễn Văn A" (Enter để huỷ): <span class="k">G1</span>
-✅ G1 đã duyệt — Nguyễn Văn A — 2026-12-25 14:06 (requirements.md).</div>
+    <div class="term"><div class="term-top"><i></i><i></i><i></i><span>Terminal · Duyệt G1 · 25/12</span></div><pre><span class="dim">~/AI test$</span> node …/approve.mjs https://practicesoftwaretesting.com G1
+<span class="hl">Duyệt G1 — requirements.md — practicesoftwaretesting.com</span>
+Trạng thái hiện tại: chờ duyệt
+Tên của bạn (ghi vào dòng duyệt, chỉ hỏi lần đầu): <span class="in">Nguyễn Văn A</span>
+Đã review requirements.md? Gõ G1 để duyệt với tên "Nguyễn Văn A" (Enter để huỷ): <span class="in">G1</span>
+<span class="ok">✅ G1 đã duyệt — Nguyễn Văn A — 2026-12-25 14:06 (requirements.md).</span></pre></div>
     <div class="body three">
       <div><h3>Claude không gõ thay</h3><p>Dòng “Đã duyệt” do AI tự viết sẽ hiện 🔒 và không qua được gate.</p></div>
       <div><h3>Sửa file thì mất duyệt</h3><p>Nội dung đổi sau khi duyệt thì phải duyệt lại.</p></div>
