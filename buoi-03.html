@@ -210,8 +210,9 @@
 <div class="wrap" id="s11"><section class="slide s3">
   <div class="hd"><span class="chip">11</span><span class="sec">Duyệt G2</span><span class="tp">Checklist trước khi duyệt</span><span class="min">50–57′</span></div>
   <h2>Trước khi duyệt G2, soát 5 điều trong test-plan.md</h2>
-  <div class="body g64">
-    <div class="panel">
+  <div class="body g11">
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="panel">
       <ol class="pts">
         <li><b>P0:</b> đúng là những thứ hỏng thì phải chặn phát hành</li>
         <li><b>Phủ requirement:</b> REQ Đã xác nhận / Chấp nhận tạm nào cũng có test case hoặc lý do</li>
@@ -219,14 +220,22 @@
         <li><b>Kỳ vọng:</b> dòng nào cũng so được đúng sai</li>
         <li><b>Công cụ soát độ phủ:</b> 0 chỗ sót</li>
       </ol></div>
-    <div style="display:grid;gap:14px;align-content:start">
+      <div class="tint"><p class="lab" style="color:var(--blue)">Đã có test case trong Excel?</p><p>Skill <b>test-case-import</b> nhập file .xlsx của team thay cho bước 1–2, đánh giá case nào tự động hóa được, và ghi kết quả ngược vào file.</p></div>
+    </div>
+    <div style="display:grid;gap:12px;align-content:start">
       <div class="term"><div class="term-top"><i></i><i></i><i></i><span>Terminal · Duyệt G2 · 25/12</span></div><pre><span class="dim">~/AI test$</span> node …/approve.mjs https://practicesoftwaretesting.com G2
 <span class="hl">Duyệt G2 — test-plan.md — practicesoftwaretesting.com</span>
+
+Việc của bạn trước khi duyệt (G2)
+- Kiểm 6 TC P0: đây có đúng là những thứ hỏng thì chặn phát hành không (xem bảng Risk)?
+- Kiểm "Kỳ vọng" của các TC gắn với REQ "Chấp nhận tạm": đó là hành vi hiện tại của trang, pass chỉ có nghĩa là trang chưa đổi.
+- 4 TC tạo dữ liệu trên trang demo (TC-027 đăng ký, TC-028 gửi liên hệ, TC-014 và TC-026 thêm vào giỏ): đồng ý chạy với dữ liệu giả không?
+- 8 REQ "Cần hỏi" chưa có TC: xem mục "Requirement chờ trả lời".
+
 Trạng thái hiện tại: chờ duyệt
 Đã review test-plan.md? Gõ G2 để duyệt với tên "Nguyễn Văn A" (Enter để huỷ): <span class="in">G2</span>
-<span class="ok">✅ G2 đã duyệt — Nguyễn Văn A — 2026-12-25 14:51</span></pre></div>
-      <div class="tint"><p style="font-size:15px">Duyệt như G1: Claude mở lệnh trong panel Terminal, bạn gõ <code>G2</code>. Duyệt lại G1 thì G2 cũng phải duyệt lại.</p></div>
-      <div class="panel"><p class="lab">Đã có test case trong Excel?</p><p>Skill <b>test-case-import</b> nhập file .xlsx của team thay cho bước 1–2, đánh giá case nào tự động hóa được, và ghi kết quả ngược vào file.</p></div>
+<span class="ok">✅ G2 đã duyệt — Nguyễn Văn A — 2026-12-25 14:51 (test-plan.md).</span></pre></div>
+      <div class="tpink"><p style="font-size:15px">Duyệt như G1: Claude mở lệnh trong panel Terminal, bạn tự gõ <code>G2</code>. Duyệt lại G1 thì G2 cũng phải duyệt lại.</p></div>
     </div>
   </div>
 </section></div>

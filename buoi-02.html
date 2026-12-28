@@ -223,22 +223,24 @@
 <div class="wrap" id="s12"><section class="slide s3">
   <div class="hd"><span class="chip">12</span><span class="sec">Duyệt G1</span><span class="tp">Tự tay duyệt</span><span class="min">50–57′</span></div>
   <h2>Bạn tự duyệt G1 trong Terminal; Claude không duyệt thay được</h2>
-  <div class="body">
-    <div class="flow" style="--n:3">
-      <div><p class="lab">1 · Claude</p><p>Mở sẵn lệnh duyệt trong panel Terminal</p></div>
-      <div><p class="lab">2 · Bạn</p><p>Gõ tên mình (lần đầu) và gõ <code>G1</code> để xác nhận</p></div>
-      <div style="background:var(--tgreen)"><p class="lab">3 · Kết quả</p><p>Đầu file ghi dòng đã duyệt, kèm bản ghi trong <code>.approvals/</code></p></div>
-    </div>
-    <div class="term"><div class="term-top"><i></i><i></i><i></i><span>Terminal · Duyệt G1 · 25/12</span></div><pre><span class="dim">~/AI test$</span> node …/approve.mjs https://practicesoftwaretesting.com G1
+  <div class="body g64">
+    <div class="term"><div class="term-top"><i></i><i></i><i></i><span>Terminal · Duyệt G1 · 25/12 (lần thứ 3)</span></div><pre style="font-size:13px"><span class="dim">~/AI test$</span> node …/approve.mjs https://practicesoftwaretesting.com G1
 <span class="hl">Duyệt G1 — requirements.md — practicesoftwaretesting.com</span>
+
+Việc của bạn trước khi duyệt (G1)
+- Lần này chỉ đổi REQ-019 và REQ-023: trường bắt buộc được đánh dấu * trong ô nhập, không chỉ ở nhãn. Xem lại hai dòng này và câu hỏi 10.
+- Xem 8 REQ "Cần hỏi", nhất là REQ-021 (luật mật khẩu), REQ-024 (đính kèm chỉ .txt và 0 KB), REQ-012 (số lượng 1–99), REQ-008 (lọc giá mặc định 1–100): đây có phải luật mong muốn không?
+- Quyết định có dùng trang Documentation của Toolshop làm tài liệu yêu cầu không. Trang có link tới đó, nhưng mình chỉ đọc tài liệu bạn gửi trong chat. Nếu dùng, gửi link để mình đối chiếu và nâng các REQ tương ứng lên "Đã xác nhận".
+- Lần này chỉ phân tích trang công khai khi chưa đăng nhập. Muốn phủ giỏ hàng, thanh toán, tài khoản, admin thì cần đăng nhập theo từng role (trang đăng nhập: `/auth/login`).
+- Lướt 16 REQ "Chấp nhận tạm": hành vi hiện tại có đúng là hành vi mong muốn không.
+
 Trạng thái hiện tại: chờ duyệt
-Tên của bạn (ghi vào dòng duyệt, chỉ hỏi lần đầu): <span class="in">Nguyễn Văn A</span>
 Đã review requirements.md? Gõ G1 để duyệt với tên "Nguyễn Văn A" (Enter để huỷ): <span class="in">G1</span>
-<span class="ok">✅ G1 đã duyệt — Nguyễn Văn A — 2026-12-25 14:06 (requirements.md).</span></pre></div>
-    <div class="body three">
-      <div><h3>Claude không gõ thay</h3><p>Dòng “Đã duyệt” do AI tự viết sẽ hiện 🔒 và không qua được gate.</p></div>
-      <div><h3>Sửa file thì mất duyệt</h3><p>Nội dung đổi sau khi duyệt thì phải duyệt lại.</p></div>
-      <div><h3>Duyệt lại G1 thì G2 cũng phải duyệt lại</h3><p>Bước sau luôn dựa trên bản bước trước đã duyệt.</p></div>
+<span class="ok">✅ G1 đã duyệt — Nguyễn Văn A — 2026-12-25 14:43 (requirements.md).</span></pre></div>
+    <div style="display:grid;gap:10px;align-content:start">
+      <div class="panel"><p class="lab">Ba bước</p><ol class="pts"><li>Claude mở sẵn lệnh duyệt trong panel Terminal</li><li>Bạn đọc “Việc của bạn”, gõ <code>G1</code>. Lần đầu terminal hỏi thêm tên của bạn</li><li>Đầu file ghi dòng đã duyệt, kèm bản ghi trong <code>.approvals/</code></li></ol></div>
+      <div class="tpink"><p style="font-size:15px"><b>Claude không gõ thay.</b> Dòng “Đã duyệt” do AI tự viết sẽ hiện 🔒 và không qua được gate.</p></div>
+      <div class="tint"><p style="font-size:15px"><b>Sửa file thì mất duyệt.</b> Đây là lần duyệt thứ 3 trong ngày, sau khi sửa REQ-019 và REQ-023. Duyệt lại G1 thì G2 cũng phải duyệt lại.</p></div>
     </div>
   </div>
 </section></div>
