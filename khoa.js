@@ -41,6 +41,8 @@ const KHOA = (() => {
   async function index() {
     let quiz, master;
     try { ({ buoi: quiz, master } = await (await fetch('khoa/index.json', { cache: 'no-cache' })).json()); } catch (e) { return; }
+    // chìa khóa đã lưu mà không còn mở được (đáp án đổi, hoặc build tăng RESET) thì xóa, để buổi đó khóa lại
+    for (const [k, raw] of Object.entries(load())) if (quiz[k]) await open(raw, quiz[k].explain).catch(() => forget(k));
     const isOpen = (k) => !quiz[k] || load()[k];
     const dlg = document.createElement('dialog');
     dlg.className = 'quiz';
