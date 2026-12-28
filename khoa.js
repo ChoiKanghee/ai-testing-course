@@ -98,8 +98,14 @@ const KHOA = (() => {
       if (p) p.textContent = `Tiến trình: đã mở ${n}/10 buổi`;
       for (const li of document.querySelectorAll('.docs li[data-buoi]')) {
         const k = Number(li.dataset.buoi);
-        li.hidden = !isOpen(k);
-        if (li.hidden || !quiz[k]?.docs || li.dataset.ready) continue;
+        const locked = !isOpen(k);
+        li.classList.toggle('locked', locked);
+        li.querySelector('i')?.remove();
+        for (const a of li.querySelectorAll('a[href^="tai-lieu/"]')) {
+          if (locked) { a.tabIndex = -1; a.setAttribute('aria-disabled', 'true'); } else { a.removeAttribute('tabindex'); a.removeAttribute('aria-disabled'); }
+        }
+        if (locked) { li.querySelector('span').insertAdjacentHTML('beforeend', ` <i>🔒 Mở cùng buổi ${k}</i>`); continue; }
+        if (!quiz[k]?.docs || li.dataset.ready) continue;
         li.dataset.ready = 1;
         const docs = JSON.parse(await open(load()[k], await (await fetch(`khoa/tai-lieu-${k}.json`)).json()));
         for (const a of li.querySelectorAll('a[href^="tai-lieu/"]')) {
