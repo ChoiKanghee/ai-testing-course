@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 5 · Đọc hiểu Playwright</title>
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<header class="top">
+  <a href="index.html" title="Danh sách các buổi">☰ Mục lục</a><b>AI trong Testing · Buổi 5</b>
+  <nav aria-label="Các phần">
+    <a href="#s3">1 Đọc script</a><a href="#s8">2 Demo</a><a href="#s11">3 Thực hành</a><a href="#s12">4 Bài tập</a>
+  </nav>
+  <button id="prev" aria-label="Slide trước">‹</button><span id="cnt">1/12</span><button id="next" aria-label="Slide sau">›</button>
+  <button id="theme" title="Phím T">Nền tối</button><button id="mode">Xem dạng cuộn</button><button id="fs" title="Phím F">Toàn màn hình</button>
+</header>
+<div id="prog" aria-hidden="true"></div>
+<main>
+
+<div class="wrap" id="s1"><section class="slide s0">
+  <div class="cover body">
+    <div>
+      <p class="kick">AI trong Testing · Khóa 10 buổi</p>
+      <h1>Đọc hiểu Playwright, không cần biết code</h1>
+      <p class="who">Buổi 5 · 60 phút</p>
+      <p class="ks">Cần: test-plan.md đã duyệt G2, và hai file spec mẫu của buổi này.</p>
+      <div class="agenda"><div><b>01</b>Một script đọc giống một test case</div><div><b>02</b>Demo: chạy test, xem report, xem trace</div><div><b>03</b>Thực hành: tìm và sửa 2 lỗi trong script</div></div>
+    </div>
+    <div class="mark" aria-hidden="true"><b>05</b><span>/ 10 buổi</span></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s2"><section class="slide s0">
+  <div class="hd"><span class="chip">02</span><span class="sec">Mở đầu</span><span class="tp">Hôm nay</span><span class="min">0–5′</span></div>
+  <h2>Hôm nay đọc script như đọc test case, rồi xem máy chạy nó</h2>
+  <div class="body">
+    <div class="tline">
+      <div style="--c:var(--navy)"><small>0–5′</small><b>Mở đầu</b></div>
+      <div style="--c:var(--blue)"><small>5–15′</small><b>Đọc một script</b></div>
+      <div style="--c:var(--teal)"><small>15–30′</small><b>Demo: chạy, report, trace</b></div>
+      <div style="--c:var(--teal)"><small>30–50′</small><b>Thực hành sửa lỗi</b></div>
+      <div style="--c:var(--pink)"><small>50–57′</small><b>Review</b></div>
+      <div style="--c:#7c5cff"><small>57–60′</small><b>Bài tập về nhà</b></div>
+    </div>
+    <div class="panel"><p class="lab">Nhắc lại buổi 4</p>
+      <ul class="pts"><li>Máy chỉ kiểm đúng những gì được viết trong “Kỳ vọng”.</li><li>Hai kiểu thất bại hay gặp: locator dễ vỡ, và dữ liệu dùng chung. Hôm nay gặp cả hai trên Toolshop.</li><li>Test plan đã duyệt G2 là đầu vào để sinh script.</li></ul></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s3"><section class="slide s1">
+  <div class="hd"><span class="chip">03</span><span class="sec">Đọc script</span><span class="tp">Script giống test case</span><span class="min">5–15′</span></div>
+  <h2>Mỗi dòng script ứng với một bước hoặc một kỳ vọng trong test case</h2>
+  <div class="body g2">
+    <div class="panel"><p class="lab">TC-018 trong test-plan.md</p>
+      <p class="lead" style="margin-bottom:10px">Sai thông tin không đăng nhập được</p>
+      <p class="lab" style="margin:10px 0 6px">Các bước</p>
+      <p><span class="step-m">1</span>Mở <code>/auth/login</code></p>
+      <p style="margin-top:6px"><span class="step-m">2</span>Nhập email giả và mật khẩu sai</p>
+      <p style="margin-top:6px"><span class="step-m">3</span>Bấm “Login”</p>
+      <p class="lab" style="margin:12px 0 6px">Kỳ vọng</p>
+      <p><span class="step-m">4</span>Có thông báo lỗi</p>
+      <p style="margin-top:6px"><span class="step-m">5</span>Vẫn ở <code>/auth/login</code></p>
+      <p style="margin-top:6px"><span class="step-m">6</span>Menu vẫn hiện “Sign in”</p></div>
+    <pre class="code"><span class="f">test</span>(<span class="s">'TC-018 [P0] Sai thông tin không đăng nhập được'</span>, …
+
+  <span class="f">await</span> page.goto(<span class="s">'/auth/login'</span>);<span class="m">1</span>
+
+  <span class="f">await</span> page.getByLabel(<span class="s">'Email address'</span>)
+          .fill(<span class="s">'khongtontai@example.com'</span>);<span class="m">2</span>
+  <span class="f">await</span> page.getByPlaceholder(<span class="s">'Your password'</span>)
+          .fill(<span class="s">'mat-khau-sai-123'</span>);<span class="m">2</span>
+  <span class="f">await</span> page.getByRole(<span class="s">'button'</span>, { name: <span class="s">'Login'</span> })
+          .click();<span class="m">3</span>
+
+  <span class="c">// Kỳ vọng</span>
+  <span class="f">await</span> expect(page.getByText(<span class="s">/invalid email or password/i</span>))
+          .toBeVisible();<span class="m">4</span>
+  <span class="f">await</span> expect(page).toHaveURL(<span class="s">/\/auth\/login/</span>);<span class="m">5</span>
+  <span class="f">await</span> expect(page.getByRole(<span class="s">'link'</span>, { name: <span class="s">'Sign in'</span> }))
+          .toBeVisible();<span class="m">6</span></pre>
+  </div>
+</section></div>
+
+<div class="wrap" id="s4"><section class="slide s1">
+  <div class="hd"><span class="chip">04</span><span class="sec">Đọc script</span><span class="tp">Bốn phần của một script</span><span class="min">5–15′</span></div>
+  <h2>Script nào cũng có 4 phần: tên, mở trang, thao tác, kiểm tra</h2>
+  <div class="body" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="panel"><p class="lab">1 · Tên test</p><p><code>test('TC-018 [P0] …')</code></p><p class="ks" style="margin-top:6px">Bắt đầu bằng mã TC và mức ưu tiên. Quality gate đọc tên này để biết case nào đạt; sai định dạng là case mất khỏi báo cáo.</p></div>
+    <div class="panel"><p class="lab">2 · Mở trang</p><p><code>page.goto('/auth/login')</code></p><p class="ks" style="margin-top:6px">Chỉ ghi đường dẫn; địa chỉ trang lấy từ cấu hình, nên cùng script chạy được trên staging hay trang thật.</p></div>
+    <div class="panel"><p class="lab">3 · Thao tác</p><p><code>fill</code> = gõ chữ · <code>click</code> = bấm</p><p class="ks" style="margin-top:6px">Trước mỗi thao tác là một locator: cách tìm ra đúng phần tử để gõ hay bấm.</p></div>
+    <div class="panel"><p class="lab">4 · Kiểm tra</p><p><code>expect(…).toBeVisible()</code></p><p class="ks" style="margin-top:6px">Mỗi dòng <code>expect</code> là một kỳ vọng. Không có <code>expect</code> thì script chỉ bấm chứ không kiểm gì.</p></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s5"><section class="slide s1">
+  <div class="hd"><span class="chip">05</span><span class="sec">Đọc script</span><span class="tp">Locator</span><span class="min">5–15′</span></div>
+  <h2>Locator tốt tìm phần tử theo cách người dùng nhìn thấy nó</h2>
+  <div class="body g64">
+    <table class="tight">
+      <thead><tr><th>Ưu tiên</th><th>Cách tìm</th><th style="white-space:normal">Ví dụ trên Toolshop</th></tr></thead>
+      <tbody>
+        <tr><td>1 · tốt nhất</td><td>Vai trò + tên</td><td style="white-space:normal"><code>getByRole('button', { name: 'Login' })</code></td></tr>
+        <tr><td>2</td><td>Nhãn, chữ gợi ý</td><td style="white-space:normal"><code>getByLabel('Email address')</code>, <code>getByPlaceholder('Your password')</code></td></tr>
+        <tr><td>3</td><td>Mã test riêng của trang</td><td style="white-space:normal"><code>locator('[data-test="quantity"]')</code></td></tr>
+        <tr><td>Tránh</td><td>Vị trí, class CSS</td><td style="white-space:normal"><code>div.col-md-6 &gt; div:nth-child(3)</code></td></tr>
+      </tbody>
+    </table>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="tpink"><p class="lab pink" style="margin-bottom:4px">Gặp thật khi sinh script</p><p style="font-size:15px"><code>getByLabel('Password')</code> trúng 2 chỗ: ô mật khẩu và link “Forgot your Password?”. Script đổi sang <code>getByPlaceholder('Your password')</code>.</p></div>
+      <div class="tint"><p style="font-size:15px">Locator tìm theo vai trò, nhãn cũng là phép thử khả năng tiếp cận: máy không tìm ra thì trình đọc màn hình cũng khó tìm ra.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s6"><section class="slide s1">
+  <div class="hd"><span class="chip">06</span><span class="sec">Đọc script</span><span class="tp">Assertion</span><span class="min">5–15′</span></div>
+  <h2>Dòng kiểm tra tự chờ tới khi đúng, không đếm cứng số giây</h2>
+  <div class="body g11">
+    <div class="tgreen"><p class="lab">Nên · chờ theo điều kiện</p>
+      <pre class="code" style="margin:8px 0">expect(gioHang).toHaveText(<span class="s">'2'</span>)</pre>
+      <p style="font-size:15px">Thử lại liên tục cho tới khi giỏ hiện số 2, tối đa vài giây. Đúng sớm thì đi tiếp ngay.</p>
+      <p class="ks" style="margin-top:6px">Giống tester nhìn màn hình cho tới khi thấy kết quả.</p></div>
+    <div class="tpink"><p class="lab pink">Tránh · chờ cứng</p>
+      <pre class="code" style="margin:8px 0">page.waitForTimeout(<span class="s">3000</span>)</pre>
+      <p style="font-size:15px">Luôn đợi đúng 3 giây. Máy nhanh thì phí thời gian, mạng chậm thì vẫn fail.</p>
+      <p class="ks" style="margin-top:6px">Đây là nguồn chính của test chập chờn (flaky).</p></div>
+  </div>
+  <table class="tight">
+    <thead><tr><th>Câu kiểm tra hay gặp</th><th style="white-space:normal">Nghĩa là</th></tr></thead>
+    <tbody>
+      <tr><td><code>toBeVisible()</code></td><td style="white-space:normal">Phần tử đang hiện trên màn hình</td></tr>
+      <tr><td><code>toHaveURL(…)</code></td><td style="white-space:normal">Đang ở đúng trang</td></tr>
+      <tr><td><code>toHaveText('2')</code> · <code>toHaveValue('2')</code></td><td style="white-space:normal">Chữ hiển thị là 2 · ô nhập đang có giá trị 2</td></tr>
+    </tbody>
+  </table>
+</section></div>
+
+<div class="wrap" id="s7"><section class="slide s1">
+  <div class="hd"><span class="chip">07</span><span class="sec">Đọc script</span><span class="tp">Bài học thật về dữ liệu</span><span class="min">5–15′</span></div>
+  <h2>Cùng một sản phẩm, chỉ sau vài giờ mã đã đổi: script không được dựa vào mã đó</h2>
+  <div class="body g11">
+    <div class="panel"><p class="lab">Trang chi tiết “Combination Pliers”</p>
+      <p style="margin-top:8px">Lúc crawl, 13:30: <code>/product/01MANWJBWVJW5WQE8M332D4XMK</code></p>
+      <p style="margin-top:8px">Lúc chạy test, 16:15: <code>/product/01MAP6VXGN58VZ5V1YT6V9ESC6</code></p>
+      <p class="ks" style="margin-top:10px">Trang demo nạp lại dữ liệu nên mọi mã sản phẩm đổi theo.</p></div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="tgreen"><p class="lab">Script mẫu làm thế nào</p><pre class="code" style="margin:6px 0">page.goto(<span class="s">'/'</span>);
+page.getByText(<span class="s">'Combination Pliers'</span>).first().click();</pre><p style="font-size:15px">Mở trang chủ rồi bấm theo tên, như người dùng thật.</p></div>
+      <div class="tint"><p style="font-size:15px">Quy tắc của toolkit: script không dựa vào dữ liệu tình cờ có trên trang. Cần dữ liệu thì script tự tạo, chạy xong tự dọn.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s8"><section class="slide s2">
+  <div class="hd"><span class="chip">08</span><span class="sec">Demo</span><span class="tp">Chạy test</span><span class="min">15–30′</span></div>
+  <h2>Nhờ Claude chạy; 2 script chạy xong trong khoảng 5 giây</h2>
+  <div class="body g11">
+    <div style="display:grid;gap:14px;align-content:start">
+      <div><p class="lab">Gõ vào Claude Code</p><div class="prompt">Chạy các test Playwright đã có cho https://practicesoftwaretesting.com.</div></div>
+      <div class="panel"><p class="lab">Claude làm</p><ol class="pts"><li>Kiểm G2 đã duyệt chưa; chưa thì lệnh chạy từ chối</li><li>Chạy mọi file <code>*.spec.mjs</code> trong thư mục tests</li><li>Ghi kết quả, HTML report, ảnh chụp khi fail</li></ol></div>
+    </div>
+    <pre class="code">Running 2 tests using 2 workers
+
+  <span class="s">✓</span> dang-nhap.spec.mjs › TC-018 [P0] Sai thông tin
+      không đăng nhập được (3.4s)
+  <span class="s">✓</span> gio-hang.spec.mjs › TC-014 [P0] Thêm vào giỏ
+      đúng số lượng (4.5s)
+
+  <span class="s">2 passed</span> (5.1s)</pre>
+  </div>
+</section></div>
+
+<div class="wrap" id="s9"><section class="slide s2">
+  <div class="hd"><span class="chip">09</span><span class="sec">Demo</span><span class="tp">HTML report</span><span class="min">15–30′</span></div>
+  <h2>HTML report liệt kê từng bước đã chạy, và cả những dấu hiệu lạ dù test vẫn pass</h2>
+  <div class="body g64">
+    <figure class="shot"><img src="img/b05-report.jpg" style="max-height:470px;object-fit:cover;object-position:top" alt="HTML report của TC-014: mục Annotations có hai dấu hiệu lạ, bên dưới là danh sách bước đã chạy kèm thời gian"><figcaption>HTML report · TC-014</figcaption></figure>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="panel"><p class="lab">Đọc gì</p><ul class="pts"><li>Mỗi dòng là một bước trong script, kèm thời gian</li><li>Bước fail có dấu đỏ và ảnh chụp lúc fail</li></ul></div>
+      <div class="tpink"><p class="lab pink" style="margin-bottom:4px">Dấu hiệu lạ (anomaly)</p><p style="font-size:15px">Test pass, nhưng trang vẫn ghi lỗi 401 “Unauthorized”. Đây chính là REQ-028 đang chờ PO trả lời ở buổi 2.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s10"><section class="slide s2">
+  <div class="hd"><span class="chip">10</span><span class="sec">Demo</span><span class="tp">Trace viewer</span><span class="min">15–30′</span></div>
+  <h2>Trace viewer cho xem lại từng bước như một đoạn video</h2>
+  <div class="body g64">
+    <figure class="shot"><img src="img/b05-trace.jpg" alt="Trace viewer: cột trái là các bước, giữa là ảnh trang tại bước kiểm tra giỏ hàng, giỏ đang hiện số 2"><figcaption>Trace của TC-014, đang ở bước kiểm tra giỏ hàng</figcaption></figure>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="panel"><p class="lab">Xem được gì</p><ul class="pts"><li>Ảnh trang trước và sau mỗi bước</li><li>Request mạng, lỗi console</li><li>Bấm vào bước nào thì nhảy tới đúng lúc đó</li></ul></div>
+      <div class="tint"><p style="font-size:15px">Khi test fail, mở trace để thấy máy đã nhìn thấy gì, thay vì đoán. Toolkit lưu trace cho mọi test fail.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s11"><section class="slide s2">
+  <div class="hd"><span class="chip">11</span><span class="sec">Thực hành</span><span class="tp">Tìm và sửa 2 lỗi</span><span class="min">30–50′</span></div>
+  <h2>Thực hành: script này có 2 lỗi cố ý; chạy, đọc báo lỗi, rồi sửa cho pass</h2>
+  <div class="body g11">
+    <div class="panel"><p class="lab">Làm 4 việc</p>
+      <ol class="pts">
+        <li>Chép <code>gio-hang-loi.spec.mjs</code> vào thư mục tests, nhờ Claude chạy</li>
+        <li>Mở report và trace: test dừng ở bước nào, vì sao</li>
+        <li>Đối chiếu với TC-014 trong test plan, sửa từng lỗi</li>
+        <li>Chạy lại cho tới khi pass</li>
+      </ol></div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div><p class="lab">Báo lỗi đầu tiên bạn sẽ thấy</p><pre class="code">Error: locator.click: Test timeout of 30000ms exceeded.
+  - waiting for getByRole('button',
+      { name: 'Add to basket' })</pre></div>
+      <div class="tint"><p class="lab" style="color:var(--blue);margin-bottom:4px">Đạt khi</p><p style="font-size:15px">Test pass, và bạn giải thích được hai dòng đã sửa bằng lời của mình. Được nhờ AI, nhưng phải tự hiểu.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s12"><section class="slide s4">
+  <div class="hd"><span class="chip">12</span><span class="sec">Bài tập về nhà</span><span class="tp">Trước buổi 6</span><span class="min">57–60′</span></div>
+  <h2>Trước buổi 6: đọc một script bằng lời của bạn, và soi locator dễ vỡ</h2>
+  <div class="body g11">
+    <div class="panel"><p class="lab">1 · Đọc dang-nhap.spec.mjs</p>
+      <ul class="pts"><li>Viết lại bằng lời từng dòng: dòng này làm gì, ứng với bước nào của TC-018</li><li>Chỉ ra dòng nào là kiểm tra, dòng nào là thao tác</li></ul></div>
+    <div class="panel"><p class="lab">2 · Soi locator</p>
+      <ul class="pts"><li>Trong gio-hang.spec.mjs, khoanh các locator</li><li>Xếp từng cái theo bảng ưu tiên ở slide 5</li><li>Đề xuất một locator tốt hơn cho cái thấp nhất</li></ul></div>
+  </div>
+  <div class="closing"><b>Buổi 6: AI agent và MCP, sinh script cho cả test plan</b><span>Hẹn gặp lại</span></div>
+</section></div>
+
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

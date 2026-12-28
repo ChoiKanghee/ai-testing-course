@@ -39,20 +39,25 @@
   </div>
   <nav class="list" aria-label="Các buổi học">
     <a href="buoi-01.html"><small>Buổi 1</small><b>Làm quen với AI từ đầu</b><span class="ks">Chat, prompt có cấu trúc, an toàn khi dùng AI</span></a>
-    <div aria-disabled="true"><span class="gate">G1</span><small>Buổi 2</small><b>Phân tích requirement với AI</b><span class="ks">Requirement kiểm được, suy luận không phải yêu cầu</span><i>Mở sau buổi học</i></div>
-    <div aria-disabled="true"><span class="gate">G2</span><small>Buổi 3</small><b>Thiết kế test case theo rủi ro</b><span class="ks">Xác suất × tác động, soát độ phủ test plan</span><i>Mở sau buổi học</i></div>
-    <div aria-disabled="true"><small>Buổi 4</small><b>Tư duy automation</b><span class="ks">Nên và không nên tự động hóa; Playwright, MCP hay làm tay</span><i>Mở sau buổi học</i></div>
-    <div aria-disabled="true"><small>Buổi 5</small><b>Đọc hiểu Playwright</b><span class="ks">Đọc script như test case, report và trace</span><i>Mở sau buổi học</i></div>
-    <div aria-disabled="true"><small>Buổi 6</small><b>AI agent và MCP</b><span class="ks">AI sinh script cho cả test plan, AI tự lái trình duyệt</span><i>Mở sau buổi học</i></div>
-    <div aria-disabled="true"><small>Buổi 7</small><b>Chạy test, đọc quality gate</b><span class="ks">PASS, CONCERNS, BLOCKED, FAIL và dấu hiệu lạ</span><i>Mở sau buổi học</i></div>
-    <div aria-disabled="true"><span class="gate">G3</span><small>Buổi 8</small><b>Debug và self-heal</b><span class="ks">Bug thật, lỗi script hay kỳ vọng chưa rõ; sửa test chập chờn</span><i>Mở sau buổi học</i></div>
-    <div aria-disabled="true"><span class="gate">G4</span><small>Buổi 9</small><b>Bug report và khuyến nghị phát hành</b><span class="ks">Mức độ, ưu tiên, bugs.csv cho Jira; nhìn lại cả quy trình</span><i>Mở sau buổi học</i></div>
-    <div aria-disabled="true"><small>Buổi 10</small><b>Tổng kết và bài cuối khóa</b><span class="ks">Tóm tắt 9 buổi, hỏi đáp, đề bài cuối khóa làm ở nhà</span><i>Mở sau buổi học</i></div>
+    <a href="buoi-02.html"><span class="gate">G1</span><small>Buổi 2</small><b>Phân tích requirement với AI</b><span class="ks">Requirement kiểm được, suy luận không phải yêu cầu</span></a>
+    <a href="buoi-03.html"><span class="gate">G2</span><small>Buổi 3</small><b>Thiết kế test case theo rủi ro</b><span class="ks">Xác suất × tác động, soát độ phủ test plan</span></a>
+    <a href="buoi-04.html"><small>Buổi 4</small><b>Tư duy automation</b><span class="ks">Nên và không nên tự động hóa; Playwright, MCP hay làm tay</span></a>
+    <a href="buoi-05.html"><small>Buổi 5</small><b>Đọc hiểu Playwright</b><span class="ks">Đọc script như test case, report và trace</span></a>
+    <a href="buoi-06.html"><small>Buổi 6</small><b>AI agent và MCP</b><span class="ks">AI sinh script cho cả test plan, AI tự lái trình duyệt</span></a>
+    <a href="buoi-07.html"><small>Buổi 7</small><b>Chạy test, đọc quality gate</b><span class="ks">PASS, CONCERNS, BLOCKED, FAIL và dấu hiệu lạ</span></a>
+    <a href="buoi-08.html"><span class="gate">G3</span><small>Buổi 8</small><b>Debug và self-heal</b><span class="ks">Bug thật, lỗi script hay kỳ vọng chưa rõ; sửa test chập chờn</span></a>
+    <a href="buoi-09.html"><span class="gate">G4</span><small>Buổi 9</small><b>Bug report và khuyến nghị phát hành</b><span class="ks">Mức độ, ưu tiên, bugs.csv cho Jira; nhìn lại cả quy trình</span></a>
+    <a href="buoi-10.html"><small>Buổi 10</small><b>Tổng kết và bài cuối khóa</b><span class="ks">Tóm tắt 9 buổi, hỏi đáp, đề bài cuối khóa làm ở nhà</span></a>
   </nav>
   <section class="docs" aria-labelledby="docs-h">
     <h2 id="docs-h">Tài liệu thực hành</h2>
     <ul>
       <li><small>Cả khóa</small><span>Trang thực hành <a href="https://practicesoftwaretesting.com" rel="noopener">Practice Software Testing</a> (Toolshop)</span></li>
+      <li data-buoi="2"><small>Buổi 2</small><span><a href="tai-lieu/spec-toolshop.md">spec-toolshop.md</a> · spec giả lập của Toolshop để phân tích requirement</span></li>
+      <li data-buoi="5"><small>Buổi 5</small><span><a href="tai-lieu/dang-nhap.spec.mjs">dang-nhap.spec.mjs</a>, <a href="tai-lieu/gio-hang.spec.mjs">gio-hang.spec.mjs</a> · script mẫu để đọc hiểu; <a href="tai-lieu/gio-hang-loi.spec.mjs">gio-hang-loi.spec.mjs</a> · bản có 2 lỗi cố ý để sửa cho pass</span></li>
+      <li data-buoi="8"><small>Buổi 8</small><span><a href="tai-lieu/vi-du-self-heal.md">vi-du-self-heal.md</a> · ví dụ self-heal thật trên Toolshop</span></li>
+      <li data-buoi="9"><small>Buổi 9</small><span><a href="tai-lieu/vi-du-bug-report.md">vi-du-bug-report.md</a> · ví dụ bug report thật trên Toolshop</span></li>
+      <li data-buoi="10"><small>Buổi 10</small><span><a href="tai-lieu/de-bai-cuoi-khoa.md">de-bai-cuoi-khoa.md</a> · đề bài cuối khóa làm ở nhà</span></li>
     </ul>
   </section>
 </main>
