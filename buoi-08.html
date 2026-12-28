@@ -11,9 +11,9 @@
 <header class="top">
   <a href="index.html" title="Danh sách các buổi">☰ Mục lục</a><b>AI trong Testing · Buổi 8</b>
   <nav aria-label="Các phần">
-    <a href="#s3">1 Khái niệm</a><a href="#s6">2 Demo</a><a href="#s11">3 Thực hành</a><a href="#s12">4 Bài tập</a>
+    <a href="#s3">1 Khái niệm</a><a href="#s7">2 Demo</a><a href="#s12">3 Thực hành</a><a href="#s13">4 Bài tập</a>
   </nav>
-  <button id="prev" aria-label="Slide trước">‹</button><span id="cnt">1/12</span><button id="next" aria-label="Slide sau">›</button>
+  <button id="prev" aria-label="Slide trước">‹</button><span id="cnt">1/13</span><button id="next" aria-label="Slide sau">›</button>
   <button id="theme" title="Phím T">Nền tối</button><button id="mode">Xem dạng cuộn</button><button id="fs" title="Phím F">Toàn màn hình</button>
 </header>
 <div id="prog" aria-hidden="true"></div>
@@ -26,7 +26,7 @@
       <h1>Debug và self-heal</h1>
       <p class="who">Buổi 8 · 60 phút · gate G3</p>
       <p class="ks">Cần: quality gate của buổi 7, bài tập đoán loại lỗi, chrome-devtools MCP đã kết nối.</p>
-      <div class="agenda"><div><b>01</b>Test fail: bug thật, lỗi script, hay không phải cả hai</div><div><b>02</b>Demo: self-heal 4 case fail thật của Toolshop</div><div><b>03</b>Thực hành: phân loại case fail của bạn, tự duyệt G3</div></div>
+      <div class="agenda"><div><b>01</b>Debug và self-heal là gì; ba loại lỗi khi test fail</div><div><b>02</b>Demo: self-heal 4 case fail thật của Toolshop</div><div><b>03</b>Thực hành: phân loại case fail của bạn, tự duyệt G3</div></div>
     </div>
     <div class="mark" aria-hidden="true"><b>08</b><span>/ 10 buổi</span></div>
   </div>
@@ -38,7 +38,7 @@
   <div class="body">
     <div class="tline">
       <div style="--c:var(--navy)"><small>0–5′</small><b>Mở đầu</b></div>
-      <div style="--c:var(--blue)"><small>5–15′</small><b>Ba loại lỗi, test chập chờn</b></div>
+      <div style="--c:var(--blue)"><small>5–15′</small><b>Debug, self-heal, ba loại lỗi</b></div>
       <div style="--c:var(--teal)"><small>15–32′</small><b>Demo self-heal</b></div>
       <div style="--c:var(--pink)"><small>32–55′</small><b>Thực hành và duyệt G3</b></div>
       <div style="--c:#7c5cff"><small>55–60′</small><b>Bài tập về nhà</b></div>
@@ -52,7 +52,28 @@
 </section></div>
 
 <div class="wrap" id="s3"><section class="slide s1">
-  <div class="hd"><span class="chip">03</span><span class="sec">Khái niệm</span><span class="tp">Ba loại lỗi</span><span class="min">5–15′</span></div>
+  <div class="hd"><span class="chip">03</span><span class="sec">Khái niệm</span><span class="tp">Hai định nghĩa</span><span class="min">5–15′</span></div>
+  <h2>Debug là tìm ra vì sao test fail; self-heal là sửa chính bộ test khi lỗi nằm ở test</h2>
+  <div class="body">
+    <div class="g11" style="display:grid;gap:14px">
+      <div class="panel"><p class="lab">Debug · gỡ lỗi</p>
+        <p style="font-size:17px;font-weight:700;color:var(--ink);margin-bottom:8px">Lần từ triệu chứng (báo lỗi) tới nguyên nhân thật, dựa trên bằng chứng: ảnh chụp, trace, trang thật.</p>
+        <ul class="pts"><li>Trả lời câu hỏi “fail vì đâu?”</li><li>Tester không sửa code của app, chỉ kết luận nguyên nhân</li><li>Kết quả: case fail được xếp vào một trong ba nhóm (slide sau)</li></ul></div>
+      <div class="panel"><p class="lab">Self-heal · tự chữa</p>
+        <p style="font-size:17px;font-weight:700;color:var(--ink);margin-bottom:8px">Khi nguyên nhân nằm ở chính script, AI sửa test cho khớp với trang (cách tìm phần tử, cách chờ), rồi chạy lại để chứng minh.</p>
+        <ul class="pts"><li>Chỉ dành cho lỗi script, không bao giờ cho bug thật</li><li>Trong khóa học này: AI đề xuất, bạn đồng ý mới sửa</li><li>Không đổi điều cần kiểm</li></ul></div>
+    </div>
+    <div class="flow" style="--n:4">
+      <div><p class="lab">1</p><p>Test fail</p><p class="ks">Báo lỗi chỉ là triệu chứng</p></div>
+      <div><p class="lab">2 · Debug</p><p>Tìm nguyên nhân</p><p class="ks">Bằng chứng lần fail và trang thật</p></div>
+      <div><p class="lab">3</p><p>Phân loại</p><p class="ks">Bug thật, lỗi script, hay không phải cả hai</p></div>
+      <div><p class="lab">4 · Self-heal</p><p>Sửa test, chạy lại</p><p class="ks">Chỉ khi là lỗi script</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s4"><section class="slide s1">
+  <div class="hd"><span class="chip">04</span><span class="sec">Khái niệm</span><span class="tp">Ba loại lỗi</span><span class="min">5–15′</span></div>
   <h2>Test fail chưa chắc là app sai: mỗi case fail phải xếp vào đúng một trong ba nhóm</h2>
   <div class="body">
     <table>
@@ -67,8 +88,8 @@
   </div>
 </section></div>
 
-<div class="wrap" id="s4"><section class="slide s1">
-  <div class="hd"><span class="chip">04</span><span class="sec">Khái niệm</span><span class="tp">Khi nào gọi là bug</span><span class="min">5–15′</span></div>
+<div class="wrap" id="s5"><section class="slide s1">
+  <div class="hd"><span class="chip">05</span><span class="sec">Khái niệm</span><span class="tp">Khi nào gọi là bug</span><span class="min">5–15′</span></div>
   <h2>Chỉ gọi là bug thật khi trả lời “có” cả bốn câu; câu “không” đầu tiên đưa case sang nhóm 2 hoặc 3</h2>
   <div class="body g11">
     <div class="panel"><ol class="pts">
@@ -84,8 +105,8 @@
   </div>
 </section></div>
 
-<div class="wrap" id="s5"><section class="slide s1">
-  <div class="hd"><span class="chip">05</span><span class="sec">Khái niệm</span><span class="tp">Test chập chờn</span><span class="min">5–15′</span></div>
+<div class="wrap" id="s6"><section class="slide s1">
+  <div class="hd"><span class="chip">06</span><span class="sec">Khái niệm</span><span class="tp">Test chập chờn</span><span class="min">5–15′</span></div>
   <h2>Lỗi script hay gặp nhất: test đọc trang khi trang chưa hiện xong</h2>
   <div class="body g64">
     <table class="tight">
@@ -104,13 +125,13 @@
   </div>
 </section></div>
 
-<div class="wrap" id="s6"><section class="slide s2">
-  <div class="hd"><span class="chip">06</span><span class="sec">Demo</span><span class="tp">Giao việc</span><span class="min">15–32′</span></div>
+<div class="wrap" id="s7"><section class="slide s2">
+  <div class="hd"><span class="chip">07</span><span class="sec">Demo</span><span class="tp">Giao việc</span><span class="min">15–32′</span></div>
   <h2>Giao cho AI chẩn đoán, và nói rõ: chưa được sửa gì</h2>
   <div class="body g11">
     <div style="display:grid;gap:14px;align-content:start">
       <div><p class="lab">Gõ vào Claude Code</p><div class="prompt">Có 4 test đang fail trong quality gate của https://practicesoftwaretesting.com. Chẩn đoán từng case trên trang thật và đề xuất cách xử lý. Chưa sửa gì.</div></div>
-      <div class="panel"><p class="lab">AI làm</p><ol class="pts"><li>Đọc bằng chứng của lần fail: ảnh chụp, trace, cây trang lúc fail</li><li>Mở trang thật bằng MCP, bấm lại các bước</li><li>Trả lời 4 câu ở slide 4, xếp nhóm</li><li>Viết đề xuất bằng lời thường, <b>không đưa code</b>, rồi hỏi bạn</li></ol></div>
+      <div class="panel"><p class="lab">AI làm</p><ol class="pts"><li>Đọc bằng chứng của lần fail: ảnh chụp, trace, cây trang lúc fail</li><li>Mở trang thật bằng MCP, bấm lại các bước</li><li>Trả lời 4 câu ở slide 5, xếp nhóm</li><li>Viết đề xuất bằng lời thường, <b>không đưa code</b>, rồi hỏi bạn</li></ol></div>
     </div>
     <table class="tight">
       <thead><tr><th>TC</th><th style="white-space:normal">Báo lỗi của lần chạy buổi 7</th></tr></thead>
@@ -124,8 +145,8 @@
   </div>
 </section></div>
 
-<div class="wrap" id="s7"><section class="slide s2">
-  <div class="hd"><span class="chip">07</span><span class="sec">Demo</span><span class="tp">Bằng chứng</span><span class="min">15–32′</span></div>
+<div class="wrap" id="s8"><section class="slide s2">
+  <div class="hd"><span class="chip">08</span><span class="sec">Demo</span><span class="tp">Bằng chứng</span><span class="min">15–32′</span></div>
   <h2>Ba case fail cùng một kiểu: test đọc trang trước khi trang hiện xong</h2>
   <div class="body">
     <table>
@@ -143,8 +164,8 @@
   </div>
 </section></div>
 
-<div class="wrap" id="s8"><section class="slide s2">
-  <div class="hd"><span class="chip">08</span><span class="sec">Demo</span><span class="tp">TC-031</span><span class="min">15–32′</span></div>
+<div class="wrap" id="s9"><section class="slide s2">
+  <div class="hd"><span class="chip">09</span><span class="sec">Demo</span><span class="tp">TC-031</span><span class="min">15–32′</span></div>
   <h2>TC-031: trang làm khác test plan, nhưng chưa đủ căn cứ để gọi là bug</h2>
   <div class="body g11">
     <figure class="shot" style="max-width:470px;justify-self:center"><img src="img/b08-tab-mat-khau.jpg" style="max-height:380px;object-fit:contain" alt="Form Login của Toolshop: con trỏ bàn phím đang ở nút con mắt bên phải ô Password, chưa tới nút Login"><figcaption>Tab từ ô Password: con trỏ dừng ở nút con mắt</figcaption></figure>
@@ -155,8 +176,8 @@
   </div>
 </section></div>
 
-<div class="wrap" id="s9"><section class="slide s2">
-  <div class="hd"><span class="chip">09</span><span class="sec">Demo</span><span class="tp">Sửa và chạy lại</span><span class="min">15–32′</span></div>
+<div class="wrap" id="s10"><section class="slide s2">
+  <div class="hd"><span class="chip">10</span><span class="sec">Demo</span><span class="tp">Sửa và chạy lại</span><span class="min">15–32′</span></div>
   <h2>Bạn trả lời “Sửa và chạy lại”, AI mới được sửa 3 test, rồi chạy mỗi test 3 lần</h2>
   <div class="body g11">
     <div style="display:grid;gap:10px;align-content:start">
@@ -179,8 +200,8 @@
   </div>
 </section></div>
 
-<div class="wrap" id="s10"><section class="slide s2">
-  <div class="hd"><span class="chip">10</span><span class="sec">Demo</span><span class="tp">Kết quả</span><span class="min">15–32′</span></div>
+<div class="wrap" id="s11"><section class="slide s2">
+  <div class="hd"><span class="chip">11</span><span class="sec">Demo</span><span class="tp">Kết quả</span><span class="min">15–32′</span></div>
   <h2>Sau self-heal: 32/33 pass, P1 lên 100%, không còn case fail nào chưa phân loại</h2>
   <div class="body g11">
     <div style="display:grid;gap:12px;align-content:start">
@@ -203,13 +224,13 @@
   </div>
 </section></div>
 
-<div class="wrap" id="s11"><section class="slide s3">
-  <div class="hd"><span class="chip">11</span><span class="sec">Thực hành</span><span class="tp">Phân loại và duyệt G3</span><span class="min">32–55′</span></div>
+<div class="wrap" id="s12"><section class="slide s3">
+  <div class="hd"><span class="chip">12</span><span class="sec">Thực hành</span><span class="tp">Phân loại và duyệt G3</span><span class="min">32–55′</span></div>
   <h2>Thực hành: self-heal case fail của bạn, rồi tự duyệt G3 trong terminal</h2>
   <div class="body g11">
     <div class="panel"><p class="lab">Làm 4 việc</p>
       <ol class="pts">
-        <li>Giao cho AI chẩn đoán như slide 6, nhớ dặn “chưa sửa gì”</li>
+        <li>Giao cho AI chẩn đoán như slide 7, nhớ dặn “chưa sửa gì”</li>
         <li>Đọc <code>heal-proposal.md</code>, so với dự đoán trong bài tập của bạn</li>
         <li>Đồng ý sửa nhóm 3; nhóm 1 và 2 giữ đỏ</li>
         <li>Mở lại <code>quality-gate.md</code>, đủ tin thì gõ <b>G3</b> để duyệt</li>
@@ -224,12 +245,12 @@ với tên "Nguyễn Văn A" (Enter để huỷ):</pre>
   </div>
 </section></div>
 
-<div class="wrap" id="s12"><section class="slide s4">
-  <div class="hd"><span class="chip">12</span><span class="sec">Bài tập về nhà</span><span class="tp">Trước buổi 9</span><span class="min">55–60′</span></div>
+<div class="wrap" id="s13"><section class="slide s4">
+  <div class="hd"><span class="chip">13</span><span class="sec">Bài tập về nhà</span><span class="tp">Trước buổi 9</span><span class="min">55–60′</span></div>
   <h2>Trước buổi 9: tập nhìn ra bug thật trên bản Toolshop cài sẵn lỗi</h2>
   <div class="body g11">
     <div class="panel"><p class="lab">1 · Dấu hiệu lạ đáng nghi</p>
-      <ul class="pts"><li>Chọn TC-023 (HTTP 500) hoặc TC-001 (lỗi JavaScript) trong quality gate</li><li>Tự làm lại bằng tay, ghi: các bước, mong đợi, thực tế, bằng chứng</li><li>Trả lời 4 câu ở slide 4: có phải bug thật không?</li></ul></div>
+      <ul class="pts"><li>Chọn TC-023 (HTTP 500) hoặc TC-001 (lỗi JavaScript) trong quality gate</li><li>Tự làm lại bằng tay, ghi: các bước, mong đợi, thực tế, bằng chứng</li><li>Trả lời 4 câu ở slide 5: có phải bug thật không?</li></ul></div>
     <div class="panel"><p class="lab">2 · Bản cài sẵn lỗi</p>
       <ul class="pts"><li>Mở <code>with-bugs.practicesoftwaretesting.com</code></li><li>Làm tay 3 luồng: tìm kiếm, giỏ hàng, liên hệ</li><li>Ghi 2 chỗ trang làm khác bản thường, kèm ảnh chụp</li></ul></div>
   </div>
