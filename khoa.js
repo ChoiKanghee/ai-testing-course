@@ -84,27 +84,29 @@ const KHOA = (() => {
     }
 
     async function render() {
-      let n = 0;
-      for (const a of document.querySelectorAll('.list a[href^="buoi-"]')) {
-        const k = Number(a.getAttribute('href').slice(5, 7));
-        a.querySelector('i')?.remove();
-        if (isOpen(k)) { n++; a.classList.remove('locked'); a.onclick = null; continue; }
-        a.classList.add('locked');
-        const prevOpen = isOpen(k - 1);
-        a.insertAdjacentHTML('beforeend', `<i>🔒 ${prevOpen ? `Trả lời câu hỏi cuối buổi ${k - 1} để mở` : `Mở buổi ${k - 1} trước`}</i>`);
-        a.onclick = (ev) => { ev.preventDefault(); if (prevOpen) ask(k); };
-      }
-      const p = document.getElementById('tien-trinh');
-      if (p) p.textContent = `Tiến trình: đã mở ${n}/10 buổi`;
-      for (const li of document.querySelectorAll('.docs li[data-buoi]')) {
+      // lộ trình: buổi đã qua ✓, buổi mở cao nhất là "đang học", còn lại khóa
+      const links = [...document.querySelectorAll('.path a[href^="buoi-"]')];
+      const ks = links.map((a) => Number(a.getAttribute('href').slice(5, 7)));
+      const n = ks.filter(isOpen).length, now = Math.max(...ks.filter(isOpen));
+      links.forEach((a, idx) => {
+        const k = ks[idx], li = a.parentElement, prevOpen = isOpen(k - 1);
+        const state = !isOpen(k) ? 'locked' : k === now ? 'now' : 'done';
+        li.className = state;
+        a.querySelector('.dot').textContent = state === 'done' ? '✓' : k;
+        a.querySelector('.st').textContent = state === 'locked' ? `🔒 ${prevOpen ? `Trả lời câu hỏi cuối buổi ${k - 1} để mở` : `Mở buổi ${k - 1} trước`}` : state === 'now' ? 'Đang học' : 'Đã mở';
+        a.onclick = state === 'locked' ? (ev) => { ev.preventDefault(); if (prevOpen) ask(k); } : null;
+      });
+      document.getElementById('tien-trinh').textContent = `Tiến trình: đã mở ${n}/10 buổi`;
+      document.querySelector('.segs').innerHTML = ks.map((k) => `<i class="${isOpen(k) ? 'on' : ''}"></i>`).join('');
+      for (const li of document.querySelectorAll('aside li[data-buoi]')) {
         const k = Number(li.dataset.buoi);
         const locked = !isOpen(k);
         li.classList.toggle('locked', locked);
-        li.querySelector('i')?.remove();
+        li.querySelector('.lk')?.remove();
         for (const a of li.querySelectorAll('a[href^="tai-lieu/"]')) {
           if (locked) { a.tabIndex = -1; a.setAttribute('aria-disabled', 'true'); } else { a.removeAttribute('tabindex'); a.removeAttribute('aria-disabled'); }
         }
-        if (locked) { li.querySelector('span').insertAdjacentHTML('beforeend', ` <i>🔒 Mở cùng buổi ${k}</i>`); continue; }
+        if (locked) { li.querySelector('span').insertAdjacentHTML('afterbegin', '<span class="lk" aria-label="Đang khóa">🔒 </span>'); continue; }
         if (!quiz[k]?.docs || li.dataset.ready) continue;
         li.dataset.ready = 1;
         const docs = JSON.parse(await open(load()[k], await (await fetch(`khoa/tai-lieu-${k}.json`)).json()));
