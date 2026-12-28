@@ -22,7 +22,7 @@
 <header class="top">
   <a href="index.html" title="Danh sách các buổi">☰ Mục lục</a><b>AI trong Testing · Buổi 9</b>
   <nav aria-label="Các phần">
-    <a href="#s3">1 Khái niệm</a><a href="#s7">2 Demo</a><a href="#s13">3 Thực hành</a><a href="#s14">4 Nhìn lại</a><a href="#s15">5 Bài cuối khóa</a>
+    <a href="#s3">1 Khái niệm</a><a href="#s7">2 Demo</a><a href="#s13">3 Thực hành</a><a href="#s14">4 Nhìn lại</a><a href="#s15">5 Bài tập</a>
   </nav>
   <button id="prev" aria-label="Slide trước">‹</button><span id="cnt">1/15</span><button id="next" aria-label="Slide sau">›</button>
   <button id="theme" title="Phím T">Nền tối</button><button id="mode">Xem dạng cuộn</button><button id="fs" title="Phím F">Toàn màn hình</button>
@@ -37,7 +37,7 @@
       <h1>Bug report và khuyến nghị phát hành</h1>
       <p class="who">Buổi 9 · 60 phút · gate G4</p>
       <p class="ks">Cần: quality gate đã duyệt G3, bài tập buổi 8 (tái hiện dấu hiệu lạ, khám phá bản with-bugs).</p>
-      <div class="agenda"><div><b>01</b>Bug report chuẩn, mức độ và ưu tiên</div><div><b>02</b>Demo: từ dấu hiệu lạ tới bugs.csv cho Jira</div><div><b>03</b>Nhìn lại cả quy trình, giao bài cuối khóa</div></div>
+      <div class="agenda"><div><b>01</b>Bug report chuẩn, mức độ và ưu tiên</div><div><b>02</b>Demo: từ dấu hiệu lạ tới bugs.csv cho Jira</div><div><b>03</b>Thực hành, duyệt G4, nhìn lại cả quy trình</div></div>
     </div>
     <div class="mark" aria-hidden="true"><b>09</b><span>/ 10 buổi</span></div>
   </div>
@@ -53,7 +53,7 @@
       <div style="--c:var(--teal)"><small>15–30′</small><b>Demo tới bugs.csv</b></div>
       <div style="--c:var(--pink)"><small>30–45′</small><b>Thực hành, duyệt G4</b></div>
       <div style="--c:var(--blue)"><small>45–55′</small><b>Nhìn lại cả chuỗi</b></div>
-      <div style="--c:#7c5cff"><small>55–60′</small><b>Bài cuối khóa</b></div>
+      <div style="--c:#7c5cff"><small>55–60′</small><b>Bài tập về nhà</b></div>
     </div>
     <div class="g11" style="display:grid;gap:14px">
       <div class="panel"><p class="lab">Nhắc lại buổi 8</p>
@@ -276,23 +276,15 @@ Lịch sử: đã lưu bộ file đã duyệt của đợt test này vào lich-s
 </section></div>
 
 <div class="wrap" id="s15"><section class="slide s4">
-  <div class="hd"><span class="chip">15</span><span class="sec">Bài cuối khóa</span><span class="tp">Trước buổi 10</span><span class="min">55–60′</span></div>
-  <h2>Bài cuối khóa: tự chạy trọn quy trình trên một site bạn chưa làm trong lớp</h2>
+  <div class="hd"><span class="chip">15</span><span class="sec">Bài tập về nhà</span><span class="tp">Trước buổi 10</span><span class="min">55–60′</span></div>
+  <h2>Trước buổi 10: chuẩn bị câu hỏi và máy để nhận bài cuối khóa</h2>
   <div class="body g11">
-    <div class="panel"><p class="lab">Đề bài</p>
-      <ul class="pts"><li>Site: Restful Booker Platform, <code>automationintesting.online</code></li><li>Đi đủ G1 → G4, nộp thư mục <code>artifacts/&lt;host&gt;/</code></li><li>Buổi 10: demo 8 phút, hỏi đáp 5 phút</li><li>Chỉ dùng dữ liệu giả (<code>@example.com</code>)</li></ul></div>
-    <table class="tight">
-      <thead><tr><th>Tiêu chí</th><th>Trọng số</th></tr></thead>
-      <tbody>
-        <tr><td>Requirements (G1)</td><td>20%</td></tr>
-        <tr><td>Test plan (G2)</td><td>25%</td></tr>
-        <tr><td>Thực thi (G3)</td><td>20%</td></tr>
-        <tr><td>Bug report (G4)</td><td>20%</td></tr>
-        <tr><td>Demo: 3 chỗ đã sửa đầu ra của AI</td><td>15%</td></tr>
-      </tbody>
-    </table>
+    <div class="panel"><p class="lab">1 · Câu hỏi</p>
+      <ul class="pts"><li>Ghi lại 3 chỗ bạn còn chưa tự làm được hoặc chưa chắc nên kiểm gì</li><li>Bước nào, gate nào, kèm ảnh chụp nếu có</li><li>Buổi 10 dành phần lớn thời gian cho hỏi đáp</li></ul></div>
+    <div class="panel"><p class="lab">2 · Sẵn sàng làm bài ở nhà</p>
+      <ul class="pts"><li>Bài cuối khóa giao ở buổi 10, làm ở nhà sau buổi đó</li><li>Kiểm máy: mở Claude Code trong một thư mục trống, <code>/web-test-toolkit:setup</code> báo đủ</li><li>Xem lại bug report và quality gate của bạn: đó là mẫu cho bài cuối khóa</li></ul></div>
   </div>
-  <div class="closing"><b>Buổi 10: demo bài cuối khóa và tổng kết</b><span>Hẹn gặp lại</span></div>
+  <div class="closing"><b>Buổi 10: tổng kết, hỏi đáp và đề bài cuối khóa</b><span>Hẹn gặp lại</span></div>
 </section></div>
 
 </main>
