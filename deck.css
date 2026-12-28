@@ -59,6 +59,7 @@ ol.pts li{counter-increment:n;padding-left:36px;position:relative;font-size:17px
 ol.pts li::before{content:counter(n);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
 .closing{background:var(--deep);color:#fff;border-radius:8px;padding:20px 26px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 .closing b{font-size:clamp(18px,2vw,24px)}
+.closing a{color:#fff;font-weight:700;text-underline-offset:4px}
 
 /* trang bìa */
 .cover{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:32px}

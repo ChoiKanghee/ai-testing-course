@@ -16,6 +16,23 @@
   .list div{opacity:.6}.list div small{color:var(--muted)}
   .list .gate{top:-9px}
   .list i{font-style:normal;font-size:13px;color:var(--muted);margin-top:auto}
+  .list a.locked{opacity:.6}.list a.locked small{color:var(--muted)}
+  #tien-trinh{font-weight:700;color:var(--blue);margin:-12px 0 14px}#tien-trinh:empty{display:none}
+  .quiz{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);padding:24px;width:min(560px,calc(100% - 32px))}
+  .quiz::backdrop{background:rgba(0,0,0,.55)}
+  .quiz form{display:grid;gap:12px}
+  .quiz .kick{font-size:13px;font-weight:700;color:var(--blue)}
+  .quiz h2{font-size:22px;color:var(--ink)}
+  .quiz .q{font-size:16px;color:var(--ink);line-height:1.5}
+  .quiz code{font-family:var(--mono);font-size:.9em;background:var(--grey);padding:1px 5px;border-radius:4px}
+  .quiz input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+  .quiz input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+  .quiz .msg{font-size:15px;line-height:1.5}.quiz .msg:empty{display:none}
+  .quiz .msg b{color:var(--blue)}
+  .quiz .go{display:inline-block;margin-top:8px;font-weight:700}
+  .quiz .row{display:flex;gap:8px}
+  .quiz button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  .quiz button[type=submit]{background:var(--blue);border-color:var(--blue);color:#fff}
   .docs{margin-top:32px}
   .docs h2{font-size:18px;color:var(--ink);margin-bottom:10px}
   .docs ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
@@ -37,6 +54,7 @@
     <h1>AI trong Testing</h1>
     <p class="ks">10 buổi × 60 phút, đi theo các bước công việc của tester. Nguyên tắc cả khóa: AI làm, bạn kiểm soát. Trong slide: ← → để chuyển, F để toàn màn hình, T để đổi nền.</p>
   </div>
+  <p id="tien-trinh" aria-live="polite"></p>
   <nav class="list" aria-label="Các buổi học">
     <a href="buoi-01.html"><small>Buổi 1</small><b>Làm quen với AI từ đầu</b><span class="ks">Chat, prompt có cấu trúc, an toàn khi dùng AI</span></a>
     <a href="buoi-02.html"><span class="gate">G1</span><small>Buổi 2</small><b>Phân tích requirement với AI</b><span class="ks">Requirement kiểm được, suy luận không phải yêu cầu</span></a>
@@ -70,5 +88,7 @@
   mq.addEventListener('change', label); label();
 }
 </script>
+<script src="khoa.js"></script>
+<script>KHOA.index();</script>
 </body>
 </html>

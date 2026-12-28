@@ -1,0 +1,111 @@
+// Mở khóa buổi học bằng câu hỏi. Nội dung buổi 2–10 trên site được mã hóa AES-GCM (build-public.mjs);
+// chìa khóa chỉ mở được bằng đáp án đúng. Trang chạy từ slides/ (không có khoa/index.json) thì mở hết.
+const KHOA = (() => {
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+  const b64 = (u8) => btoa(String.fromCharCode(...u8));
+  // phải giống hệt norm() trong build-public.mjs
+  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/đ/g, 'd').replace(/[^a-z0-9]/g, '');
+  const ITER = 300000;
+
+  const load = () => { try { return JSON.parse(localStorage.getItem('mo-khoa')) || {}; } catch (e) { return {}; } };
+  const save = (k, raw) => { const all = load(); all[k] = raw; try { localStorage.setItem('mo-khoa', JSON.stringify(all)); } catch (e) {} };
+  const forget = (k) => { const all = load(); delete all[k]; try { localStorage.setItem('mo-khoa', JSON.stringify(all)); } catch (e) {} };
+  const aes = (raw) => crypto.subtle.importKey('raw', bytes(raw), 'AES-GCM', false, ['decrypt']);
+  const open = async (raw, box) => dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(box.i) }, await aes(raw), bytes(box.c)));
+
+  // thử đáp án với từng cách viết được chấp nhận; đúng thì trả về chìa khóa nội dung (base64), sai thì null
+  async function unwrap(wraps, answer) {
+    const pass = await crypto.subtle.importKey('raw', enc.encode(norm(answer)), 'PBKDF2', false, ['deriveKey']);
+    for (const w of wraps) {
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: bytes(w.s), iterations: ITER, hash: 'SHA-256' }, pass, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      try { return b64(new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(w.i) }, key, bytes(w.c)))); } catch (e) { /* cách viết khác */ }
+    }
+    return null;
+  }
+
+  // trang buoi-NN.html trên site: giải mã rồi thay cả trang bằng slide thật
+  async function slide(k) {
+    const raw = load()[k];
+    if (raw) {
+      try {
+        const html = await open(raw, await (await fetch(`khoa/buoi-${String(k).padStart(2, '0')}.json`)).json());
+        document.open(); document.write(html); document.close();
+        return;
+      } catch (e) { forget(k); } // chìa khóa cũ không còn khớp (đáp án đã đổi)
+    }
+    location.replace(`index.html#mo-khoa-${k}`);
+  }
+
+  // trang chủ: thẻ khóa, hộp trả lời, tài liệu đã mở
+  async function index() {
+    let quiz;
+    try { quiz = await (await fetch('khoa/index.json')).json(); } catch (e) { return; }
+    const isOpen = (k) => !quiz[k] || load()[k];
+    const dlg = document.createElement('dialog');
+    dlg.className = 'quiz';
+    dlg.innerHTML = '<form><p class="kick"></p><h2></h2><p class="q"></p><input name="a" autocomplete="off" aria-label="Câu trả lời"><p class="msg" aria-live="polite"></p><div class="row"><button type="submit">Trả lời</button><button type="button" value="x">Đóng</button></div></form>';
+    document.body.append(dlg);
+    const $ = (s) => dlg.querySelector(s);
+    $('[value=x]').onclick = () => dlg.close();
+
+    function ask(k) {
+      const q = quiz[k];
+      $('.kick').textContent = `Câu hỏi cuối buổi ${k - 1}`;
+      $('h2').textContent = `Mở khóa buổi ${k}`;
+      $('.q').innerHTML = q.q;
+      $('.msg').textContent = '';
+      $('input').value = ''; $('input').disabled = false; $('[type=submit]').hidden = false;
+      $('form').onsubmit = async (ev) => {
+        ev.preventDefault();
+        const a = $('input').value.trim();
+        if (!a) return;
+        $('.msg').textContent = 'Đang kiểm tra…';
+        const raw = await unwrap(q.wraps, a);
+        if (!raw) {
+          $('.msg').innerHTML = `Chưa đúng. Gợi ý: <a href="${q.href}">${q.hint}</a>`;
+          return;
+        }
+        save(k, raw);
+        $('input').disabled = true; $('[type=submit]').hidden = true;
+        $('.msg').innerHTML = `<b>Đúng rồi!</b> ${await open(raw, q.explain)}<br><a class="go" href="buoi-${String(k).padStart(2, '0')}.html">Vào buổi ${k} →</a>`;
+        render();
+      };
+      dlg.showModal();
+      $('input').focus();
+    }
+
+    async function render() {
+      let n = 0;
+      for (const a of document.querySelectorAll('.list a[href^="buoi-"]')) {
+        const k = Number(a.getAttribute('href').slice(5, 7));
+        a.querySelector('i')?.remove();
+        if (isOpen(k)) { n++; a.classList.remove('locked'); a.onclick = null; continue; }
+        a.classList.add('locked');
+        const prevOpen = isOpen(k - 1);
+        a.insertAdjacentHTML('beforeend', `<i>🔒 ${prevOpen ? `Trả lời câu hỏi cuối buổi ${k - 1} để mở` : `Mở buổi ${k - 1} trước`}</i>`);
+        a.onclick = (ev) => { ev.preventDefault(); if (prevOpen) ask(k); };
+      }
+      const p = document.getElementById('tien-trinh');
+      if (p) p.textContent = `Tiến trình: đã mở ${n}/10 buổi`;
+      for (const li of document.querySelectorAll('.docs li[data-buoi]')) {
+        const k = Number(li.dataset.buoi);
+        li.hidden = !isOpen(k);
+        if (li.hidden || !quiz[k]?.docs || li.dataset.ready) continue;
+        li.dataset.ready = 1;
+        const docs = JSON.parse(await open(load()[k], await (await fetch(`khoa/tai-lieu-${k}.json`)).json()));
+        for (const a of li.querySelectorAll('a[href^="tai-lieu/"]')) {
+          const name = a.getAttribute('href').slice(9);
+          a.href = URL.createObjectURL(new Blob([docs[name]], { type: 'text/plain;charset=utf-8' }));
+          a.download = name;
+        }
+      }
+    }
+
+    await render();
+    const m = location.hash.match(/^#mo-khoa-(\d+)$/);
+    if (m && quiz[m[1]] && !isOpen(+m[1]) && isOpen(m[1] - 1)) ask(+m[1]);
+  }
+
+  return { slide, index };
+})();
