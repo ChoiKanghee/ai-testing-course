@@ -62,12 +62,9 @@ const KHOA = (() => {
         if (!a) return;
         $('.msg').textContent = 'Đang kiểm tra…';
         const raw = await unwrap(q.wraps, a);
-        const all = !raw && (await unwrap(master, a));
-        if (all) {
-          for (const [n, key] of Object.entries(JSON.parse(atob(all)))) save(n, key);
+        if (!raw && (await unlockAll(a))) {
           $('input').disabled = true; $('[type=submit]').hidden = true;
           $('.msg').innerHTML = '<b>Đã mở toàn bộ khóa học.</b>';
-          render();
           return;
         }
         if (!raw) {
@@ -117,6 +114,36 @@ const KHOA = (() => {
         }
       }
     }
+
+    // mã tổng của người dạy: đúng thì lưu chìa khóa của mọi buổi
+    async function unlockAll(code) {
+      const all = await unwrap(master, code);
+      if (!all) return false;
+      for (const [n, key] of Object.entries(JSON.parse(atob(all)))) save(n, key);
+      await render();
+      return true;
+    }
+    function toast(text) {
+      const t = Object.assign(document.createElement('div'), { className: 'toast', textContent: text });
+      t.setAttribute('role', 'status');
+      document.body.append(t);
+      setTimeout(() => t.remove(), 3000);
+    }
+    // gõ lệnh ngay trên trang chủ, không cần ô nhập: ngừng gõ 0,7 giây thì xét cả chuỗi vừa gõ.
+    // Chỉ thử một lần mỗi lần ngừng, vì mỗi lần thử mã tổng tốn một lượt PBKDF2.
+    let typed = '', timer;
+    addEventListener('keydown', (ev) => {
+      if (dlg.open || ev.ctrlKey || ev.metaKey || ev.altKey || ev.key.length !== 1 || ev.target.closest?.('input,textarea')) return;
+      typed = (typed + ev.key).slice(-24);
+      clearTimeout(timer);
+      timer = setTimeout(async () => {
+        const code = typed; typed = '';
+        if (norm(code) === 'bigsmoke') { // xóa tiến trình (lệnh này không cần giấu)
+          try { localStorage.removeItem('mo-khoa'); } catch (e) {}
+          location.reload();
+        } else if (norm(code).length >= 4 && (await unlockAll(code))) toast('Đã mở toàn bộ khóa học');
+      }, 700);
+    });
 
     await render();
     const m = location.hash.match(/^#mo-khoa-(\d+)$/);
