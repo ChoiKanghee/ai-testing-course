@@ -29,7 +29,7 @@ const KHOA = (() => {
     const raw = load()[k];
     if (raw) {
       try {
-        const html = await open(raw, await (await fetch(`khoa/buoi-${String(k).padStart(2, '0')}.json`)).json());
+        const html = await open(raw, await (await fetch(`khoa/buoi-${String(k).padStart(2, '0')}.json`, { cache: 'no-cache' })).json());
         document.open(); document.write(html); document.close();
         return;
       } catch (e) { forget(k); } // chìa khóa cũ không còn khớp (đáp án đã đổi)
@@ -40,7 +40,7 @@ const KHOA = (() => {
   // trang chủ: thẻ khóa, hộp trả lời, tài liệu đã mở
   async function index() {
     let quiz, master;
-    try { ({ buoi: quiz, master } = await (await fetch('khoa/index.json')).json()); } catch (e) { return; }
+    try { ({ buoi: quiz, master } = await (await fetch('khoa/index.json', { cache: 'no-cache' })).json()); } catch (e) { return; }
     const isOpen = (k) => !quiz[k] || load()[k];
     const dlg = document.createElement('dialog');
     dlg.className = 'quiz';
@@ -109,7 +109,7 @@ const KHOA = (() => {
         if (locked) { li.querySelector('span').insertAdjacentHTML('afterbegin', '<span class="lk" aria-label="Đang khóa">🔒 </span>'); continue; }
         if (!quiz[k]?.docs || li.dataset.ready) continue;
         li.dataset.ready = 1;
-        const docs = JSON.parse(await open(load()[k], await (await fetch(`khoa/tai-lieu-${k}.json`)).json()));
+        const docs = JSON.parse(await open(load()[k], await (await fetch(`khoa/tai-lieu-${k}.json`, { cache: 'no-cache' })).json()));
         for (const a of li.querySelectorAll('a[href^="tai-lieu/"]')) {
           const name = a.getAttribute('href').slice(9);
           a.href = URL.createObjectURL(new Blob([docs[name]], { type: 'text/plain;charset=utf-8' }));
