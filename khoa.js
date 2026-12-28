@@ -126,8 +126,9 @@ const KHOA = (() => {
     function toast(text) {
       const t = Object.assign(document.createElement('div'), { className: 'toast', textContent: text });
       t.setAttribute('role', 'status');
+      document.querySelector('.toast')?.remove();
       document.body.append(t);
-      setTimeout(() => t.remove(), 3000);
+      setTimeout(() => t.remove(), 5000);
     }
     // gõ lệnh ngay trên trang chủ, không cần ô nhập: ngừng gõ 0,7 giây thì xét cả chuỗi vừa gõ.
     // Chỉ thử một lần mỗi lần ngừng, vì mỗi lần thử mã tổng tốn một lượt PBKDF2.
@@ -140,8 +141,9 @@ const KHOA = (() => {
         const code = typed; typed = '';
         if (norm(code) === 'bigsmoke') { // xóa tiến trình (lệnh này không cần giấu)
           try { localStorage.removeItem('mo-khoa'); } catch (e) {}
-          location.reload();
-        } else if (norm(code).length >= 4 && (await unlockAll(code))) toast('Đã mở toàn bộ khóa học');
+          await render();
+          toast('Đã xóa toàn bộ tiến trình');
+        } else if (norm(code).length >= 4 && (await unlockAll(code))) toast('🎉 Đã mở toàn bộ khóa học');
       }, 700);
     });
 
