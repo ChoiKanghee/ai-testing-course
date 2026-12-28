@@ -39,8 +39,8 @@ const KHOA = (() => {
 
   // trang chủ: thẻ khóa, hộp trả lời, tài liệu đã mở
   async function index() {
-    let quiz;
-    try { quiz = await (await fetch('khoa/index.json')).json(); } catch (e) { return; }
+    let quiz, master;
+    try { ({ buoi: quiz, master } = await (await fetch('khoa/index.json')).json()); } catch (e) { return; }
     const isOpen = (k) => !quiz[k] || load()[k];
     const dlg = document.createElement('dialog');
     dlg.className = 'quiz';
@@ -62,6 +62,14 @@ const KHOA = (() => {
         if (!a) return;
         $('.msg').textContent = 'Đang kiểm tra…';
         const raw = await unwrap(q.wraps, a);
+        const all = !raw && (await unwrap(master, a));
+        if (all) {
+          for (const [n, key] of Object.entries(JSON.parse(atob(all)))) save(n, key);
+          $('input').disabled = true; $('[type=submit]').hidden = true;
+          $('.msg').innerHTML = '<b>Đã mở toàn bộ khóa học.</b>';
+          render();
+          return;
+        }
         if (!raw) {
           $('.msg').innerHTML = `Chưa đúng. Gợi ý: <a href="${q.href}">${q.hint}</a>`;
           return;
@@ -107,5 +115,5 @@ const KHOA = (() => {
     if (m && quiz[m[1]] && !isOpen(+m[1]) && isOpen(m[1] - 1)) ask(+m[1]);
   }
 
-  return { slide, index };
+  return { slide, index, unwrap, open }; // unwrap, open: build-public.mjs dùng để tự kiểm đáp án
 })();
