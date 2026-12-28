@@ -11,9 +11,9 @@
 <header class="top">
   <a href="index.html" title="Danh sách các buổi">☰ Mục lục</a><b>AI trong Testing · Buổi 8</b>
   <nav aria-label="Các phần">
-    <a href="#s3">1 Khái niệm</a><a href="#s7">2 Demo</a><a href="#s12">3 Thực hành</a><a href="#s13">4 Bài tập</a>
+    <a href="#s3">1 Khái niệm</a><a href="#s7">2 Demo</a><a href="#s13">3 Thực hành</a><a href="#s14">4 Bài tập</a>
   </nav>
-  <button id="prev" aria-label="Slide trước">‹</button><span id="cnt">1/13</span><button id="next" aria-label="Slide sau">›</button>
+  <button id="prev" aria-label="Slide trước">‹</button><span id="cnt">1/14</span><button id="next" aria-label="Slide sau">›</button>
   <button id="theme" title="Phím T">Nền tối</button><button id="mode">Xem dạng cuộn</button><button id="fs" title="Phím F">Toàn màn hình</button>
 </header>
 <div id="prog" aria-hidden="true"></div>
@@ -177,7 +177,33 @@
 </section></div>
 
 <div class="wrap" id="s10"><section class="slide s2">
-  <div class="hd"><span class="chip">10</span><span class="sec">Demo</span><span class="tp">Sửa và chạy lại</span><span class="min">15–32′</span></div>
+  <div class="hd"><span class="chip">10</span><span class="sec">Demo</span><span class="tp">AI hỏi trước khi sửa</span><span class="min">15–32′</span></div>
+  <h2>Chẩn đoán xong, AI báo lại bằng lời thường và dừng lại chờ bạn trả lời</h2>
+  <div class="body g64">
+    <div style="background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px;align-content:start;font-size:14px">
+      <p class="lab" style="margin:0">Claude Code · trích lại từ phiên thật ngày 28/12</p>
+      <div style="justify-self:end;max-width:78%;background:var(--tint);border-radius:10px;padding:8px 12px">Chẩn đoán 4 test đang fail trên trang thật và đề xuất cách xử lý. Chưa sửa gì.</div>
+      <div style="background:var(--grey);border-radius:10px;padding:10px 12px;display:grid;gap:6px">
+        <p><b>Trong 4 TC fail, không TC nào là bug thật.</b> Mình kiểm tra lại trên trang thật và xem ảnh chụp lúc fail, chưa sửa gì.</p>
+        <p><b>Lỗi script, đề xuất sửa test:</b> TC-005, TC-021, TC-033. Cả ba đều do test đọc trang khi trang chưa hiện xong. Ví dụ TC-005: dòng “Searched for: pliers” đã hiện nhưng danh sách vẫn là sản phẩm trang chủ thì test đã đọc. Test sẽ chờ danh sách đổi xong rồi mới kiểm.</p>
+        <p><b>Kỳ vọng chưa rõ, giữ đỏ:</b> TC-031. Nhấn Tab từ ô Password thì con trỏ sang nút con mắt rồi mới tới Login. TC không gắn REQ đã xác nhận nào, nên hỏi PO.</p>
+      </div>
+      <div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:8px">
+        <p><b>Sửa 3 test lỗi script rồi chạy lại toàn bộ suite?</b></p>
+        <div style="display:flex;gap:8px"><span style="display:inline-block;padding:6px 14px;border-radius:6px;font-size:14px;font-weight:700;background:var(--blue);color:#fff">Sửa và chạy lại</span><span style="display:inline-block;padding:6px 14px;border-radius:6px;font-size:14px;font-weight:700;border:1px solid var(--line);color:var(--ink)">Chưa sửa</span></div>
+      </div>
+      <div style="justify-self:end;background:var(--tint);border-radius:10px;padding:8px 12px">Sửa và chạy lại</div>
+    </div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="panel"><p class="lab">Đọc đề xuất trước khi bấm</p><ul class="pts"><li>Đủ mọi case fail chưa?</li><li>Lý do có dựa trên bằng chứng không, hay chỉ là đoán?</li><li>Cách sửa có đổi điều cần kiểm không?</li><li>Có case bug thật nào bị đem đi “sửa cho xanh” không?</li></ul></div>
+      <div class="tpink"><p style="font-size:15px">Bạn chưa trả lời thì AI <b>không sửa</b>. Bấm “Chưa sửa” cũng là một câu trả lời hợp lệ.</p></div>
+      <div class="tint"><p style="font-size:15px">Cùng nội dung này được lưu vào <code>heal-proposal.md</code> để gửi cho người khác xem.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s11"><section class="slide s2">
+  <div class="hd"><span class="chip">11</span><span class="sec">Demo</span><span class="tp">Sửa và chạy lại</span><span class="min">15–32′</span></div>
   <h2>Bạn trả lời “Sửa và chạy lại”, AI mới được sửa 3 test, rồi chạy mỗi test 3 lần</h2>
   <div class="body g11">
     <div style="display:grid;gap:10px;align-content:start">
@@ -200,8 +226,8 @@
   </div>
 </section></div>
 
-<div class="wrap" id="s11"><section class="slide s2">
-  <div class="hd"><span class="chip">11</span><span class="sec">Demo</span><span class="tp">Kết quả</span><span class="min">15–32′</span></div>
+<div class="wrap" id="s12"><section class="slide s2">
+  <div class="hd"><span class="chip">12</span><span class="sec">Demo</span><span class="tp">Kết quả</span><span class="min">15–32′</span></div>
   <h2>Sau self-heal: 32/33 pass, P1 lên 100%, không còn case fail nào chưa phân loại</h2>
   <div class="body g11">
     <div style="display:grid;gap:12px;align-content:start">
@@ -224,8 +250,8 @@
   </div>
 </section></div>
 
-<div class="wrap" id="s12"><section class="slide s3">
-  <div class="hd"><span class="chip">12</span><span class="sec">Thực hành</span><span class="tp">Phân loại và duyệt G3</span><span class="min">32–55′</span></div>
+<div class="wrap" id="s13"><section class="slide s3">
+  <div class="hd"><span class="chip">13</span><span class="sec">Thực hành</span><span class="tp">Phân loại và duyệt G3</span><span class="min">32–55′</span></div>
   <h2>Thực hành: self-heal case fail của bạn, rồi tự duyệt G3 trong terminal</h2>
   <div class="body g11">
     <div class="panel"><p class="lab">Làm 4 việc</p>
@@ -245,8 +271,8 @@ với tên "Nguyễn Văn A" (Enter để huỷ):</pre>
   </div>
 </section></div>
 
-<div class="wrap" id="s13"><section class="slide s4">
-  <div class="hd"><span class="chip">13</span><span class="sec">Bài tập về nhà</span><span class="tp">Trước buổi 9</span><span class="min">55–60′</span></div>
+<div class="wrap" id="s14"><section class="slide s4">
+  <div class="hd"><span class="chip">14</span><span class="sec">Bài tập về nhà</span><span class="tp">Trước buổi 9</span><span class="min">55–60′</span></div>
   <h2>Trước buổi 9: tập nhìn ra bug thật trên bản Toolshop cài sẵn lỗi</h2>
   <div class="body g11">
     <div class="panel"><p class="lab">1 · Dấu hiệu lạ đáng nghi</p>
