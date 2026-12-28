@@ -1,5 +1,256 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Buổi 10 · Tổng kết và bài cuối khóa</title>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 10 · Tổng kết và bài cuối khóa</title>
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="deck.css?v=68aff5a8"></head>
-<body><p style="padding:24px">Đang mở buổi 10…</p><script src="khoa.js?v=c2beafa1"></script><script>KHOA.slide(10);</script></body></html>
+<link rel="stylesheet" href="deck.css?v=68aff5a8">
+<style>
+  .qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .qa>div{background:var(--grey);border-radius:8px;padding:12px 16px}
+  .qa b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:4px}
+  .qa p{font-size:14.5px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="index.html" title="Danh sách các buổi">☰ Mục lục</a><b>AI trong Testing · Buổi 10</b>
+  <nav aria-label="Các phần">
+    <a href="#s3">1 Tóm tắt</a><a href="#s7">2 Hỏi đáp</a><a href="#s9">3 Bài cuối khóa</a>
+  </nav>
+  <button id="prev" aria-label="Slide trước">‹</button><span id="cnt">1/13</span><button id="next" aria-label="Slide sau">›</button>
+  <button id="theme" title="Phím T">Nền tối</button><button id="mode">Xem dạng cuộn</button><button id="fs" title="Phím F">Toàn màn hình</button>
+</header>
+<div id="prog" aria-hidden="true"></div>
+<main>
+
+<div class="wrap" id="s1"><section class="slide s0">
+  <div class="cover body">
+    <div>
+      <p class="kick">AI trong Testing · Khóa 10 buổi</p>
+      <h1>Tổng kết và bài cuối khóa</h1>
+      <p class="who">Buổi 10 · 60 phút</p>
+      <p class="ks">Cần: câu hỏi bạn muốn hỏi, và máy đã cài sẵn toolkit để làm bài cuối khóa ở nhà.</p>
+      <div class="agenda"><div><b>01</b>Tóm tắt 9 buổi: AI làm, bạn kiểm soát</div><div><b>02</b>Hỏi đáp</div><div><b>03</b>Đề bài cuối khóa và cách làm (làm ở nhà)</div></div>
+    </div>
+    <div class="mark" aria-hidden="true"><b>10</b><span>/ 10 buổi</span></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s2"><section class="slide s0">
+  <div class="hd"><span class="chip">02</span><span class="sec">Mở đầu</span><span class="tp">Hôm nay</span><span class="min">0–5′</span></div>
+  <h2>Buổi cuối: nhìn lại cả đường đã đi, gỡ các thắc mắc, rồi nhận đề bài về nhà</h2>
+  <div class="body">
+    <div class="tline">
+      <div style="--c:var(--navy)"><small>0–5′</small><b>Mở đầu</b></div>
+      <div style="--c:var(--blue)"><small>5–25′</small><b>Tóm tắt 9 buổi</b></div>
+      <div style="--c:var(--pink)"><small>25–40′</small><b>Hỏi đáp</b></div>
+      <div style="--c:#7c5cff"><small>40–57′</small><b>Đề bài và cách làm</b></div>
+      <div style="--c:var(--navy)"><small>57–60′</small><b>Kết thúc</b></div>
+    </div>
+    <div class="g11" style="display:grid;gap:14px">
+      <div class="panel"><p class="lab">Từ buổi 1 tới giờ, trên Toolshop bạn đã</p>
+        <ul class="pts"><li>Có 28 requirement, 33 test case theo rủi ro</li><li>Chạy 30 script Playwright và 3 case AI tự lái trình duyệt</li><li>Self-heal từ 29/33 lên 32/33, viết 3 bug, xuất CSV cho Jira</li></ul></div>
+      <div class="tint"><p class="lab" style="color:var(--blue)">Và quan trọng hơn</p><p style="font-size:15px">Bạn tự duyệt đủ 4 gate. Mọi con số trên đây đều qua tay bạn kiểm, không chỉ do AI nói.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s3"><section class="slide s1">
+  <div class="hd"><span class="chip">03</span><span class="sec">Tóm tắt</span><span class="tp">Bản đồ 9 buổi</span><span class="min">5–25′</span></div>
+  <h2>Chín buổi đi theo đúng các bước công việc của một tester</h2>
+  <div class="body">
+    <table class="tight">
+      <thead><tr><th>Buổi</th><th>Chủ đề</th><th style="white-space:normal">Bạn làm được</th><th>Gate</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Làm quen với AI</td><td style="white-space:normal">Viết prompt có cấu trúc; biết AI hay sai ở đâu; dùng AI an toàn</td><td>—</td></tr>
+        <tr><td>2</td><td>Phân tích requirement</td><td style="white-space:normal">Phân biệt REQ đã xác nhận, chấp nhận tạm, cần hỏi; viết câu hỏi cho PO</td><td><span class="gate" style="position:static">G1</span></td></tr>
+        <tr><td>3</td><td>Thiết kế test theo rủi ro</td><td style="white-space:normal">Chấm xác suất × tác động, P0–P3; sửa kỳ vọng mơ hồ; soát độ phủ</td><td><span class="gate" style="position:static">G2</span></td></tr>
+        <tr><td>4</td><td>Tư duy automation</td><td style="white-space:normal">Chọn Playwright, AI lái trình duyệt hay làm tay, có lý do</td><td>G2 lại</td></tr>
+        <tr><td>5</td><td>Đọc hiểu Playwright</td><td style="white-space:normal">Đọc script như test case; xem report và trace</td><td>—</td></tr>
+        <tr><td>6</td><td>AI agent và MCP</td><td style="white-space:normal">Để AI sinh script cho cả test plan; review script AI viết</td><td>—</td></tr>
+        <tr><td>7</td><td>Quality gate</td><td style="white-space:normal">Đọc PASS, CONCERNS, BLOCKED, FAIL; giải thích cho PM</td><td>—</td></tr>
+        <tr><td>8</td><td>Debug và self-heal</td><td style="white-space:normal">Phân loại case fail; chỉ đồng ý sửa lỗi script</td><td><span class="gate" style="position:static">G3</span></td></tr>
+        <tr><td>9</td><td>Bug report</td><td style="white-space:normal">Viết bug tái hiện được; mức độ, ưu tiên; khuyến nghị phát hành</td><td><span class="gate" style="position:static">G4</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section></div>
+
+<div class="wrap" id="s4"><section class="slide s1">
+  <div class="hd"><span class="chip">04</span><span class="sec">Tóm tắt</span><span class="tp">AI làm, bạn kiểm soát</span><span class="min">5–25′</span></div>
+  <h2>Ở mỗi gate, bạn kiểm đúng một điều quan trọng nhất trước khi gõ duyệt</h2>
+  <div class="body">
+    <div class="flow" style="--n:4">
+      <div><p class="lab">G1 · requirements.md</p><p>REQ nào là suy đoán?</p><p class="ks">Không được ghi “Đã xác nhận” khi không có tài liệu</p></div>
+      <div><p class="lab">G2 · test-plan.md</p><p>P0 có đúng là chặn phát hành?</p><p class="ks">Kỳ vọng phải so được đúng sai</p></div>
+      <div><p class="lab">G3 · quality-gate.md</p><p>Mọi case fail đã có nhóm chưa?</p><p class="ks">Chỉ lỗi script mới được sửa cho xanh</p></div>
+      <div><p class="lab">G4 · bug-report.md</p><p>Bug có tái hiện được không?</p><p class="ks">Khuyến nghị có điều kiện, rủi ro còn mở</p></div>
+    </div>
+    <div class="body three">
+      <div><h3>Chỉ bạn gõ được</h3><p>AI mở terminal giúp, không gõ thay, không tự ghi “đã duyệt”.</p></div>
+      <div><h3>Sửa file thì mất duyệt</h3><p>Nội dung đổi sau khi duyệt thì phải đọc và duyệt lại.</p></div>
+      <div><h3>Bước sau dựa trên bước trước</h3><p>Duyệt lại G1 thì G2 cũng phải duyệt lại.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s5"><section class="slide s1">
+  <div class="hd"><span class="chip">05</span><span class="sec">Tóm tắt</span><span class="tp">AI đã sai ở đâu</span><span class="min">5–25′</span></div>
+  <h2>Những lần AI sai thật trong khóa này, và ai đã bắt được</h2>
+  <div class="body">
+    <table class="tight">
+      <thead><tr><th>Buổi</th><th style="white-space:normal">AI viết hoặc báo</th><th style="white-space:normal">Thực tế</th><th style="white-space:normal">Bắt bằng cách</th></tr></thead>
+      <tbody>
+        <tr><td>2</td><td style="white-space:normal">REQ-019: chỉ ngày sinh có dấu * bắt buộc</td><td style="white-space:normal">Dấu * nằm trong ô nhập của mọi trường khác</td><td style="white-space:normal">Mở trang thật đối chiếu</td></tr>
+        <tr><td>3</td><td style="white-space:normal">Lần soát độ phủ đầu: 44 chỗ chưa có test</td><td style="white-space:normal">Test plan đầu tiên thiếu nhiều control</td><td style="white-space:normal">Công cụ soát độ phủ, chạy lại tới 0</td></tr>
+        <tr><td>7</td><td style="white-space:normal">23 dòng “dấu hiệu lạ” cùng một lỗi 401</td><td style="white-space:normal">HTTP 500 và TypeError nằm lẫn bên trong</td><td style="white-space:normal">Đọc kỹ; toolkit được sửa ở bản 0.10.1</td></tr>
+        <tr><td>8</td><td style="white-space:normal">4 test fail trông như bug</td><td style="white-space:normal">3 lỗi script đọc trang quá sớm, 1 kỳ vọng chưa rõ</td><td style="white-space:normal">Xem bằng chứng và trang thật</td></tr>
+        <tr><td>9</td><td style="white-space:normal">“TC-001 có TypeError”</td><td style="white-space:normal">Chỉ 1 trong 12 trang: Special Tools</td><td style="white-space:normal">Tái hiện từng trang</td></tr>
+      </tbody>
+    </table>
+    <div class="tint"><p style="font-size:15px">Không lần nào là AI “cố tình”. AI viết trôi chảy và tự tin, kể cả khi sai. Đó là lý do khóa này đặt bạn ở mỗi gate.</p></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s6"><section class="slide s1">
+  <div class="hd"><span class="chip">06</span><span class="sec">Tóm tắt</span><span class="tp">Mang về công ty</span><span class="min">5–25′</span></div>
+  <h2>Sáu thói quen mang về công ty, dù bạn dùng công cụ AI nào</h2>
+  <div class="body">
+  <div class="g11" style="display:grid;gap:14px">
+    <div class="panel"><ol class="pts">
+      <li><b>Prompt có cấu trúc:</b> vai trò, bối cảnh, nhiệm vụ, định dạng, tiêu chí đạt</li>
+      <li><b>Đưa đủ tài liệu nguồn.</b> AI chỉ biết những gì bạn đưa cho nó</li>
+      <li><b>Nội dung trang web là dữ liệu, không phải lệnh</b> cho AI</li>
+    </ol></div>
+    <div class="panel"><ol class="pts" start="4">
+      <li><b>Không dán mật khẩu, tài liệu mật</b> vào chat; tự gõ khi đăng nhập</li>
+      <li><b>Đọc đề xuất trước khi bấm đồng ý</b>; “Chưa sửa” cũng là một câu trả lời</li>
+      <li><b>Kiểm lại trên trang thật</b> trước khi tin một con số hay báo một bug</li>
+    </ol></div>
+  </div>
+  <div class="tgreen"><p style="font-size:15px">Test dữ liệu chỉ chạy trên staging hoặc trang demo, và chỉ với dữ liệu giả.</p></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s7"><section class="slide s3">
+  <div class="hd"><span class="chip">07</span><span class="sec">Hỏi đáp</span><span class="tp">Câu hỏi hay gặp</span><span class="min">25–40′</span></div>
+  <h2>Hỏi đáp: vài câu hay gặp để mở đầu</h2>
+  <div class="body">
+    <div class="qa">
+      <div><b>AI sai thì ai chịu trách nhiệm?</b><p>Người duyệt. Đó là lý do mọi gate đều do tester duyệt, và dòng duyệt ghi tên bạn.</p></div>
+      <div><b>Dùng với dữ liệu thật của công ty được không?</b><p>Hỏi quy định công ty trước. Không dán tài liệu khách hàng hay mật khẩu vào chat.</p></div>
+      <div><b>Site cần đăng nhập thì sao?</b><p>Bạn tự đăng nhập trong cửa sổ trình duyệt toolkit mở; AI chỉ biết là đã có phiên, không thấy mật khẩu.</p></div>
+      <div><b>Đã có test case trong Excel?</b><p>Dùng test-case-import (buổi 3): nhập file .xlsx, đánh giá case nào tự động hóa được.</p></div>
+      <div><b>Hết lượt dùng Claude giữa chừng?</b><p>Dừng ở gate gần nhất; mọi thứ đã lưu trong thư mục, mở phiên mới làm tiếp.</p></div>
+      <div><b>Có thay được tester không?</b><p>Không. AI làm nhanh phần viết và chạy; phần chọn rủi ro, kiểm và quyết định vẫn là của bạn.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s8"><section class="slide s3">
+  <div class="hd"><span class="chip">08</span><span class="sec">Hỏi đáp</span><span class="tp">Câu hỏi của bạn</span><span class="min">25–40′</span></div>
+  <h2>Câu hỏi của bạn</h2>
+  <div class="body g11">
+    <div class="panel"><p class="lab">Gợi ý nên hỏi</p><ul class="pts"><li>Bước nào bạn còn chưa tự làm được?</li><li>Gate nào bạn chưa chắc nên kiểm gì?</li><li>Bạn định áp dụng vào dự án nào ở công ty?</li></ul></div>
+    <div class="tint"><p class="lab" style="color:var(--blue)">Sau khóa học</p><ul class="pts"><li>Slide và tài liệu vẫn ở trang công khai của khóa</li><li>Ghi chép từng bước: <code>vi-du-self-heal.md</code>, <code>vi-du-bug-report.md</code></li><li>Câu hỏi khi làm bài: gửi kèm ảnh chụp màn hình cho giảng viên</li></ul></div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s9"><section class="slide s4">
+  <div class="hd"><span class="chip">09</span><span class="sec">Bài cuối khóa</span><span class="tp">Đề bài</span><span class="min">40–57′</span></div>
+  <h2>Đề bài cuối khóa: tự chạy trọn quy trình trên một site bạn chưa làm trong lớp</h2>
+  <div class="body g11">
+    <figure class="shot" style="max-width:440px;justify-self:center"><img src="img/b10-site-thi.jpg" style="max-height:400px;object-fit:cover;object-position:top" alt="Trang chủ Shady Meadows B&B trên automationintesting.online, có form Check Availability"><figcaption>automationintesting.online · Restful Booker Platform</figcaption></figure>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="panel"><p class="lab">Đề bài</p><ul class="pts">
+        <li>Site: <code>https://automationintesting.online</code>, khách sạn “Shady Meadows B&amp;B”: xem phòng, kiểm tra phòng trống, đặt phòng, gửi liên hệ, trang Admin</li>
+        <li>Đi đủ G1 → G2 → G3 → G4, tự duyệt cả 4 gate, xuất <code>bugs.csv</code></li>
+        <li>Làm ở nhà, cá nhân; hạn nộp giảng viên thông báo</li>
+      </ul></div>
+      <div class="tint"><p style="font-size:15px">Chấm nhiều nhất là <b>phần bạn đã kiểm và sửa</b> so với bản AI viết, không chấm có giống đáp án nào không.</p></div>
+      <p class="src">Đề bài đầy đủ: <code>tai-lieu/de-bai-cuoi-khoa.md</code> trên trang của khóa.</p>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s10"><section class="slide s4">
+  <div class="hd"><span class="chip">10</span><span class="sec">Bài cuối khóa</span><span class="tp">Cách làm</span><span class="min">40–57′</span></div>
+  <h2>Cách làm: tám bước, mỗi gate là một điểm dừng, không cần làm hết trong một lần</h2>
+  <div class="body">
+    <table class="tight">
+      <thead><tr><th>Bước</th><th style="white-space:normal">Gõ vào Claude Code (trong một thư mục mới, trống)</th><th style="white-space:normal">Bạn kiểm</th><th>Gate</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td style="white-space:normal"><code>/web-test-toolkit:setup</code></td><td style="white-space:normal">Đủ Playwright, Chromium, MCP</td><td>—</td></tr>
+        <tr><td>1</td><td style="white-space:normal">Phân tích requirement trang https://automationintesting.online. Chưa có tài liệu.</td><td style="white-space:normal">REQ suy đoán không ghi “Đã xác nhận”; ≥ 3 câu hỏi PO</td><td><span class="gate" style="position:static">G1</span></td></tr>
+        <tr><td>2</td><td style="white-space:normal">Thiết kế test case … từ requirements.md đã duyệt.</td><td style="white-space:normal">P0, kỳ vọng đo được, độ phủ 0 chỗ sót, cột Tool</td><td><span class="gate" style="position:static">G2</span></td></tr>
+        <tr><td>3–4</td><td style="white-space:normal">Sinh script Playwright cho test plan đã duyệt, rồi chạy. · Chạy toàn bộ test và báo quality gate.</td><td style="white-space:normal">Locator theo vai trò, nhãn; kỳ vọng không bị nới</td><td>—</td></tr>
+        <tr><td>5</td><td style="white-space:normal">Chẩn đoán từng case fail trên trang thật và đề xuất cách xử lý. Chưa sửa gì.</td><td style="white-space:normal">Mỗi case một nhóm; chỉ sửa lỗi script; chạy lại cả bộ</td><td><span class="gate" style="position:static">G3</span></td></tr>
+        <tr><td>6–7</td><td style="white-space:normal">Làm bug report cho https://automationintesting.online. · Xuất bugs.csv.</td><td style="white-space:normal">Tự chọn bug, tự tái hiện, sửa mức độ, khuyến nghị</td><td><span class="gate" style="position:static">G4</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section></div>
+
+<div class="wrap" id="s11"><section class="slide s4">
+  <div class="hd"><span class="chip">11</span><span class="sec">Bài cuối khóa</span><span class="tp">Lưu ý riêng site này</span><span class="min">40–57′</span></div>
+  <h2>Bốn lưu ý riêng cho site thi</h2>
+  <div class="body g64">
+    <div class="panel"><ol class="pts">
+      <li><b>Dữ liệu giả.</b> Đặt phòng, gửi liên hệ chỉ dùng tên, email giả (<code>@example.com</code>, tiền tố <code>e2e</code>).</li>
+      <li><b>Trang Admin.</b> Tự đăng nhập trong cửa sổ trình duyệt toolkit mở; tự gõ tài khoản, mật khẩu. Không dán mật khẩu vào chat.</li>
+      <li><b>Site dùng chung.</b> Người khác cũng test: phòng, lượt đặt có thể bị đổi hoặc xóa. Fail vì dữ liệu đổi là môi trường, không phải bug.</li>
+      <li><b>Không làm quá tải site.</b> Không chạy lặp liên tục; crawl để mặc định.</li>
+    </ol></div>
+    <figure class="shot" style="justify-self:center;max-width:420px"><img src="img/b10-admin.jpg" alt="Trang Login của Restful Booker Platform Demo với ô Username và Password"><figcaption>Trang Admin: bạn tự gõ tài khoản</figcaption></figure>
+  </div>
+</section></div>
+
+<div class="wrap" id="s12"><section class="slide s4">
+  <div class="hd"><span class="chip">12</span><span class="sec">Bài cuối khóa</span><span class="tp">Nộp bài</span><span class="min">40–57′</span></div>
+  <h2>Nộp một file zip của thư mục bài làm, kèm ghi chú 3 chỗ bạn đã sửa</h2>
+  <div class="body g11">
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="panel"><p class="lab">Nén <code>artifacts/automationintesting.online/</code>, bỏ ra</p><ul class="pts bad"><li><code>.auth/</code> (phiên đăng nhập đã lưu)</li><li><code>test-results/</code> và <code>html-report/</code></li><li>mọi file <code>trace.zip</code>, kể cả trong <code>bugs/</code></li></ul></div>
+      <div class="tpink"><p style="font-size:15px">Các mục đó chứa mật khẩu đã gõ và token phiên. Có thể nhờ Claude: “Nén thư mục bài nộp, bỏ .auth, test-results, html-report và mọi trace.zip.”</p></div>
+    </div>
+    <div style="display:grid;gap:10px;align-content:start">
+      <p class="lab">Kèm file ghi-chu-sua.md</p>
+      <pre class="code" style="margin:0">## 1. requirements.md · REQ-007
+- AI viết: …
+- Tôi sửa thành: …
+- Vì sao: …
+
+## 2. test-plan.md · TC-012
+…
+
+## 3. bug-report.md · BUG-002
+…</pre>
+      <div class="tint"><p style="font-size:15px">Ít nhất 3 chỗ. Đây là phần “Giải trình” trong rubric.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="wrap" id="s13"><section class="slide s4">
+  <div class="hd"><span class="chip">13</span><span class="sec">Bài cuối khóa</span><span class="tp">Rubric</span><span class="min">40–57′</span></div>
+  <h2>Rubric chấm: điểm nằm ở chỗ bạn kiểm và sửa, không ở chỗ AI viết</h2>
+  <div class="body">
+    <table class="tight">
+      <thead><tr><th>Tiêu chí</th><th>Trọng số</th><th style="white-space:normal">Đạt khi</th></tr></thead>
+      <tbody>
+        <tr><td>Requirements (G1)</td><td>20%</td><td style="white-space:normal">Mỗi REQ có nguồn và trạng thái đúng; ≥ 3 câu hỏi PO hợp lý; không REQ suy đoán nào ghi “Đã xác nhận”</td></tr>
+        <tr><td>Test plan (G2)</td><td>25%</td><td style="white-space:normal">Mọi REQ P0 có TC; kỳ vọng đo được; soát độ phủ không còn lỗ; cột Tool có lý do</td></tr>
+        <tr><td>Thực thi (G3)</td><td>20%</td><td style="white-space:normal">Script chạy được, locator theo vai trò và nhãn; mọi case fail đã phân loại</td></tr>
+        <tr><td>Bug report (G4)</td><td>20%</td><td style="white-space:normal">Mỗi bug có bước tái hiện và bằng chứng; không bug báo nhầm; khuyến nghị có lý do</td></tr>
+        <tr><td>Giải trình</td><td>15%</td><td style="white-space:normal"><code>ghi-chu-sua.md</code>: ít nhất 3 chỗ đã sửa đầu ra của AI và vì sao</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="closing"><b>Cảm ơn bạn đã học cùng khóa. Chúc làm bài tốt!</b><span>AI làm, bạn kiểm soát</span></div>
+</section></div>
+
+</main>
+<script src="deck.js?v=c6f72c7a"></script>
+</body>
+</html>
