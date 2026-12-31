@@ -97,9 +97,7 @@ const KHOA = (() => {
         a.querySelector('.st').textContent = state === 'locked' ? `🔒 ${!prevOpen ? `Mở buổi ${k - 1} trước` : from(k) ? `Nhập ${from(k)} để mở` : `Trả lời câu hỏi cuối buổi ${k - 1} để mở`}` : state === 'now' ? 'Đang học' : 'Đã mở';
         a.onclick = state === 'locked' ? (ev) => { ev.preventDefault(); if (prevOpen) ask(k); } : null;
       });
-      document.getElementById('tien-trinh').textContent = `Tiến trình: đã mở ${n}/${ks.length} buổi`;
-      document.querySelector('.segs').style.gridTemplateColumns = `repeat(${ks.length},1fr)`;
-    document.querySelector('.segs').innerHTML = ks.map((k) => `<i class="${isOpen(k) ? 'on' : ''}"></i>`).join('');
+      progress(ks, links, n, now);
       for (const li of document.querySelectorAll('aside li[data-buoi]')) {
         const k = Number(li.dataset.buoi);
         const locked = !isOpen(k);
@@ -109,6 +107,59 @@ const KHOA = (() => {
           if (locked) { a.tabIndex = -1; a.setAttribute('aria-disabled', 'true'); } else { a.removeAttribute('tabindex'); a.removeAttribute('aria-disabled'); }
         }
         if (locked) li.querySelector('span').insertAdjacentHTML('afterbegin', '<span class="lk" aria-label="Đang khóa">🔒 </span>');
+      }
+    }
+
+    // thẻ tiến trình: vòng mỗi buổi một đoạn (buổi có gate tô hồng), 4 mốc gate, bước tiếp theo.
+    // Buổi mới mở so với lần xem trước thì vòng tô dần từng đoạn, số đếm chạy lên và bắn pháo giấy.
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let shown = null; // số buổi đang hiện trên vòng
+    function progress(ks, links, n, now) {
+      const T = ks.length, R = 50, C = 2 * Math.PI * R, seg = C / T, gap = 2.6;
+      const name = (k) => links[ks.indexOf(k)]?.querySelector('.txt b')?.firstChild?.textContent.trim() || '';
+      const gateK = new Set([...document.querySelectorAll('.gates li')].map((li) => Number(li.dataset.k)));
+      let before = shown;
+      if (before === null) { try { before = Number(localStorage.getItem('tien-trinh')); } catch (e) { before = 0; } before = Number.isFinite(before) && before > 0 && before <= n ? before : 0; }
+      const svg = document.querySelector('.ring');
+      svg.innerHTML = ks.map((k, i) => `<circle r="${R}" cx="60" cy="60" transform="rotate(-90 60 60)" stroke-dasharray="${seg - gap} ${C - seg + gap}" stroke-dashoffset="${-i * seg}" data-k="${k}" class="${gateK.has(k) ? 'gk' : ''}"><title>Buổi ${k} · ${name(k)}${isOpen(k) ? '' : ' · 🔒'}</title></circle>`).join('');
+      const circles = [...svg.querySelectorAll('circle')];
+      circles.forEach((c, i) => {
+        const k = ks[i];
+        c.onclick = () => { if (isOpen(k)) location.href = `buoi-${String(k).padStart(2, '0')}.html`; else if (isOpen(k - 1)) ask(k); };
+        if (!isOpen(k)) return;
+        const late = !reduce && i >= before;
+        if (late) setTimeout(() => c.classList.add('on'), 120 + (i - before) * 90); else c.classList.add('on');
+        if (k === now && n < T) c.classList.add('now');
+      });
+      document.querySelectorAll('.gates li').forEach((li) => li.classList.toggle('on', !!isOpen(Number(li.dataset.k))));
+      document.getElementById('so-tong').textContent = `/ ${T} buổi`;
+      document.getElementById('tien-trinh').textContent = n === T ? 'Đã mở trọn khóa học 🎓' : `Đã mở ${n}/${T} buổi · ${Math.round((n / T) * 100)}%`;
+      // con số chạy từ lần trước lên bây giờ
+      const num = document.getElementById('so-mo');
+      if (reduce || before === n) num.textContent = n;
+      else { const t0 = performance.now(), d = 300 + (n - before) * 90; const step = (t) => { const p = Math.min(1, (t - t0) / d); num.textContent = Math.round(before + (n - before) * p); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+      // bước tiếp theo
+      const next = ks.find((k) => !isOpen(k)), tiep = document.getElementById('tiep'), btn = document.getElementById('tiep-btn');
+      if (!next) { tiep.textContent = 'Xem lại bất kỳ buổi nào, hoặc tra từ điển khi gặp từ lạ.'; btn.hidden = true; }
+      else {
+        tiep.innerHTML = `Tiếp theo: <b>Buổi ${next} · ${name(next).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</b>`;
+        btn.hidden = !isOpen(next - 1);
+        btn.textContent = from(next) ? 'Nhập mã để mở →' : 'Trả lời để mở →';
+        btn.onclick = () => ask(next);
+      }
+      // mở thêm buổi so với lần trước (không tính lần đầu vào trang) thì ăn mừng, sau khi hộp câu hỏi đóng
+      if (shown !== null && n > shown && !reduce) { if (dlg.open) dlg.addEventListener('close', burst, { once: true }); else burst(); }
+      shown = n;
+      try { localStorage.setItem('tien-trinh', n); } catch (e) {}
+    }
+    function burst() {
+      const wrap = document.querySelector('.ring-wrap'), colors = ['var(--blue)', 'var(--pink)', 'var(--teal)', 'var(--green)', '#ffc93c'];
+      for (let i = 0; i < 36; i++) {
+        const a = (i / 36) * 2 * Math.PI + Math.random() * 0.3, dist = 70 + Math.random() * 70;
+        const p = Object.assign(document.createElement('i'), { className: 'phao' });
+        p.style.cssText = `--x:${Math.cos(a) * dist}px;--y:${Math.sin(a) * dist}px;--r:${Math.random() * 720 - 360}deg;background:${colors[i % colors.length]};animation-delay:${Math.random() * 120}ms`;
+        wrap.append(p);
+        setTimeout(() => p.remove(), 1700);
       }
     }
 
