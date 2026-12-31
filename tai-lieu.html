@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tài liệu · AI trong Testing</title>
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="deck.css?v=48fa567d">
+<style>
+  .top .btn{font:inherit;font-size:14px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 10px;cursor:pointer}
+  .top .btn:hover{border-color:var(--blue)}
+  .top .btn[hidden]{display:none}
+  main{max-width:900px;margin:0 auto;padding:24px max(16px,3vw) 56px}
+  .meta{color:var(--blue);font-weight:700;font-size:14px;margin-bottom:4px}
+  .toc{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+  .toc a{font-size:13.5px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card)}
+  .toc a:hover{border-color:var(--blue)}
+  .doc{line-height:1.65}
+  .doc h1{font-size:clamp(26px,3.4vw,34px);line-height:1.15;color:var(--ink);margin:0 0 10px}
+  .doc h2{font-size:21px;color:var(--ink);margin:34px 0 10px;padding-top:12px;border-top:1px solid var(--line);scroll-margin-top:72px}
+  .doc h3,.doc h4{font-size:17px;color:var(--ink);margin:22px 0 8px}
+  .doc p,.doc ul,.doc ol,.doc table,.doc pre,.doc blockquote{margin:0 0 14px}
+  .doc ul,.doc ol{padding-left:24px}
+  .doc li{margin:4px 0}
+  .doc li>ul,.doc li>ol{margin:4px 0 0}
+  .doc b,.doc strong{color:var(--ink)}
+  .doc a{color:var(--blue)}
+  .doc code{white-space:normal;overflow-wrap:anywhere}
+  .doc pre.code{font-size:14px;line-height:1.55;padding:14px 16px;border-radius:8px;overflow-x:auto;white-space:pre}
+  .doc pre.code code{background:none;padding:0;white-space:pre;color:inherit;font-size:inherit;overflow-wrap:normal}
+  .doc blockquote{border-left:4px solid var(--blue);background:var(--tint);border-radius:0 8px 8px 0;padding:10px 16px}
+  .doc blockquote p{margin:0}
+  .tbl{overflow-x:auto;margin:0 0 16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+  .doc table{border-collapse:collapse;width:100%;margin:0;font-size:15px;line-height:1.5}
+  .doc th,.doc td{text-align:left;vertical-align:top;padding:9px 12px;border-top:1px solid var(--line)}
+  .doc th{background:var(--grey);color:var(--ink);border-top:0;white-space:nowrap}
+  .doc td code{white-space:normal}
+  @media (max-width:640px){.toc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.toc a{white-space:nowrap}}
+  .note{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:22px 24px}
+  .note h1{font-size:24px;color:var(--ink);margin-bottom:8px}
+  .note p+p{margin-top:8px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="index.html#tai-lieu" title="Về trang chủ">☰ Mục lục</a><b>AI trong Testing · <span id="ten">Tài liệu</span></b>
+  <button class="btn" id="tai" hidden>Tải file gốc</button>
+  <button class="btn" id="theme" title="Đổi nền">Nền tối</button>
+</header>
+<main>
+  <p class="meta" id="meta"></p>
+  <article class="doc" id="doc"><p class="ks">Đang tải tài liệu…</p></article>
+</main>
+<script src="khoa.js?v=520dee41"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Markdown đủ cho tài liệu của khóa: tiêu đề, đoạn, danh sách (lồng 1 cấp trở lên), bảng, khối code, trích dẫn,
+// `code`, **đậm**, [link](url). Mọi chữ được escape trước, nên trong tài liệu không có HTML nào chạy được.
+function inline(s) {
+  // `code` cất riêng trước, để **đậm** bọc được cả code và chữ trong code không bị đổi
+  const codes = [];
+  return esc(s.replace(/`([^`]+)`/g, (m, c) => `\u0000${codes.push(c) - 1}\u0000`))
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|[^):\s]+)\)/g, (m, t, u) => `<a href="${u}"${/^https?:/.test(u) ? ' rel="noopener"' : ''}>${t}</a>`)
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/\u0000(\d+)\u0000/g, (m, n) => `<code>${esc(codes[n])}</code>`);
+}
+function markdown(src) {
+  const L = src.replace(/\r/g, '').split('\n'), out = [], toc = [];
+  const LI = /^(\s*)([-*]|\d+\.) (.*)$/, cells = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+  let i = 0;
+  const isBlock = (l) => /^(#{1,4} |```|>|\|)/.test(l) || LI.test(l);
+  function list(ind) {
+    const ordered = /\d/.test(L[i].match(LI)[2]), tag = ordered ? 'ol' : 'ul';
+    let h = ordered ? `<ol start="${parseInt(L[i].match(LI)[2], 10)}">` : '<ul>';
+    while (i < L.length) {
+      const m = L[i].match(LI);
+      if (!m) {
+        if (/^\s{2,}\S/.test(L[i]) && h.endsWith('</li>')) { h = h.slice(0, -5) + ' ' + inline(L[i].trim()) + '</li>'; i++; continue; }
+        break;
+      }
+      const d = m[1].length;
+      if (d < ind) break;
+      if (d > ind) { h = h.slice(0, -5) + list(d) + '</li>'; continue; }
+      if (/\d/.test(m[2]) !== ordered) break;
+      h += `<li>${inline(m[3])}</li>`; i++;
+    }
+    return h + `</${tag}>`;
+  }
+  while (i < L.length) {
+    const l = L[i];
+    if (!l.trim()) { i++; continue; }
+    if (l.startsWith('```')) {
+      const body = []; i++;
+      while (i < L.length && !L[i].startsWith('```')) body.push(L[i++]);
+      i++; out.push(`<pre class="code"><code>${esc(body.join('\n'))}</code></pre>`); continue;
+    }
+    const hm = l.match(/^(#{1,4}) (.*)$/);
+    if (hm) {
+      const n = hm[1].length, id = slug(hm[2]);
+      if (n === 2) toc.push([id, hm[2]]);
+      out.push(`<h${n} id="${id}">${inline(hm[2])}</h${n}>`); i++; continue;
+    }
+    if (l.startsWith('|') && /^\s*\|?\s*:?-{3,}/.test(L[i + 1] || '')) {
+      const head = cells(l); i += 2; const rows = [];
+      while (i < L.length && L[i].trim().startsWith('|')) rows.push(cells(L[i++]));
+      out.push(`<div class="tbl"><table><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      continue;
+    }
+    if (l.startsWith('>')) {
+      const q = [];
+      while (i < L.length && L[i].startsWith('>')) q.push(inline(L[i++].replace(/^>\s?/, '')));
+      out.push(`<blockquote><p>${q.join('<br>')}</p></blockquote>`); continue;
+    }
+    if (LI.test(l)) { out.push(list(l.match(LI)[1].length)); continue; }
+    const p = [];
+    while (i < L.length && L[i].trim() && !isBlock(L[i])) p.push(L[i++].trim());
+    out.push(`<p>${inline(p.join(' '))}</p>`);
+  }
+  return { html: out.join('\n'), toc };
+}
+
+const q = new URLSearchParams(location.search), name = q.get('f') || '', k = Number(q.get('b')) || 1;
+$('ten').textContent = name || 'Tài liệu';
+
+async function show() {
+  if (!/^[\w.-]+\.(md|mjs)$/.test(name)) throw new Error('Tên tài liệu không hợp lệ.');
+  const text = await KHOA.doc(k, name);
+  if (text === null) {
+    $('doc').innerHTML = `<div class="note"><h1>🔒 Tài liệu của buổi ${k}</h1><p><b>${esc(name)}</b> mở cùng buổi ${k}.</p><p><a href="index.html#mo-khoa-${k}">Trả lời câu hỏi để mở buổi ${k}</a></p></div>`;
+    return;
+  }
+  $('meta').textContent = `Tài liệu buổi ${k} · ${name}`;
+  let title;
+  if (name.endsWith('.md')) {
+    const { html, toc } = markdown(text);
+    $('doc').innerHTML = html;
+    if (toc.length > 2) $('doc').querySelector('h1')?.insertAdjacentHTML('afterend', `<nav class="toc" aria-label="Các mục">${toc.map(([id, t]) => `<a href="#${id}">${esc(t.replace(/`/g, ''))}</a>`).join('')}</nav>`);
+    title = $('doc').querySelector('h1')?.textContent;
+  } else {
+    // script mẫu: hiện nguyên như code
+    $('doc').innerHTML = `<h1>${esc(name)}</h1><p class="ks">Script mẫu của buổi ${k}. Bấm “Tải file gốc” để lấy file chạy thử.</p><pre class="code"><code>${esc(text)}</code></pre>`;
+    title = name;
+  }
+  if (title) document.title = `${title} · AI trong Testing`;
+  const btn = $('tai');
+  btn.hidden = false;
+  btn.onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+}
+show().catch((e) => { $('doc').innerHTML = `<div class="note"><h1>Không mở được tài liệu</h1><p>${esc(e.message)}</p><p><a href="index.html#tai-lieu">Về danh sách tài liệu</a></p></div>`; });
+
+// nền sáng / tối, nhớ lựa chọn giống các trang slide
+const tb = $('theme'), mq = matchMedia('(prefers-color-scheme: dark)');
+const dark = () => (document.documentElement.dataset.theme || (mq.matches ? 'dark' : 'light')) === 'dark';
+const label = () => { tb.textContent = dark() ? 'Nền sáng' : 'Nền tối'; };
+tb.addEventListener('click', () => { const t = dark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {} label(); });
+mq.addEventListener('change', label);
+label();
+}
+</script>
+</body>
+</html>

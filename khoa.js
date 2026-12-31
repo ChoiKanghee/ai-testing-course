@@ -105,18 +105,10 @@ const KHOA = (() => {
         const locked = !isOpen(k);
         li.classList.toggle('locked', locked);
         li.querySelector('.lk')?.remove();
-        for (const a of li.querySelectorAll('a[href^="tai-lieu/"]')) {
+        for (const a of li.querySelectorAll('a[href^="tai-lieu"]')) {
           if (locked) { a.tabIndex = -1; a.setAttribute('aria-disabled', 'true'); } else { a.removeAttribute('tabindex'); a.removeAttribute('aria-disabled'); }
         }
-        if (locked) { li.querySelector('span').insertAdjacentHTML('afterbegin', '<span class="lk" aria-label="Đang khóa">🔒 </span>'); continue; }
-        if (!quiz[k]?.docs || li.dataset.ready) continue;
-        li.dataset.ready = 1;
-        const docs = JSON.parse(await open(load()[k], await (await fetch(`khoa/tai-lieu-${k}.json`, { cache: 'no-cache' })).json()));
-        for (const a of li.querySelectorAll('a[href^="tai-lieu/"]')) {
-          const name = a.getAttribute('href').slice(9);
-          a.href = URL.createObjectURL(new Blob([docs[name]], { type: 'text/plain;charset=utf-8' }));
-          a.download = name;
-        }
+        if (locked) li.querySelector('span').insertAdjacentHTML('afterbegin', '<span class="lk" aria-label="Đang khóa">🔒 </span>');
       }
     }
 
@@ -157,5 +149,21 @@ const KHOA = (() => {
     if (m && quiz[m[1]] && !isOpen(+m[1]) && isOpen(m[1] - 1)) ask(+m[1]);
   }
 
-  return { slide, index, unwrap, open }; // unwrap, open: build-public.mjs dùng để tự kiểm đáp án
+  // trang tai-lieu.html: nội dung một tài liệu của buổi k; buổi đó còn khóa thì trả về null.
+  // Không có khoa/index.json (bản slides/ hoặc LOCK = false) thì tài liệu nằm dạng thường trong tai-lieu/.
+  async function doc(k, name) {
+    let quiz = {};
+    try { ({ buoi: quiz } = await (await fetch('khoa/index.json', { cache: 'no-cache' })).json()); } catch (e) { /* không khóa */ }
+    if (quiz[k]?.docs) {
+      const raw = load()[k];
+      if (!raw) return null;
+      try { return JSON.parse(await open(raw, await (await fetch(`khoa/tai-lieu-${k}.json`, { cache: 'no-cache' })).json()))[name] ?? null; }
+      catch (e) { forget(k); return null; } // chìa khóa cũ không còn khớp
+    }
+    const r = await fetch(`tai-lieu/${name}`, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.text();
+  }
+
+  return { slide, index, doc, unwrap, open }; // unwrap, open: build-public.mjs dùng để tự kiểm đáp án
 })();
