@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Từ điển AI cho tester</title>
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="deck.css?v=48fa567d">
+<style>
+  main{max-width:1000px;margin:0 auto;padding:24px max(16px,3vw) 48px}
+  .kick{color:var(--blue);font-weight:700;font-size:14px}
+  h1{font-size:clamp(26px,3.4vw,34px);line-height:1.15;color:var(--ink);margin:2px 0 6px}
+  .intro{color:var(--muted);font-size:15px;max-width:70ch}
+  .tools{position:sticky;top:57px;z-index:2;background:var(--bg);padding:14px 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .tools input{flex:1 1 260px;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+  .tools input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+  .tools nav{display:flex;gap:6px;flex-wrap:wrap}
+  .tools nav a{font-size:13.5px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card)}
+  .tools nav a:hover{border-color:var(--blue)}
+  #dem{font-size:13px;color:var(--muted);flex-basis:100%}
+  section{margin-top:22px;scroll-margin-top:130px}
+  section h2{font-size:19px;color:var(--ink);margin-bottom:10px}
+  dl{margin:0;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+  .tu{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:6px 20px;padding:12px 18px;align-items:baseline}
+  .tu+.tu{border-top:1px solid var(--line)}
+  dt{font-weight:700;color:var(--ink)}
+  dt small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+  dd{margin:0;line-height:1.5}
+  .buoi{display:flex;gap:4px;justify-content:flex-end}
+  .buoi a{font-size:12.5px;font-weight:700;text-decoration:none;color:var(--blue);background:var(--tint);border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .buoi a:hover{background:var(--blue);color:#fff}
+  .empty{color:var(--muted);padding:24px 0}
+  .theme{font:inherit;font-size:14px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 10px;cursor:pointer}
+  [hidden]{display:none!important}
+  @media (max-width:640px){.tools{position:static}.tu{grid-template-columns:minmax(0,1fr) auto}dd{grid-column:1/-1}.buoi{grid-row:1;grid-column:2}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="index.html" title="Danh sách các buổi">☰ Mục lục</a><b>AI trong Testing · <span>Từ điển</span></b>
+  <button class="theme" id="theme" title="Đổi nền">Nền tối</button>
+</header>
+<main>
+  <p class="kick">Tra lại khi gặp từ lạ</p>
+  <h1 id="tieu-de">Từ điển AI cho tester</h1>
+  <p class="intro" id="mo-dau"></p>
+  <div class="tools">
+    <input id="tim" type="search" placeholder="Tìm một từ, ví dụ: token, flaky, ảo giác" aria-label="Tìm trong từ điển" autocomplete="off">
+    <nav id="muc" aria-label="Các nhóm từ"></nav>
+    <span id="dem" aria-live="polite"></span>
+  </div>
+  <div id="noi-dung"><p class="empty">Đang tải từ điển…</p></div>
+</main>
+<script>
+{
+// Nội dung lấy từ tai-lieu/tu-dien-ai.md (bản gốc duy nhất): # tiêu đề, đoạn mở đầu, ## nhóm, bảng | Từ | Nghĩa | Buổi |
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+const slug = (s) => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const cells = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+
+function parse(md) {
+  const doc = { title: '', lead: [], groups: [] };
+  for (const line of md.split('\n')) {
+    if (line.startsWith('# ')) doc.title = line.slice(2).trim();
+    else if (line.startsWith('## ')) doc.groups.push({ name: line.slice(3).trim(), rows: [] });
+    else if (line.startsWith('|') && doc.groups.length) {
+      const c = cells(line);
+      if (c.length >= 3 && !/^-+$/.test(c[0]) && c[0] !== 'Từ') doc.groups.at(-1).rows.push(c);
+    } else if (line.trim() && !doc.groups.length) doc.lead.push(line.trim());
+  }
+  return doc;
+}
+
+function render(doc) {
+  if (doc.title) { $('tieu-de').textContent = doc.title; document.title = doc.title; }
+  $('mo-dau').textContent = doc.lead.join(' ').replace(/"/g, '“').replace(/“([^“]*)“/g, '“$1”');
+  $('muc').innerHTML = doc.groups.map((g) => `<a href="#${slug(g.name)}">${esc(g.name)}</a>`).join('');
+  $('noi-dung').innerHTML = doc.groups.map((g) => `<section id="${slug(g.name)}"><h2>${esc(g.name)}</h2><dl>${g.rows.map(([tu, nghia, buoi]) => {
+    const m = tu.match(/^(.*?)\s*\((.+)\)$/);
+    const name = m ? `${esc(m[1])}<small>${esc(m[2])}</small>` : esc(tu);
+    const links = buoi.split(/[,\s]+/).filter(Boolean).map((n) => `<a href="buoi-${n.padStart(2, '0')}.html" title="Mở buổi ${n}">Buổi ${n}</a>`).join('');
+    return `<div class="tu" data-q="${esc(fold(tu + ' ' + nghia))}"><dt>${name}</dt><dd>${esc(nghia).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</dd><div class="buoi">${links}</div></div>`;
+  }).join('')}</dl></section>`).join('');
+  filter();
+}
+
+function filter() {
+  const q = fold($('tim').value.trim());
+  let n = 0, total = 0;
+  for (const sec of document.querySelectorAll('#noi-dung section')) {
+    let shown = 0;
+    for (const t of sec.querySelectorAll(".tu")) { total++; const ok = !q || t.dataset.q.includes(q); t.hidden = !ok; shown += ok; }
+    sec.hidden = !shown; n += shown;
+  }
+  $('dem').textContent = q ? (n ? `${n} từ khớp “${$('tim').value.trim()}”` : `Không có từ nào khớp “${$('tim').value.trim()}”`) : `${total} từ`;
+}
+$('tim').addEventListener('input', filter);
+
+fetch('tai-lieu/tu-dien-ai.md', { cache: 'no-cache' })
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then((md) => render(parse(md)))
+  .catch(() => { $('noi-dung').innerHTML = '<p class="empty">Không tải được từ điển. Mở bản chữ: <a href="tai-lieu/tu-dien-ai.md">tu-dien-ai.md</a></p>'; });
+
+// nền sáng / tối, nhớ lựa chọn giống các trang slide
+const btn = $('theme'), mq = matchMedia('(prefers-color-scheme: dark)');
+const dark = () => (document.documentElement.dataset.theme || (mq.matches ? 'dark' : 'light')) === 'dark';
+const label = () => { btn.textContent = dark() ? 'Nền sáng' : 'Nền tối'; };
+btn.addEventListener('click', () => { const t = dark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {} label(); });
+mq.addEventListener('change', label);
+label();
+}
+</script>
+</body>
+</html>

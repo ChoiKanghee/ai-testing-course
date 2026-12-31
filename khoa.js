@@ -85,7 +85,7 @@ const KHOA = (() => {
     }
 
     async function render() {
-      // lộ trình: buổi đã qua ✓, buổi mở cao nhất là "đang học", còn lại khóa
+      // lộ trình: chấm luôn giữ số buổi (tô kín = đã mở); buổi mở cao nhất là "đang học", còn lại khóa
       const links = [...document.querySelectorAll('.path a[href^="buoi-"]')];
       const ks = links.map((a) => Number(a.getAttribute('href').slice(5, 7)));
       const n = ks.filter(isOpen).length, now = Math.max(...ks.filter(isOpen));
@@ -93,7 +93,7 @@ const KHOA = (() => {
         const k = ks[idx], li = a.parentElement, prevOpen = isOpen(k - 1);
         const state = !isOpen(k) ? 'locked' : k === now ? 'now' : 'done';
         li.className = state;
-        a.querySelector('.dot').textContent = state === 'done' ? '✓' : k;
+        a.querySelector('.dot').textContent = k;
         a.querySelector('.st').textContent = state === 'locked' ? `🔒 ${!prevOpen ? `Mở buổi ${k - 1} trước` : from(k) ? `Nhập ${from(k)} để mở` : `Trả lời câu hỏi cuối buổi ${k - 1} để mở`}` : state === 'now' ? 'Đang học' : 'Đã mở';
         a.onclick = state === 'locked' ? (ev) => { ev.preventDefault(); if (prevOpen) ask(k); } : null;
       });
