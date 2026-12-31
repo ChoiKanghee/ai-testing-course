@@ -1,4 +1,4 @@
-// Mở khóa buổi học bằng câu hỏi. Nội dung buổi 2–10 trên site được mã hóa AES-GCM (build-public.mjs);
+// Mở khóa buổi học bằng câu hỏi. Nội dung buổi 2 trở đi trên site được mã hóa AES-GCM (build-public.mjs);
 // chìa khóa chỉ mở được bằng đáp án đúng. Trang chạy từ slides/ (không có khoa/index.json) thì mở hết.
 const KHOA = (() => {
   const enc = new TextEncoder(), dec = new TextDecoder();
@@ -44,6 +44,8 @@ const KHOA = (() => {
     // chìa khóa đã lưu mà không còn mở được (đáp án đổi, hoặc build tăng RESET) thì xóa, để buổi đó khóa lại
     for (const [k, raw] of Object.entries(load())) if (quiz[k]) await open(raw, quiz[k].explain).catch(() => forget(k));
     const isOpen = (k) => !quiz[k] || load()[k];
+    // buổi thường mở bằng câu hỏi cuối buổi trước; buổi có `from` (ví dụ buổi chữa bài) mở bằng mã giảng viên gửi
+    const from = (k) => quiz[k]?.from;
     const dlg = document.createElement('dialog');
     dlg.className = 'quiz';
     dlg.innerHTML = '<form><p class="kick"></p><h2></h2><p class="q"></p><input name="a" autocomplete="off" aria-label="Câu trả lời"><p class="msg" aria-live="polite"></p><div class="row"><button type="submit">Trả lời</button><button type="button" value="x">Đóng</button></div></form>';
@@ -53,7 +55,7 @@ const KHOA = (() => {
 
     function ask(k) {
       const q = quiz[k];
-      $('.kick').textContent = `Câu hỏi cuối buổi ${k - 1}`;
+      $('.kick').textContent = from(k) ? `Nhập ${from(k)}` : `Câu hỏi cuối buổi ${k - 1}`;
       $('h2').textContent = `Mở khóa buổi ${k}`;
       $('.q').innerHTML = q.q;
       $('.msg').textContent = '';
@@ -92,11 +94,12 @@ const KHOA = (() => {
         const state = !isOpen(k) ? 'locked' : k === now ? 'now' : 'done';
         li.className = state;
         a.querySelector('.dot').textContent = state === 'done' ? '✓' : k;
-        a.querySelector('.st').textContent = state === 'locked' ? `🔒 ${prevOpen ? `Trả lời câu hỏi cuối buổi ${k - 1} để mở` : `Mở buổi ${k - 1} trước`}` : state === 'now' ? 'Đang học' : 'Đã mở';
+        a.querySelector('.st').textContent = state === 'locked' ? `🔒 ${!prevOpen ? `Mở buổi ${k - 1} trước` : from(k) ? `Nhập ${from(k)} để mở` : `Trả lời câu hỏi cuối buổi ${k - 1} để mở`}` : state === 'now' ? 'Đang học' : 'Đã mở';
         a.onclick = state === 'locked' ? (ev) => { ev.preventDefault(); if (prevOpen) ask(k); } : null;
       });
-      document.getElementById('tien-trinh').textContent = `Tiến trình: đã mở ${n}/10 buổi`;
-      document.querySelector('.segs').innerHTML = ks.map((k) => `<i class="${isOpen(k) ? 'on' : ''}"></i>`).join('');
+      document.getElementById('tien-trinh').textContent = `Tiến trình: đã mở ${n}/${ks.length} buổi`;
+      document.querySelector('.segs').style.gridTemplateColumns = `repeat(${ks.length},1fr)`;
+    document.querySelector('.segs').innerHTML = ks.map((k) => `<i class="${isOpen(k) ? 'on' : ''}"></i>`).join('');
       for (const li of document.querySelectorAll('aside li[data-buoi]')) {
         const k = Number(li.dataset.buoi);
         const locked = !isOpen(k);

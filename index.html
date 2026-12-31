@@ -14,7 +14,7 @@
   .prog:has(#tien-trinh:empty){display:none}
   .prog p{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:700;color:var(--blue)}
   .prog p a{display:none;font-weight:700}
-  .segs{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:6px}
+  .segs{display:grid;grid-template-columns:repeat(17,1fr);gap:4px;margin-top:6px}
   .segs i{display:block;height:8px;border-radius:4px;background:var(--line)}.segs i.on{background:var(--blue)}
   .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
 
@@ -76,7 +76,7 @@
 </head>
 <body>
 <header class="top">
-  <b>AI trong Testing · Khóa 10 buổi</b>
+  <b>AI trong Testing · Khóa 17 buổi</b>
   <button id="theme" title="Đổi nền">Nền tối</button>
 </header>
 <main>
@@ -84,7 +84,7 @@
     <div>
       <p class="kick">Dành cho tester manual · bắt đầu từ đầu với AI</p>
       <h1>AI trong Testing</h1>
-      <p class="ks">10 buổi × 60 phút. AI làm, bạn kiểm soát. Trong slide: ← → để chuyển, F toàn màn hình, T đổi nền.</p>
+      <p class="ks">17 buổi × 60 phút, cuối buổi nào cũng có hỏi đáp. AI làm, bạn kiểm soát. Trong slide: ← → để chuyển, F toàn màn hình, T đổi nền.</p>
     </div>
     <div class="prog">
       <p><span id="tien-trinh" aria-live="polite"></span><a href="#tai-lieu">Tài liệu ↓</a></p>
@@ -94,27 +94,35 @@
   <div class="layout">
     <nav aria-label="Các buổi học">
       <ol class="path">
-        <li><a href="buoi-01.html"><span class="dot">1</span><span class="txt"><b>Làm quen với AI từ đầu</b><span class="ks">Chat, prompt có cấu trúc, an toàn khi dùng AI</span></span><span class="st"></span></a></li>
-        <li><a href="buoi-02.html"><span class="dot">2</span><span class="txt"><b>Phân tích requirement với AI<span class="g">G1</span></b><span class="ks">Requirement kiểm được, suy luận không phải yêu cầu</span></span><span class="st"></span></a></li>
-        <li><a href="buoi-03.html"><span class="dot">3</span><span class="txt"><b>Thiết kế test case theo rủi ro<span class="g">G2</span></b><span class="ks">Xác suất × tác động, soát độ phủ test plan</span></span><span class="st"></span></a></li>
-        <li><a href="buoi-04.html"><span class="dot">4</span><span class="txt"><b>Tư duy automation</b><span class="ks">Nên và không nên tự động hóa; Playwright, MCP hay làm tay</span></span><span class="st"></span></a></li>
-        <li><a href="buoi-05.html"><span class="dot">5</span><span class="txt"><b>Đọc hiểu Playwright</b><span class="ks">Đọc script như test case, report và trace</span></span><span class="st"></span></a></li>
-        <li><a href="buoi-06.html"><span class="dot">6</span><span class="txt"><b>AI agent và MCP</b><span class="ks">AI sinh script cho cả test plan, AI tự lái trình duyệt</span></span><span class="st"></span></a></li>
-        <li><a href="buoi-07.html"><span class="dot">7</span><span class="txt"><b>Chạy test, đọc quality gate</b><span class="ks">PASS, CONCERNS, BLOCKED, FAIL và dấu hiệu lạ</span></span><span class="st"></span></a></li>
-        <li><a href="buoi-08.html"><span class="dot">8</span><span class="txt"><b>Debug và self-heal<span class="g">G3</span></b><span class="ks">Bug thật, lỗi script hay kỳ vọng chưa rõ; sửa test chập chờn</span></span><span class="st"></span></a></li>
-        <li><a href="buoi-09.html"><span class="dot">9</span><span class="txt"><b>Bug report và khuyến nghị phát hành<span class="g">G4</span></b><span class="ks">Mức độ, ưu tiên, bugs.csv cho Jira; nhìn lại cả quy trình</span></span><span class="st"></span></a></li>
-        <li><a href="buoi-10.html"><span class="dot">10</span><span class="txt"><b>Tổng kết và bài cuối khóa</b><span class="ks">Tóm tắt 9 buổi, hỏi đáp, đề bài cuối khóa làm ở nhà</span></span><span class="st"></span></a></li>
+        <li><a href="buoi-01.html"><span class="dot">1</span><span class="txt"><b>Làm quen với AI</b><span class="ks">AI là gì, token, vì sao mỗi lần trả lời một khác</span></span><span class="st"></span></a></li>
+        <li><a href="buoi-02.html"><span class="dot">2</span><span class="txt"><b>Prompt, bối cảnh và an toàn</b><span class="ks">Prompt có cấu trúc 5 phần, context window, ba điều không được làm</span></span><span class="st"></span></a></li>
+        <li><a href="buoi-03.html"><span class="dot">3</span><span class="txt"><b>AI trong việc test hằng ngày</b><span class="ks">Tóm tắt spec, đọc log, viết bug bằng chat; chat khác agent</span></span><span class="st"></span></a></li>
+        <li><a href="buoi-04.html"><span class="dot">4</span><span class="txt"><b>Phân tích requirement với AI<span class="g">G1</span></b><span class="ks">Requirement kiểm được, suy luận không phải yêu cầu</span></span><span class="st"></span></a></li>
+        <li><a href="buoi-05.html"><span class="dot">5</span><span class="txt"><b>Lab 1: hoàn thiện requirement</b><span class="ks">Tự làm trên bài của mình, hỏi đáp</span></span><span class="st"></span></a></li>
+        <li><a href="buoi-06.html"><span class="dot">6</span><span class="txt"><b>Thiết kế test case theo rủi ro<span class="g">G2</span></b><span class="ks">Xác suất × tác động, soát độ phủ test plan</span></span><span class="st"></span></a></li>
+        <li><a href="buoi-07.html"><span class="dot">7</span><span class="txt"><b>Tư duy automation</b><span class="ks">Nên và không nên tự động hóa; Playwright, MCP hay làm tay</span></span><span class="st"></span></a></li>
+        <li><a href="buoi-08.html"><span class="dot">8</span><span class="txt"><b>Lab 2: hoàn thiện test plan</b><span class="ks">Tự làm trên bài của mình, hỏi đáp</span></span><span class="st"></span></a></li>
+        <li><a href="buoi-09.html"><span class="dot">9</span><span class="txt"><b>Đọc hiểu Playwright</b><span class="ks">Đọc script như test case, report và trace</span></span><span class="st"></span></a></li>
+        <li><a href="buoi-10.html"><span class="dot">10</span><span class="txt"><b>AI agent và MCP</b><span class="ks">AI sinh script cho cả test plan, AI tự lái trình duyệt</span></span><span class="st"></span></a></li>
+        <li><a href="buoi-11.html"><span class="dot">11</span><span class="txt"><b>Chạy test, đọc quality gate</b><span class="ks">PASS, CONCERNS, BLOCKED, FAIL và dấu hiệu lạ</span></span><span class="st"></span></a></li>
+        <li><a href="buoi-12.html"><span class="dot">12</span><span class="txt"><b>Debug và self-heal<span class="g">G3</span></b><span class="ks">Bug thật, lỗi script hay kỳ vọng chưa rõ; sửa test chập chờn</span></span><span class="st"></span></a></li>
+        <li><a href="buoi-13.html"><span class="dot">13</span><span class="txt"><b>Lab 3: chạy lại và self-heal</b><span class="ks">Tự làm trên bài của mình, hỏi đáp</span></span><span class="st"></span></a></li>
+        <li><a href="buoi-14.html"><span class="dot">14</span><span class="txt"><b>Bug report và khuyến nghị phát hành<span class="g">G4</span></b><span class="ks">Mức độ, ưu tiên, bugs.csv cho Jira; nhìn lại cả quy trình</span></span><span class="st"></span></a></li>
+        <li><a href="buoi-15.html"><span class="dot">15</span><span class="txt"><b>Nhập test case từ Excel</b><span class="ks">Đưa bộ test case sẵn có của đội vào cùng quy trình</span></span><span class="st"></span></a></li>
+        <li><a href="buoi-16.html"><span class="dot">16</span><span class="txt"><b>Tổng kết và bài cuối khóa</b><span class="ks">Tóm tắt 15 buổi, hỏi đáp, đề bài cuối khóa làm ở nhà</span></span><span class="st"></span></a></li>
+        <li><a href="buoi-17.html"><span class="dot">17</span><span class="txt"><b>Chữa bài cuối khóa</b><span class="ks">Mở bằng mã gửi kèm điểm; xem lại từng gate trên bài nộp</span></span><span class="st"></span></a></li>
       </ol>
     </nav>
     <aside id="tai-lieu" aria-labelledby="docs-h">
       <h2 id="docs-h">Tài liệu thực hành</h2>
       <ul>
         <li><small>Cả khóa</small><span><a href="https://practicesoftwaretesting.com" rel="noopener">Practice Software Testing</a><em>trang thực hành Toolshop</em></span></li>
-        <li data-buoi="2"><small>Buổi 2</small><span><a href="tai-lieu/spec-toolshop.md">spec-toolshop.md</a><em>spec giả lập để phân tích requirement</em></span></li>
-        <li data-buoi="5"><small>Buổi 5</small><span><a href="tai-lieu/dang-nhap.spec.mjs">dang-nhap.spec.mjs</a>, <a href="tai-lieu/gio-hang.spec.mjs">gio-hang.spec.mjs</a><em>script mẫu để đọc hiểu</em><a href="tai-lieu/gio-hang-loi.spec.mjs">gio-hang-loi.spec.mjs</a><em>bản có 2 lỗi cố ý để sửa cho pass</em></span></li>
-        <li data-buoi="8"><small>Buổi 8</small><span><a href="tai-lieu/vi-du-self-heal.md">vi-du-self-heal.md</a><em>ví dụ self-heal thật trên Toolshop</em></span></li>
-        <li data-buoi="9"><small>Buổi 9</small><span><a href="tai-lieu/vi-du-bug-report.md">vi-du-bug-report.md</a><em>ví dụ bug report thật trên Toolshop</em></span></li>
-        <li data-buoi="10"><small>Buổi 10</small><span><a href="tai-lieu/de-bai-cuoi-khoa.md">de-bai-cuoi-khoa.md</a><em>đề bài cuối khóa làm ở nhà</em></span></li>
+        <li data-buoi="4"><small>Buổi 4</small><span><a href="tai-lieu/spec-toolshop.md">spec-toolshop.md</a><em>spec giả lập để phân tích requirement</em></span></li>
+        <li data-buoi="9"><small>Buổi 9</small><span><a href="tai-lieu/dang-nhap.spec.mjs">dang-nhap.spec.mjs</a>, <a href="tai-lieu/gio-hang.spec.mjs">gio-hang.spec.mjs</a><em>script mẫu để đọc hiểu</em><a href="tai-lieu/gio-hang-loi.spec.mjs">gio-hang-loi.spec.mjs</a><em>bản có 2 lỗi cố ý để sửa cho pass</em></span></li>
+        <li data-buoi="12"><small>Buổi 12</small><span><a href="tai-lieu/vi-du-self-heal.md">vi-du-self-heal.md</a><em>ví dụ self-heal thật trên Toolshop</em></span></li>
+        <li data-buoi="14"><small>Buổi 14</small><span><a href="tai-lieu/vi-du-bug-report.md">vi-du-bug-report.md</a><em>ví dụ bug report thật trên Toolshop</em></span></li>
+        <li data-buoi="15"><small>Buổi 15</small><span><a href="tai-lieu/vi-du-nhap-excel.md">vi-du-nhap-excel.md</a><em>ví dụ nhập test case từ Excel</em></span></li>
+        <li data-buoi="16"><small>Buổi 16</small><span><a href="tai-lieu/de-bai-cuoi-khoa.md">de-bai-cuoi-khoa.md</a><em>đề bài cuối khóa làm ở nhà</em></span></li>
       </ul>
       <p class="note">Tài liệu mở cùng buổi học của nó.</p>
     </aside>
@@ -129,7 +137,7 @@
   mq.addEventListener('change', label); label();
 }
 </script>
-<script src="khoa.js?v=c2beafa1"></script>
+<script src="khoa.js?v=52fdfde4"></script>
 <script>KHOA.index();</script>
 </body>
 </html>
