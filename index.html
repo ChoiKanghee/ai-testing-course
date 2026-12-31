@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="deck.css?v=48fa567d">
 <style>
   main{max-width:1240px;margin:0 auto;padding:20px max(16px,3vw) 40px}
-  .hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:end;gap:10px 24px;margin-bottom:18px}
+  .hero{grid-column:1;grid-row:1}
   .hero .kick{color:var(--blue);font-weight:700;font-size:14px}
   .hero h1{font-size:clamp(26px,3.4vw,34px);line-height:1.1;color:var(--ink);letter-spacing:-.01em;margin:2px 0 4px}
   .prog:has(#tien-trinh:empty){display:none}
@@ -37,7 +37,9 @@
   .phao{position:absolute;left:50%;top:50%;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:phao 1.4s cubic-bezier(.2,.7,.3,1) forwards}
   @keyframes phao{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r));opacity:0}}
   @media (prefers-reduced-motion:reduce){.ring circle,.gates b{transition:none}.ring circle.now{animation:none}.phao{display:none}}
-  .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto 1fr;gap:18px 24px;align-items:start}
+  .layout>nav{grid-column:1;grid-row:2}
+  .side{grid-column:2;grid-row:1/3;display:grid;gap:16px;align-content:start}
 
   .path{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
   .path li{position:relative}
@@ -60,7 +62,7 @@
   .now .st{color:var(--blue);font-weight:700}
   .locked .txt,.locked .st{opacity:.6}.locked .g{opacity:.7}
 
-  aside{position:sticky;top:76px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px 18px;scroll-margin-top:76px}
+  aside{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px 18px;scroll-margin-top:76px}
   aside h2{font-size:16px;color:var(--ink);margin-bottom:8px}
   aside ul{list-style:none;margin:0;padding:0}
   aside li{display:grid;grid-template-columns:58px 1fr;gap:8px;padding:8px 0;font-size:14px;color:var(--muted);line-height:1.4}
@@ -72,7 +74,7 @@
   aside li.locked a{pointer-events:none;color:inherit;text-decoration:none}
   aside .note{font-size:12.5px;color:var(--muted);margin-top:8px}
 
-  @media (max-width:900px){.hero,.layout{grid-template-columns:minmax(0,1fr)}aside{position:static}.tl-link{display:block}}
+  @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.side{display:contents}.hero,.prog,.layout>nav,aside{grid-column:1;grid-row:auto}.hero{order:1}.prog{order:2}.layout>nav{order:3}aside{order:4}.tl-link{display:block}}
   @media (max-width:600px){.path a{grid-template-columns:30px minmax(0,1fr);padding:10px 14px;column-gap:12px;row-gap:2px}.path li::before{left:28px}.st{grid-column:2;text-align:left;max-width:none}.txt .ks{white-space:normal}}
 
   .toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:20;max-width:calc(100% - 32px);background:var(--blue);color:#fff;font-size:16px;font-weight:700;padding:12px 22px;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.3);animation:toast 5s ease both}
@@ -101,30 +103,46 @@
   <button id="theme" title="Đổi nền">Nền tối</button>
 </header>
 <main>
-  <div class="hero">
-    <div>
-      <p class="kick">Dành cho tester manual · bắt đầu từ đầu với AI</p>
-      <h1>AI trong Testing</h1>
-      <p class="ks">17 buổi × 60 phút, cuối buổi nào cũng có hỏi đáp. AI làm, bạn kiểm soát. Trong slide: ← → để chuyển, F toàn màn hình, T đổi nền.</p>
-    </div>
-    <div class="prog">
-      <div class="ring-wrap"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"></svg><div class="ring-num"><b id="so-mo">0</b><span id="so-tong">/ 17 buổi</span></div></div>
-      <div class="pinfo">
-        <p class="pk">Tiến trình của bạn</p>
-        <p id="tien-trinh" aria-live="polite"></p>
-        <p class="tiep" id="tiep"></p>
-        <button class="tiep-btn" id="tiep-btn" type="button" hidden></button>
-      </div>
-      <ol class="gates" aria-label="Bốn gate tester tự duyệt">
-        <li data-k="4" title="Buổi 4"><b>G1</b>Requirement</li>
-        <li data-k="6" title="Buổi 6"><b>G2</b>Test plan</li>
-        <li data-k="12" title="Buổi 12"><b>G3</b>Quality gate</li>
-        <li data-k="14" title="Buổi 14"><b>G4</b>Bug report</li>
-      </ol>
-      <a class="tl-link" href="#tai-lieu">Tài liệu ↓</a>
-    </div>
-  </div>
   <div class="layout">
+    <div class="hero">
+      <div>
+        <p class="kick">Dành cho tester manual · bắt đầu từ đầu với AI</p>
+        <h1>AI trong Testing</h1>
+        <p class="ks">17 buổi × 60 phút, cuối buổi nào cũng có hỏi đáp. AI làm, bạn kiểm soát. Trong slide: ← → để chuyển, F toàn màn hình, T đổi nền.</p>
+      </div>
+    </div>
+    <div class="side">
+      <div class="prog">
+        <div class="ring-wrap"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"></svg><div class="ring-num"><b id="so-mo">0</b><span id="so-tong">/ 17 buổi</span></div></div>
+        <div class="pinfo">
+          <p class="pk">Tiến trình của bạn</p>
+          <p id="tien-trinh" aria-live="polite"></p>
+          <p class="tiep" id="tiep"></p>
+          <button class="tiep-btn" id="tiep-btn" type="button" hidden></button>
+        </div>
+        <ol class="gates" aria-label="Bốn gate tester tự duyệt">
+          <li data-k="4" title="Buổi 4"><b>G1</b>Requirement</li>
+          <li data-k="6" title="Buổi 6"><b>G2</b>Test plan</li>
+          <li data-k="12" title="Buổi 12"><b>G3</b>Quality gate</li>
+          <li data-k="14" title="Buổi 14"><b>G4</b>Bug report</li>
+        </ol>
+        <a class="tl-link" href="#tai-lieu">Tài liệu ↓</a>
+      </div>
+      <aside id="tai-lieu" aria-labelledby="docs-h">
+        <h2 id="docs-h">Tài liệu thực hành</h2>
+        <ul>
+          <li><small>Cả khóa</small><span><a href="https://practicesoftwaretesting.com" rel="noopener">Practice Software Testing</a><em>trang thực hành Toolshop</em></span></li>
+          <li><small>Cả khóa</small><span><a href="tu-dien.html">Từ điển AI cho tester</a><em>tra lại khi gặp từ lạ, có ô tìm kiếm</em></span></li>
+          <li data-buoi="4"><small>Buổi 4</small><span><a href="tai-lieu.html?f=spec-toolshop.md&amp;b=4">spec-toolshop.md</a><em>spec giả lập để phân tích requirement</em></span></li>
+          <li data-buoi="9"><small>Buổi 9</small><span><a href="tai-lieu.html?f=dang-nhap.spec.mjs&amp;b=9">dang-nhap.spec.mjs</a>, <a href="tai-lieu.html?f=gio-hang.spec.mjs&amp;b=9">gio-hang.spec.mjs</a><em>script mẫu để đọc hiểu</em><a href="tai-lieu.html?f=gio-hang-loi.spec.mjs&amp;b=9">gio-hang-loi.spec.mjs</a><em>bản có 2 lỗi cố ý để sửa cho pass</em></span></li>
+          <li data-buoi="12"><small>Buổi 12</small><span><a href="tai-lieu.html?f=vi-du-self-heal.md&amp;b=12">vi-du-self-heal.md</a><em>ví dụ self-heal thật trên Toolshop</em></span></li>
+          <li data-buoi="14"><small>Buổi 14</small><span><a href="tai-lieu.html?f=vi-du-bug-report.md&amp;b=14">vi-du-bug-report.md</a><em>ví dụ bug report thật trên Toolshop</em></span></li>
+          <li data-buoi="15"><small>Buổi 15</small><span><a href="tai-lieu.html?f=vi-du-nhap-excel.md&amp;b=15">vi-du-nhap-excel.md</a><em>ví dụ nhập test case từ Excel</em></span></li>
+          <li data-buoi="16"><small>Buổi 16</small><span><a href="tai-lieu.html?f=de-bai-cuoi-khoa.md&amp;b=16">de-bai-cuoi-khoa.md</a><em>đề bài cuối khóa làm ở nhà</em></span></li>
+        </ul>
+        <p class="note">Tài liệu mở cùng buổi học của nó.</p>
+      </aside>
+    </div>
     <nav aria-label="Các buổi học">
       <ol class="path">
         <li><a href="buoi-01.html"><span class="dot">1</span><span class="txt"><b>Làm quen với AI</b><span class="ks">AI là gì, token, vì sao mỗi lần trả lời một khác</span></span><span class="st"></span></a></li>
@@ -146,20 +164,6 @@
         <li><a href="buoi-17.html"><span class="dot">17</span><span class="txt"><b>Chữa bài cuối khóa</b><span class="ks">Mở bằng mã gửi kèm điểm; xem lại từng gate trên bài nộp</span></span><span class="st"></span></a></li>
       </ol>
     </nav>
-    <aside id="tai-lieu" aria-labelledby="docs-h">
-      <h2 id="docs-h">Tài liệu thực hành</h2>
-      <ul>
-        <li><small>Cả khóa</small><span><a href="https://practicesoftwaretesting.com" rel="noopener">Practice Software Testing</a><em>trang thực hành Toolshop</em></span></li>
-        <li><small>Cả khóa</small><span><a href="tu-dien.html">Từ điển AI cho tester</a><em>tra lại khi gặp từ lạ, có ô tìm kiếm</em></span></li>
-        <li data-buoi="4"><small>Buổi 4</small><span><a href="tai-lieu.html?f=spec-toolshop.md&amp;b=4">spec-toolshop.md</a><em>spec giả lập để phân tích requirement</em></span></li>
-        <li data-buoi="9"><small>Buổi 9</small><span><a href="tai-lieu.html?f=dang-nhap.spec.mjs&amp;b=9">dang-nhap.spec.mjs</a>, <a href="tai-lieu.html?f=gio-hang.spec.mjs&amp;b=9">gio-hang.spec.mjs</a><em>script mẫu để đọc hiểu</em><a href="tai-lieu.html?f=gio-hang-loi.spec.mjs&amp;b=9">gio-hang-loi.spec.mjs</a><em>bản có 2 lỗi cố ý để sửa cho pass</em></span></li>
-        <li data-buoi="12"><small>Buổi 12</small><span><a href="tai-lieu.html?f=vi-du-self-heal.md&amp;b=12">vi-du-self-heal.md</a><em>ví dụ self-heal thật trên Toolshop</em></span></li>
-        <li data-buoi="14"><small>Buổi 14</small><span><a href="tai-lieu.html?f=vi-du-bug-report.md&amp;b=14">vi-du-bug-report.md</a><em>ví dụ bug report thật trên Toolshop</em></span></li>
-        <li data-buoi="15"><small>Buổi 15</small><span><a href="tai-lieu.html?f=vi-du-nhap-excel.md&amp;b=15">vi-du-nhap-excel.md</a><em>ví dụ nhập test case từ Excel</em></span></li>
-        <li data-buoi="16"><small>Buổi 16</small><span><a href="tai-lieu.html?f=de-bai-cuoi-khoa.md&amp;b=16">de-bai-cuoi-khoa.md</a><em>đề bài cuối khóa làm ở nhà</em></span></li>
-      </ul>
-      <p class="note">Tài liệu mở cùng buổi học của nó.</p>
-    </aside>
   </div>
 </main>
 <script>
