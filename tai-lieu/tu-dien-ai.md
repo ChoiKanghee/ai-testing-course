@@ -35,6 +35,7 @@ Các từ gặp trong khóa "AI trong Testing", giải thích bằng lời thư�
 | Quyền của agent | Trước việc có hậu quả (chạy lệnh, sửa file, dùng công cụ), Claude Code hỏi bạn. Đọc kỹ trước khi cho phép. | 10 |
 | Nội dung là dữ liệu, không phải lệnh | Chữ trên trang web hay trong file AI đọc có thể giả làm lệnh (prompt injection). AI không được làm theo; bạn phải kiểm lại. | 2, 10 |
 | Dữ liệu rời máy | AI chạy trên máy chủ của nhà cung cấp: thứ gì AI đọc được là đã gửi ra ngoài. Chỉ dùng dữ liệu giả hoặc đã che. | 2, 14 |
+| Đa phương thức | Mô hình đọc được cả chữ lẫn ảnh, như ảnh chụp màn hình. Nhìn ảnh cũng có thể nhầm: chi tiết nhỏ, đếm, đo. | 15 |
 | AI làm giám khảo (AI judge) | AI chấm phần cần đánh giá của case hybrid, theo đúng rubric đã duyệt; tester xác nhận kết quả. | 15 |
 | Rubric | Hướng dẫn chấm điểm: xem bằng chứng nào, tiêu chí gì, bao nhiêu điểm thì đạt. | 15 |
 
