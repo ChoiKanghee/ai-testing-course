@@ -33,10 +33,13 @@
   .gates li{display:grid;justify-items:center;gap:3px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.2}
   .gates b{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;border:2px solid var(--line);background:var(--card);color:var(--muted);transition:all .4s ease}
   .gates li.on{color:var(--ink)}.gates li.on b{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 0 0 4px var(--tpink)}
+  .mu{font:inherit;font-size:18px;line-height:1;background:none;border:0;padding:2px 4px;margin-left:2px;cursor:pointer;border-radius:8px;vertical-align:-2px;animation:mu 2.4s ease-in-out infinite}
+  .mu:hover{transform:scale(1.25) rotate(-8deg);animation:none}.mu:focus-visible{outline:2px solid var(--blue)}
+  @keyframes mu{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-6deg)}}
   .tl-link{display:none;grid-column:1/-1;font-size:14px;font-weight:700}
   .phao{position:absolute;left:50%;top:50%;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:phao 1.4s cubic-bezier(.2,.7,.3,1) forwards}
   @keyframes phao{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r));opacity:0}}
-  @media (prefers-reduced-motion:reduce){.ring circle,.gates b{transition:none}.ring circle.now{animation:none}.phao{display:none}}
+  @media (prefers-reduced-motion:reduce){.mu{animation:none}.ring circle,.gates b{transition:none}.ring circle.now{animation:none}.phao{display:none}}
   .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto 1fr;gap:18px 24px;align-items:start}
   .layout>nav{grid-column:1;grid-row:2}
   .side{grid-column:2;grid-row:1/3;display:grid;gap:16px;align-content:start}
@@ -175,7 +178,7 @@
   mq.addEventListener('change', label); label();
 }
 </script>
-<script src="khoa.js?v=7d4e700a"></script>
+<script src="khoa.js?v=0edf0fbb"></script>
 <script>KHOA.index();</script>
 </body>
 </html>

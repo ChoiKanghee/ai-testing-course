@@ -133,7 +133,11 @@ const KHOA = (() => {
       });
       document.querySelectorAll('.gates li').forEach((li) => li.classList.toggle('on', !!isOpen(Number(li.dataset.k))));
       document.getElementById('so-tong').textContent = `/ ${T} buổi`;
-      document.getElementById('tien-trinh').textContent = n === T ? 'Đã mở trọn khóa học 🎓' : `Đã mở ${n}/${T} buổi · ${Math.round((n / T) * 100)}%`;
+      const tt = document.getElementById('tien-trinh');
+      if (n === T) { // trứng phục sinh: mở trọn khóa thì 🎓 bấm được, bắn pháo hoa
+        tt.innerHTML = 'Đã mở trọn khóa học <button class="mu" type="button" title="Bấm thử xem" aria-label="Bắn pháo hoa">🎓</button>';
+        tt.querySelector('.mu').onclick = fireworks;
+      } else tt.textContent = `Đã mở ${n}/${T} buổi · ${Math.round((n / T) * 100)}%`;
       // con số chạy từ lần trước lên bây giờ
       const num = document.getElementById('so-mo');
       if (reduce || before === n) num.textContent = n;
@@ -151,6 +155,78 @@ const KHOA = (() => {
       if (shown !== null && n > shown && !reduce) { if (dlg.open) dlg.addEventListener('close', burst, { once: true }); else burst(); }
       shown = n;
       try { localStorage.setItem('tien-trinh', n); } catch (e) {}
+    }
+    // pháo hoa toàn trang: vài quả bay lên rồi nổ thành chùm hạt rơi dần, vẽ trên một canvas trong suốt
+    let fwRun = null;
+    function fireworks() {
+      if (reduce) { toast('🎆 Chúc mừng bạn đã hoàn thành khóa học!'); return; }
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      let cv = document.querySelector('canvas.phao-hoa');
+      if (!cv) {
+        cv = Object.assign(document.createElement('canvas'), { className: 'phao-hoa' });
+        cv.setAttribute('aria-hidden', 'true');
+        cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30';
+        document.body.append(cv);
+      }
+      const W = innerWidth, H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      const g = cv.getContext('2d');
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // nền tối: cộng sáng như pháo hoa thật; nền sáng: màu đậm hơn, vẽ đè bình thường cho khỏi nhạt
+      const dark = (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+      const L = dark ? 68 : 46, mode = dark ? 'lighter' : 'source-over', big = Math.max(0.6, Math.min(1.3, Math.min(W, H) / 800)); // chùm to theo cỡ màn hình
+      const parts = fwRun?.parts || [], rockets = fwRun?.rockets || [];
+      // tốc độ đầu tính theo độ cao cần lên, để quả nào cũng nổ sau khoảng 1 giây
+      const launch = () => { const top = H * (0.12 + Math.random() * 0.33); rockets.push({ x: W * (0.15 + Math.random() * 0.7), y: H, vx: (Math.random() - 0.5) * 1.5, vy: -((H - top) * 0.03 + 2.5), top, hue: Math.random() * 360 }); };
+      for (let i = 0; i < 7; i++) setTimeout(launch, i * 320 + Math.random() * 200);
+      toast('🎆 Chúc mừng bạn đã hoàn thành khóa học!');
+      if (fwRun) return; // đang chạy thì chỉ thêm quả mới
+      fwRun = { parts, rockets };
+      let quiet = 0, last = performance.now();
+      const frame = (now) => {
+        const k = Math.max(0, Math.min(3, (now - last) / 16.7)); last = now; // theo thời gian thật, máy 30 hay 120 Hz chạy như nhau
+        g.clearRect(0, 0, W, H);
+        g.globalCompositeOperation = mode;
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.x += r.vx * k; r.y += r.vy * k; r.vy *= 0.97 ** k;
+          g.strokeStyle = `hsla(${r.hue},100%,${L + 7}%,.9)`; g.lineWidth = 2;
+          g.beginPath(); g.moveTo(r.x, r.y); g.lineTo(r.x - r.vx * 4, r.y - r.vy * 4); g.stroke();
+          if (r.y <= r.top || r.vy > -2.5) {
+            rockets.splice(i, 1);
+            // hai kiểu như pháo hoa giao thừa trên Google: chùm tia dài mảnh tỏa từ tâm, và chùm hạt lấp lánh rơi chậm
+            const glitter = Math.random() < 0.35, multi = !glitter && Math.random() < 0.3, many = glitter ? 110 : 100 + Math.random() * 40;
+            for (let j = 0; j < many; j++) {
+              const a = (j / many) * Math.PI * 2 + Math.random() * 0.08, sp = big * (glitter ? 1.5 + Math.random() * 5 : 7 + Math.random() * 2.5);
+              parts.push({ x: r.x, y: r.y, t: [], vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, fade: glitter ? 0.006 + Math.random() * 0.006 : 0.011 + Math.random() * 0.006, glitter, hue: multi ? Math.random() * 360 : r.hue + Math.random() * 24 - 12 });
+            }
+          }
+        }
+        for (let i = parts.length - 1; i >= 0; i--) {
+          const p = parts[i];
+          p.t.push(p.x, p.y); if (p.t.length > (p.glitter ? 4 : 16)) p.t.splice(0, 2);
+          const drag = p.glitter ? 0.95 : 0.955;
+          p.vx *= drag ** k; p.vy = p.vy * drag ** k + (p.glitter ? 0.03 : 0.045) * k; p.x += p.vx * k; p.y += p.vy * k; p.life -= p.fade * k;
+          if (p.life <= 0) { parts.splice(i, 1); continue; }
+          if (p.glitter) { // chấm nhỏ nhấp nháy
+            if (Math.random() < 0.35) continue;
+            g.fillStyle = `hsla(${p.hue},100%,${L + Math.random() * 20}%,${p.life})`;
+            g.fillRect(p.x - 1, p.y - 1, 2, 2);
+            continue;
+          }
+          // tia: vệt từ điểm cũ nhất tới điểm hiện tại, mờ dần về đuôi
+          const grad = g.createLinearGradient(p.t[0], p.t[1], p.x, p.y);
+          grad.addColorStop(0, `hsla(${p.hue},100%,${L - 8}%,0)`);
+          grad.addColorStop(1, `hsla(${p.hue},100%,${L + Math.random() * 18}%,${p.life})`);
+          g.strokeStyle = grad; g.lineWidth = dark ? 1.5 : 1.8;
+          g.beginPath(); g.moveTo(p.t[0], p.t[1]); g.lineTo(p.x, p.y); g.stroke();
+        }
+        g.globalCompositeOperation = 'source-over';
+        quiet = rockets.length || parts.length ? 0 : quiet + k;
+        if (quiet < 90) requestAnimationFrame(frame); // chờ thêm ~1,5 giây cho quả phóng trễ
+        else { cv.remove(); fwRun = null; }
+      };
+      requestAnimationFrame(frame);
     }
     function burst() {
       const wrap = document.querySelector('.ring-wrap'), colors = ['var(--blue)', 'var(--pink)', 'var(--teal)', 'var(--green)', '#ffc93c'];
