@@ -114,6 +114,7 @@ const KHOA = (() => {
     // Buổi mới mở so với lần xem trước thì vòng tô dần từng đoạn, số đếm chạy lên và bắn pháo giấy.
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let shown = null; // số buổi đang hiện trên vòng
+    let countRun = 0;
     function progress(ks, links, n, now) {
       const T = ks.length, R = 50, C = 2 * Math.PI * R, seg = C / T, gap = 2.6;
       const name = (k) => links[ks.indexOf(k)]?.querySelector('.txt b')?.firstChild?.textContent.trim() || '';
@@ -140,8 +141,10 @@ const KHOA = (() => {
       } else tt.textContent = `Đã mở ${n}/${T} buổi · ${Math.round((n / T) * 100)}%`;
       // con số chạy từ lần trước lên bây giờ
       const num = document.getElementById('so-mo');
-      if (reduce || before === n) num.textContent = n;
-      else { const t0 = performance.now(), d = 300 + (n - before) * 90; const step = (t) => { const p = Math.min(1, (t - t0) / d); num.textContent = Math.round(before + (n - before) * p); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+      // chỉ chạy khi tăng (giảm, ví dụ sau bigsmoke, thì hiện thẳng); lần vẽ mới thì dừng lần chạy cũ
+      const run = ++countRun;
+      if (reduce || n <= before) num.textContent = n;
+      else { const t0 = performance.now(), d = 300 + (n - before) * 90; const step = (t) => { if (run !== countRun) return; const p = Math.max(0, Math.min(1, (t - t0) / d)); num.textContent = Math.round(before + (n - before) * p); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
       // bước tiếp theo
       const next = ks.find((k) => !isOpen(k)), tiep = document.getElementById('tiep'), btn = document.getElementById('tiep-btn');
       if (!next) { tiep.textContent = 'Xem lại bất kỳ buổi nào, hoặc tra từ điển khi gặp từ lạ.'; btn.hidden = true; }
